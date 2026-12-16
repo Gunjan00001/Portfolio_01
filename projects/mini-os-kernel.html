@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mini OS Kernel Simulator · Gunjan</title>
+  <meta name="description" content="A miniature operating system kernel simulator written in Rust, explained in plain words: idea, method, stack, features and further reading.">
+  <meta name="theme-color" content="#0b0d0c">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b0d0c'/%3E%3Cpath d='M6 36C18 36 20 22 30 26S44 44 58 28' fill='none' stroke='%23d4a15f' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <noscript><style>.reveal { opacity: 1 !important; transform: none !important; }</style></noscript>
+</head>
+<body data-accent="clay">
+
+  <div class="grid-bg" aria-hidden="true"></div>
+  <div class="progress" aria-hidden="true"></div>
+  <div class="cursor" aria-hidden="true"><span class="cursor-dot"></span><span class="cursor-ring"></span></div>
+
+  <header class="proj-top mono">
+    <a href="../index.html">← Gunjan</a>
+    <span>P.05 / 06 · Systems · Rust</span>
+  </header>
+
+  <main class="proj-wrap">
+
+    <section class="proj-hero">
+      <p class="proj-kicker mono">Project P.05</p>
+      <h1 class="proj-title">Mini OS Kernel Simulator</h1>
+      <p class="proj-lede">
+        In plain words: a small operating system kernel that lives in your terminal. You can
+        watch processes get scheduled, memory get paged and deadlocks get resolved, one
+        simulated tick at a time.
+      </p>
+      <div class="proj-actions mono">
+        <a class="proj-link" href="https://github.com/Gunjan00001/Mini-OS-Kernel-Simulator" target="_blank" rel="noopener">GitHub repo ↗</a>
+        <a class="proj-link ghost" href="../index.html#work">All projects</a>
+      </div>
+    </section>
+
+    <section class="proj-sec reveal">
+      <p class="proj-sec-label mono"><b>01</b> The idea</p>
+      <div>
+        <h2>What this project is</h2>
+        <div class="prose">
+          <p>Operating systems are full of ideas that are hard to see: how the CPU picks which program runs next, how memory pages are handed out, how two processes avoid stepping on each other, and how a deadlock is detected.</p>
+          <p>This simulator turns those ideas into a <strong>deterministic, tick based model</strong> written in Rust. Nothing depends on wall clock time, so the same input always produces the same run, and every scheduling choice can be inspected.</p>
+          <p>You drive it from a colourised terminal menu. Simulated processes are plain data structures advanced by ticks. Real OS threads appear in one place only, the synchronization demos, where showing genuine concurrency is the whole lesson.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="proj-sec reveal">
+      <p class="proj-sec-label mono"><b>02</b> Method</p>
+      <div>
+        <h2>How it works</h2>
+        <ol class="steps">
+          <li>
+            <h3>Model processes and ticks</h3>
+            <p>Each process has a state, a burst time, a priority and memory needs. One tick moves the simulation forward and the scheduler decides who runs next.</p>
+          </li>
+          <li>
+            <h3>Run scheduling algorithms</h3>
+            <p>Pick SRTF or compare algorithms side by side with per process coloured Gantt charts, waiting times and turnaround times.</p>
+          </li>
+          <li>
+            <h3>Manage memory</h3>
+            <p>Allocate memory in blocks or pages, inspect the memory map and watch paging decisions happen step by step, with usage bars and page tables.</p>
+          </li>
+          <li>
+            <h3>Synchronise, message, detect deadlocks</h3>
+            <p>Try true thread synchronization, pass IPC messages between processes, and run Banker's algorithm to see deadlock avoidance decisions explained in plain terms.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="proj-sec reveal">
+      <p class="proj-sec-label mono"><b>03</b> Stack</p>
+      <div>
+        <h2>Tools that did the work</h2>
+        <ul class="bench-list">
+          <li><span class="skill">Rust + Cargo</span><i class="leader" aria-hidden="true"></i><span class="note">the simulator binary</span></li>
+          <li><span class="skill">Terminal UI (ANSI colour)</span><i class="leader" aria-hidden="true"></i><span class="note">menus, tables, Gantt charts</span></li>
+          <li><span class="skill">Discrete event simulation</span><i class="leader" aria-hidden="true"></i><span class="note">deterministic tick engine</span></li>
+          <li><span class="skill">OS threads (std)</span><i class="leader" aria-hidden="true"></i><span class="note">only for the concurrency demos</span></li>
+          <li><span class="skill">CI + Dockerfile</span><i class="leader" aria-hidden="true"></i><span class="note">tests and reproducible runs</span></li>
+          <li><span class="skill">Capture script</span><i class="leader" aria-hidden="true"></i><span class="note">screenshots from real transcripts</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="proj-sec reveal">
+      <p class="proj-sec-label mono"><b>04</b> Features</p>
+      <div>
+        <h2>What comes out of it</h2>
+        <ul class="facts">
+          <li><strong>Covers:</strong> process management, CPU scheduling (including SRTF and algorithm comparison), memory and paging, synchronization, IPC and deadlock detection.</li>
+          <li><strong>Deterministic:</strong> same input, same transcript, every time.</li>
+          <li><strong>Friendly output:</strong> colour switches off automatically when output is piped or when NO_COLOR is set.</li>
+          <li><strong>Honest screenshots:</strong> every PNG in the repo is rendered from a real terminal transcript by a committed capture script.</li>
+          <li><strong>Educational simulator, not a bootable operating system.</strong> Simulated processes never touch real hardware.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="proj-sec reveal">
+      <p class="proj-sec-label mono"><b>05</b> Reading</p>
+      <div>
+        <h2>Further reading</h2>
+        <ul class="papers">
+          <li><a href="https://pages.cs.wisc.edu/~remzi/OSTEP/" target="_blank" rel="noopener"><span class="pt">Operating Systems: Three Easy Pieces</span><span class="pm">Arpaci Dusseau &amp; Arpaci Dusseau · free book<em>ostep.org ↗</em></span></a></li>
+          <li><a href="https://greenteapress.com/wp/semaphores/" target="_blank" rel="noopener"><span class="pt">The Little Book of Semaphores</span><span class="pm">Allen B. Downey · free book<em>greenteapress.com ↗</em></span></a></li>
+          <li><a href="https://docs.kernel.org/scheduler/index.html" target="_blank" rel="noopener"><span class="pt">Linux kernel scheduler documentation</span><span class="pm">kernel.org<em>Docs ↗</em></span></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <nav class="proj-next mono" aria-label="Project navigation">
+      <a href="../index.html#work">← All projects</a>
+      <a class="next-title" href="portfolio.html">Next: This Portfolio →</a>
+    </nav>
+
+  </main>
+
+  <footer class="foot mono">
+    <span>© 2026 Gunjan</span>
+    <span class="foot-status">[ open to work ]</span>
+    <span>Local time <b id="clock">00:00:00</b></span>
+  </footer>
+
+  <script src="../main.js" defer></script>
+</body>
+</html>

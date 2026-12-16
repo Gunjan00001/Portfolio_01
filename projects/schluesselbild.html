@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Schlüsselbild · Gunjan</title>
+  <meta name="description" content="An encrypted page that only reveals its secret to someone wearing a Meta Quest 3. Explained in plain words: idea, method, stack, status and references.">
+  <meta name="theme-color" content="#0b0d0c">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b0d0c'/%3E%3Cpath d='M6 36C18 36 20 22 30 26S44 44 58 28' fill='none' stroke='%23d4a15f' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <noscript><style>.reveal { opacity: 1 !important; transform: none !important; }</style></noscript>
+</head>
+<body data-accent="ochre">
+
+  <div class="grid-bg" aria-hidden="true"></div>
+  <div class="progress" aria-hidden="true"></div>
+  <div class="cursor" aria-hidden="true"><span class="cursor-dot"></span><span class="cursor-ring"></span></div>
+
+  <header class="proj-top mono">
+    <a href="../index.html">← Gunjan</a>
+    <span>P.03 / 06 · XR · Cryptography · Vision</span>
+  </header>
+
+  <main class="proj-wrap">
+
+    <section class="proj-hero">
+      <p class="proj-kicker mono">Project P.03</p>
+      <h1 class="proj-title">Schlüsselbild</h1>
+      <p class="proj-lede">
+        In plain words: a secret printed on paper normally means anyone walking by can read it.
+        Here the page is encrypted noise, and only someone wearing a Quest 3 headset sees the
+        real message float on top of it.
+      </p>
+      <div class="proj-actions mono">
+        <a class="proj-link" href="https://github.com/Gunjan00001/Schl-sselbild" target="_blank" rel="noopener">GitHub repo ↗</a>
+        <a class="proj-link ghost" href="../index.html#work">All projects</a>
+      </div>
+    </section>
+
+    <section class="proj-sec reveal">
+      <p class="proj-sec-label mono"><b>01</b> The idea</p>
+      <div>
+        <h2>What this project is</h2>
+        <div class="prose">
+          <p><strong>Schlüsselbild</strong> is German for key picture. The project is a privacy demo built for the <strong>Meta Quest 3</strong> headset.</p>
+          <p>A secret is encrypted, then printed on an ordinary looking page as a set of QR codes. To a passerby, or to a normal phone camera, those codes reveal only random ciphertext.</p>
+          <p>An authorised viewer puts on the headset and points the <strong>passthrough camera</strong> at the page. The app reads every QR code, decrypts the secret on the device, and draws it as text floating in the room above the page. It is a college proof of concept, not a security product, and the repo says that clearly.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="proj-sec reveal">
+      <p class="proj-sec-label mono"><b>02</b> Method</p>
+      <div>
+        <h2>How it works</h2>
+        <ol class="steps">
+          <li>
+            <h3>Encode: lock the secret</h3>
+            <p>You type a secret on an in world keypad. The app encrypts it and splits the result into segmented QR code pages that can be viewed and exported as a PNG.</p>
+          </li>
+          <li>
+            <h3>Show the encrypted page</h3>
+            <p>The printed page looks harmless. Scanning a single QR code with an ordinary phone gives nothing useful, because the data is ciphertext and one page is only a fragment.</p>
+          </li>
+          <li>
+            <h3>Scan with passthrough</h3>
+            <p>On Quest 3 the app watches the forward facing passthrough camera. It decodes every QR code it can see and waits until the full set for the page has been collected.</p>
+          </li>
+          <li>
+            <h3>Decrypt and overlay</h3>
+            <p>The app decrypts the message and draws it as a spatial panel on top of the physical page. Five screens cover the flow: Home, Create, Scan, Decoded and Settings.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="proj-sec reveal">
+      <p class="proj-sec-label mono"><b>03</b> Stack</p>
+      <div>
+        <h2>Tools that did the work</h2>
+        <ul class="bench-list">
+          <li><span class="skill">Unity + C#</span><i class="leader" aria-hidden="true"></i><span class="note">Quest 3 application</span></li>
+          <li><span class="skill">Meta Quest 3 passthrough</span><i class="leader" aria-hidden="true"></i><span class="note">live camera view of the page</span></li>
+          <li><span class="skill">ZXing</span><i class="leader" aria-hidden="true"></i><span class="note">QR code decoding</span></li>
+          <li><span class="skill">AES 256 GCM</span><i class="leader" aria-hidden="true"></i><span class="note">authenticated encryption</span></li>
+          <li><span class="skill">EditMode test suite</span><i class="leader" aria-hidden="true"></i><span class="note">111 tests against the Python oracle</span></li>
+          <li><span class="skill">Python reference (Kitsune)</span><i class="leader" aria-hidden="true"></i><span class="note">original build, kept as test oracle</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="proj-sec reveal">
+      <p class="proj-sec-label mono"><b>04</b> Status</p>
+      <div>
+        <h2>Where it stands today</h2>
+        <ul class="facts">
+          <li><strong>Feature complete MVP</strong> at version 0.7.0, building a Quest 3 APK.</li>
+          <li><strong>111 of 111 EditMode tests pass</strong> and are byte compatible with the Python reference oracle in both directions.</li>
+          <li><strong>Flows implemented:</strong> encode, scan, decode and settings, with accessibility options.</li>
+          <li><strong>Still to confirm on real hardware:</strong> passthrough scanning and controller clicks.</li>
+          <li><strong>Proof of concept only.</strong> This is a privacy idea you can hold in your hand, not a hardened product.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="proj-sec reveal">
+      <p class="proj-sec-label mono"><b>05</b> Reading</p>
+      <div>
+        <h2>References this builds on</h2>
+        <ul class="papers">
+          <li><a href="https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-38d.pdf" target="_blank" rel="noopener"><span class="pt">Recommendation for Block Cipher Modes of Operation: Galois Counter Mode (GCM) and GMAC</span><span class="pm">NIST SP 800 38D · 2007<em>PDF ↗</em></span></a></li>
+          <li><a href="https://www.iso.org/standard/62021.html" target="_blank" rel="noopener"><span class="pt">ISO/IEC 18004: QR Code bar code symbology specification</span><span class="pm">ISO · 2015<em>iso.org ↗</em></span></a></li>
+          <li><a href="https://github.com/zxing/zxing" target="_blank" rel="noopener"><span class="pt">ZXing: open source barcode scanning library</span><span class="pm">ZXing project · GitHub<em>Repo ↗</em></span></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <nav class="proj-next mono" aria-label="Project navigation">
+      <a href="../index.html#work">← All projects</a>
+      <a class="next-title" href="scene-change-3d.html">Next: 3D Scene Change Detection →</a>
+    </nav>
+
+  </main>
+
+  <footer class="foot mono">
+    <span>© 2026 Gunjan</span>
+    <span class="foot-status">[ open to work ]</span>
+    <span>Local time <b id="clock">00:00:00</b></span>
+  </footer>
+
+  <script src="../main.js" defer></script>
+</body>
+</html>

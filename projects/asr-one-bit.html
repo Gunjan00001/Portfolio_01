@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>One Bit Wav2Vec2 Conformer ASR · Gunjan</title>
+  <meta name="description" content="A Wav2Vec2 Conformer speech recognizer squeezed toward near binary weights, explained in plain words: idea, method, stack, results and research.">
+  <meta name="theme-color" content="#0b0d0c">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b0d0c'/%3E%3Cpath d='M6 36C18 36 20 22 30 26S44 44 58 28' fill='none' stroke='%23d4a15f' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <noscript><style>.reveal { opacity: 1 !important; transform: none !important; }</style></noscript>
+</head>
+<body data-accent="sage">
+
+  <div class="grid-bg" aria-hidden="true"></div>
+  <div class="progress" aria-hidden="true"></div>
+  <div class="cursor" aria-hidden="true"><span class="cursor-dot"></span><span class="cursor-ring"></span></div>
+
+  <header class="proj-top mono">
+    <a href="../index.html">← Gunjan</a>
+    <span>P.01 / 06 · Machine Learning · Speech</span>
+  </header>
+
+  <main class="proj-wrap">
+
+    <section class="proj-hero">
+      <p class="proj-kicker mono">Project P.01</p>
+      <h1 class="proj-title">One Bit Wav2Vec2 Conformer ASR</h1>
+      <p class="proj-lede">
+        In plain words: a speech recognition model is usually huge. This project asks how small
+        it can get when most of its numbers are only allowed to take a few fixed values, and
+        what that costs in accuracy.
+      </p>
+      <div class="proj-actions mono">
+        <a class="proj-link" href="https://github.com/Gunjan00001/ASR_1bit" target="_blank" rel="noopener">GitHub repo ↗</a>
+        <a class="proj-link ghost" href="../index.html#work">All projects</a>
+      </div>
+    </section>
+
+    <section class="proj-sec reveal">
+      <p class="proj-sec-label mono"><b>01</b> The idea</p>
+      <div>
+        <h2>What this project is</h2>
+        <div class="prose">
+          <p>Speech recognition models turn audio into text. <strong>Wav2Vec2 Conformer</strong> is a strong open model for that job. In its normal form it stores about <strong>2.37 GB of weights</strong>, the learned numbers it needs to make predictions. That is far too much to drop onto a small device.</p>
+          <p>This project checks what happens when those weights are squeezed to very low bit widths. Instead of letting every weight be any decimal number, they are rounded into a tiny set of levels, such as <strong>2 bit codes</strong> or almost binary <strong>{−1, +1}</strong> values, then packed tightly into storage.</p>
+          <p>The goal was never to claim a speed record. It was to measure the trade between size and accuracy carefully, keep every run reproducible, and leave an honest model card behind.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="proj-sec reveal">
+      <p class="proj-sec-label mono"><b>02</b> Method</p>
+      <div>
+        <h2>How it works</h2>
+        <ol class="steps">
+          <li>
+            <h3>Start from a working baseline</h3>
+            <p>Reproduce the FP32 model on the standard test clean split: 1.93% word error rate (WER) at 2.37 GB. Every later result is compared against this single point.</p>
+          </li>
+          <li>
+            <h3>Pack the weights below one byte</h3>
+            <p>Weights are quantised to 2 bit and near binary schemes and stored in packed buffers. The runtime unpacks them back to FP32 before the matrix multiply, which keeps the math simple and easy to audit.</p>
+          </li>
+          <li>
+            <h3>Run ablations across the network</h3>
+            <p>Different parts of the model react differently to rounding. Separate runs cover FFN blocks, attention blocks, per channel scaling and decoding options, so the cost of each choice is visible.</p>
+          </li>
+          <li>
+            <h3>Freeze three operating points</h3>
+            <p>The project ends at three selected points: the FP32 reference, an accuracy winner and a compression winner. Rejected ideas are listed with their numbers too, not hidden.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="proj-sec reveal">
+      <p class="proj-sec-label mono"><b>03</b> Stack</p>
+      <div>
+        <h2>Tools that did the work</h2>
+        <ul class="bench-list">
+          <li><span class="skill">PyTorch</span><i class="leader" aria-hidden="true"></i><span class="note">training, packing, evaluation</span></li>
+          <li><span class="skill">Wav2Vec2 Conformer</span><i class="leader" aria-hidden="true"></i><span class="note">the base speech model</span></li>
+          <li><span class="skill">2 bit &amp; near binary packing</span><i class="leader" aria-hidden="true"></i><span class="note">tiny weight buffers</span></li>
+          <li><span class="skill">CTC decoder</span><i class="leader" aria-hidden="true"></i><span class="note">turning output into text, incrementally</span></li>
+          <li><span class="skill">AudioWorklet + WebSocket</span><i class="leader" aria-hidden="true"></i><span class="note">browser streaming demo</span></li>
+          <li><span class="skill">Cluster PBS scripts</span><i class="leader" aria-hidden="true"></i><span class="note">long GPU runs for ablations and evals</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="proj-sec reveal">
+      <p class="proj-sec-label mono"><b>04</b> Results</p>
+      <div>
+        <h2>What came out of it</h2>
+        <ul class="facts">
+          <li><strong>Baseline:</strong> 1.93% WER on test clean with 2.37 GB of FP32 weights.</li>
+          <li><strong>Accuracy winner:</strong> 2 bit FFN at 2.58% WER and 1.13 GB. That is about 52% smaller than the baseline.</li>
+          <li><strong>Compression winner:</strong> 2.74% WER and below 1 GB (989 MB). About 58% smaller.</li>
+          <li><strong>Honest caveat:</strong> packed inference is roughly 20× slower than FP32, because weights are unpacked at run time. No speedup is claimed anywhere.</li>
+          <li><strong>Streaming demo:</strong> a browser page records your microphone, streams PCM over a WebSocket and decodes with the real packed model using a bounded context stateful session. A bidirectional model can only be approximated this way, and the README says so.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="proj-sec reveal">
+      <p class="proj-sec-label mono"><b>05</b> Reading</p>
+      <div>
+        <h2>Research this builds on</h2>
+        <ul class="papers">
+          <li><a href="https://arxiv.org/abs/2006.11477" target="_blank" rel="noopener"><span class="pt">wav2vec 2.0: A Framework for Self Supervised Learning of Speech Representations</span><span class="pm">Baevski et al. · NeurIPS 2020<em>arXiv:2006.11477 ↗</em></span></a></li>
+          <li><a href="https://arxiv.org/abs/2005.08100" target="_blank" rel="noopener"><span class="pt">Conformer: Convolution augmented Transformer for Speech Recognition</span><span class="pm">Gulati et al. · Interspeech 2020<em>arXiv:2005.08100 ↗</em></span></a></li>
+          <li><a href="https://www.cs.toronto.edu/~graves/icml_2006.pdf" target="_blank" rel="noopener"><span class="pt">Connectionist Temporal Classification: Labelling Unsegmented Sequence Data with Recurrent Neural Networks</span><span class="pm">Graves et al. · ICML 2006<em>PDF ↗</em></span></a></li>
+          <li><a href="https://arxiv.org/abs/2103.13630" target="_blank" rel="noopener"><span class="pt">A Survey of Quantization Methods for Efficient Neural Network Inference</span><span class="pm">Gholami et al. · 2021<em>arXiv:2103.13630 ↗</em></span></a></li>
+          <li><a href="https://arxiv.org/abs/1605.04711" target="_blank" rel="noopener"><span class="pt">Ternary Weight Networks</span><span class="pm">Li et al. · 2016<em>arXiv:1605.04711 ↗</em></span></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <nav class="proj-next mono" aria-label="Project navigation">
+      <a href="../index.html#work">← All projects</a>
+      <a class="next-title" href="asr-one-bit-qwen.html">Next: One Bit Qwen ASR →</a>
+    </nav>
+
+  </main>
+
+  <footer class="foot mono">
+    <span>© 2026 Gunjan</span>
+    <span class="foot-status">[ open to work ]</span>
+    <span>Local time <b id="clock">00:00:00</b></span>
+  </footer>
+
+  <script src="../main.js" defer></script>
+</body>
+</html>

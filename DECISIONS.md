@@ -2,6 +2,34 @@
 
 Running record of what was decided and why. Newest on top. Full history in `logs.md`.
 
+## 2026-12-16 — v1.1.0: muted palette, new motion, real projects, project pages
+
+* **Palette (no neon):** replaced bright accents with muted earth tones: `--ochre #d4a15f` (was amber),
+  `--sage #9cbd9f` (was green), `--heather #b1a3c6` (was violet), `--clay #cd8a72` (was coral).
+  Removed accent coloured glows (`box-shadow` on active rail dot, `drop-shadow` on timeline trace),
+  softened shader brightness/bloom. `data-accent` values are now `ochre / sage / heather / clay`.
+* **Copy rule:** no `-`, `–` or `—` in visible text. Rewrote title/meta, hero, cards, bench,
+  timeline and footer copy accordingly. Negative numbers use the Unicode minus `−`.
+  Status dots (hero + footer) removed; replaced with plain `[ open to work ]` text.
+* **Hero shader:** added text safe zone (`u_mode`: wide screens dim the left copy column, portrait
+  screens hang the wave in a low band under the controls), click pulse rings (`u_pulse`), and
+  hero name pointer parallax (`--hx/--hy`).
+* **New motion:** About typewriter line (`#nowText`, phrases in `main.js → initTypist`, pauses
+  offscreen), scroll velocity ticker skew (ticker wrapped in `.ticker-wrap` to clip the bleed),
+  fixed top scroll progress hairline, ghost section number parallax, project cover scanner
+  sweep on hover. All transform/opacity, all inside the existing rAF scheduler.
+* **Work section:** replaced placeholder projects with the five real GitHub repos
+  (`ASR_1bit`, `ASR-1-bit-qwen-R2T2-approach`, `Schl-sselbild`, `Humanoid`,
+  `Mini-OS-Kernel-Simulator`) plus this portfolio. Copy comes from each repo's README,
+  including negative results. Card titles link to full breakdown pages.
+* **Project pages:** six new pages in `projects/*.html` reusing `style.css` + `main.js`.
+  Structure: plain words lede, The idea, How it works (steps), Stack, Results / status,
+  Reading (real papers / docs links), next and back nav. No per page JS. `<noscript>` fallback
+  keeps reveal content visible. Reason for separate pages (over inline expanders): shareable
+  URLs, room for easy language explanations, stack, method and papers per project.
+* **Contact:** email set to `gunjanp520@gmail.com`; LinkedIn and X links added.
+* **Fix:** mobile horizontal overflow caused by ticker negative margins (wrapped + clipped).
+
 ## 2026-12-16 — Site built, verified, published
 
 - Added `index.html`, `style.css`, `main.js` implementing the v1 design (see below).

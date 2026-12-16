@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3D Scene Change Detection · Gunjan</title>
+  <meta name="description" content="Two phone clips of one room go in; a labelled 3D list of what moved, appeared or vanished comes out. Explained in plain words: idea, method, stack, results and research.">
+  <meta name="theme-color" content="#0b0d0c">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b0d0c'/%3E%3Cpath d='M6 36C18 36 20 22 30 26S44 44 58 28' fill='none' stroke='%23d4a15f' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <noscript><style>.reveal { opacity: 1 !important; transform: none !important; }</style></noscript>
+</head>
+<body data-accent="sage">
+
+  <div class="grid-bg" aria-hidden="true"></div>
+  <div class="progress" aria-hidden="true"></div>
+  <div class="cursor" aria-hidden="true"><span class="cursor-dot"></span><span class="cursor-ring"></span></div>
+
+  <header class="proj-top mono">
+    <a href="../index.html">← Gunjan</a>
+    <span>P.04 / 06 · Computer Vision · 3D</span>
+  </header>
+
+  <main class="proj-wrap">
+
+    <section class="proj-hero">
+      <p class="proj-kicker mono">Project P.04</p>
+      <h1 class="proj-title">3D Scene Change Detection</h1>
+      <p class="proj-lede">
+        In plain words: film a room with your phone, change something in it, film it again.
+        This system builds one 3D model of the room and tells you what moved, what appeared and
+        what left.
+      </p>
+      <div class="proj-actions mono">
+        <a class="proj-link" href="https://github.com/Gunjan00001/Humanoid" target="_blank" rel="noopener">GitHub repo ↗</a>
+        <a class="proj-link ghost" href="../index.html#work">All projects</a>
+      </div>
+    </section>
+
+    <section class="proj-sec reveal">
+      <p class="proj-sec-label mono"><b>01</b> The idea</p>
+      <div>
+        <h2>What this project is</h2>
+        <div class="prose">
+          <p>The project lives in a repo named <strong>Humanoid</strong>, but its frozen release does one clear job: comparing two phone videos of the same small indoor space.</p>
+          <p>From the two clips it builds a <strong>shared 3D reconstruction</strong>. Objects are matched across both views, and a vision language model gives those objects names in plain English.</p>
+          <p>The output is a list of changes: <strong>moved, added or removed</strong>. Each one carries a label, a short natural language sentence and a 3D location you can inspect in a viewer. One command runs the whole pipeline; on a cluster it even submits and polls its own GPU job.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="proj-sec reveal">
+      <p class="proj-sec-label mono"><b>02</b> Method</p>
+      <div>
+        <h2>How it works</h2>
+        <ol class="steps">
+          <li>
+            <h3>Reconstruct the space</h3>
+            <p>VGGT 1B turns each phone clip into 3D geometry and camera information. Both clips end up in one shared coordinate frame, so the two moments in time can be compared directly.</p>
+          </li>
+          <li>
+            <h3>Match objects across time</h3>
+            <p>DINOv2 large features describe each object region. Comparing features across the two captures shows which objects stayed put, which moved, and which are new or gone.</p>
+          </li>
+          <li>
+            <h3>Name the changes</h3>
+            <p>Qwen3 VL looks at the matched objects and labels them, then a template turns each change into a short sentence. SAM 2 masks are available but off by default.</p>
+          </li>
+          <li>
+            <h3>Show and grade honestly</h3>
+            <p>A 3D viewer shows each change at its location. The docs keep both wins and losses, including an external benchmark where the pipeline scores zero.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="proj-sec reveal">
+      <p class="proj-sec-label mono"><b>03</b> Stack</p>
+      <div>
+        <h2>Tools that did the work</h2>
+        <ul class="bench-list">
+          <li><span class="skill">Python</span><i class="leader" aria-hidden="true"></i><span class="note">pipeline and tooling</span></li>
+          <li><span class="skill">VGGT 1B</span><i class="leader" aria-hidden="true"></i><span class="note">3D reconstruction from video</span></li>
+          <li><span class="skill">DINOv2 large</span><i class="leader" aria-hidden="true"></i><span class="note">object matching features</span></li>
+          <li><span class="skill">Qwen3 VL 32B Instruct</span><i class="leader" aria-hidden="true"></i><span class="note">naming objects, 8B fallback</span></li>
+          <li><span class="skill">SAM 2</span><i class="leader" aria-hidden="true"></i><span class="note">optional masks, off by default</span></li>
+          <li><span class="skill">3D viewer</span><i class="leader" aria-hidden="true"></i><span class="note">seeing each change in place</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="proj-sec reveal">
+      <p class="proj-sec-label mono"><b>04</b> Results</p>
+      <div>
+        <h2>What came out of it</h2>
+        <ul class="facts">
+          <li><strong>Development scenes:</strong> the frozen v1.0.0 finds 10 of 14 true changes across six scenes (71.4% recall), with 4 extras.</li>
+          <li><strong>Held out pair:</strong> it finds 2 of 5 changes on a pair it never saw during development.</li>
+          <li><strong>External benchmark:</strong> 0.0000 obj/sc AP on SceneDiff. 13 of 20 validation pairs could not be processed, and the rest had no true positives.</li>
+          <li><strong>Why:</strong> even perfect ground truth masks scored only 0.1147 through the adapter, so the adapter is not the cause. The pipeline is built for small tabletop scenes.</li>
+          <li><strong>Open about limits:</strong> the repo docs publish all of these numbers on purpose.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="proj-sec reveal">
+      <p class="proj-sec-label mono"><b>05</b> Reading</p>
+      <div>
+        <h2>Research this builds on</h2>
+        <ul class="papers">
+          <li><a href="https://arxiv.org/abs/2503.11651" target="_blank" rel="noopener"><span class="pt">VGGT: Visual Geometry Grounded Transformer</span><span class="pm">Wang et al. · CVPR 2025<em>arXiv:2503.11651 ↗</em></span></a></li>
+          <li><a href="https://arxiv.org/abs/2304.07193" target="_blank" rel="noopener"><span class="pt">DINOv2: Learning Robust Visual Features without Supervision</span><span class="pm">Oquab et al. · 2023<em>arXiv:2304.07193 ↗</em></span></a></li>
+          <li><a href="https://arxiv.org/abs/2408.00714" target="_blank" rel="noopener"><span class="pt">SAM 2: Segment Anything in Images and Videos</span><span class="pm">Ravi et al. · 2024<em>arXiv:2408.00714 ↗</em></span></a></li>
+          <li><a href="https://huggingface.co/Qwen/Qwen3-VL-32B-Instruct" target="_blank" rel="noopener"><span class="pt">Qwen3 VL 32B Instruct model card</span><span class="pm">Qwen · Hugging Face<em>Model card ↗</em></span></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <nav class="proj-next mono" aria-label="Project navigation">
+      <a href="../index.html#work">← All projects</a>
+      <a class="next-title" href="mini-os-kernel.html">Next: Mini OS Kernel Simulator →</a>
+    </nav>
+
+  </main>
+
+  <footer class="foot mono">
+    <span>© 2026 Gunjan</span>
+    <span class="foot-status">[ open to work ]</span>
+    <span>Local time <b id="clock">00:00:00</b></span>
+  </footer>
+
+  <script src="../main.js" defer></script>
+</body>
+</html>

@@ -132,6 +132,8 @@
     uniform vec2 u_res;
     uniform vec2 u_mouse;
     uniform float u_time;
+    uniform float u_mode;   // 0 = wide layout, 1 = portrait layout
+    uniform vec3  u_pulse;  // xy = click position (GL px), z = age in seconds (>= 2 = idle)
 
     float trace(float x, float t, float phase, float amp, float freq) {
       float y = 0.0;
@@ -144,6 +146,7 @@
     void main() {
       vec2 uv = (gl_FragCoord.xy - 0.5 * u_res) / u_res.y;
       vec2 m  = (u_mouse - 0.5 * u_res) / u_res.y;
+      vec2 q  = gl_FragCoord.xy / u_res;
       float dx = uv.x - m.x;
       float bend = exp(-dx * dx * 2.2);
 
@@ -153,7 +156,7 @@
         float fi = float(i);
         float amp = 0.040 + fi * 0.020;
         float freq = 2.7 + fi * 1.5;
-        float baseY = -0.13 + fi * 0.095;
+        float baseY = -0.13 + fi * 0.095 - 0.20 * u_mode;
         float x = uv.x * 1.4 + fi * 3.0;
 
         float y = baseY + trace(x, u_time, fi * 2.1, amp, freq);
@@ -163,28 +166,50 @@
 
         float d = abs(uv.y - y);
         float core = smoothstep(0.010, 0.0, d);
-        float glow = exp(-d * 34.0) * 0.34 + exp(-d * 8.0) * 0.10;
+        float glow = exp(-d * 34.0) * 0.24 + exp(-d * 8.0) * 0.06;
 
+        // muted, earth toned traces: ochre, sienna, sage (no neon)
         vec3 c;
         float k;
-        if (i == 0)      { c = vec3(1.00, 0.66, 0.30); k = 1.00; }
-        else if (i == 1) { c = vec3(1.00, 0.45, 0.22); k = 0.34; }
-        else             { c = vec3(0.50, 0.82, 0.66); k = 0.22; }
+        if (i == 0)      { c = vec3(0.83, 0.63, 0.37); k = 0.92; }
+        else if (i == 1) { c = vec3(0.72, 0.42, 0.28); k = 0.30; }
+        else             { c = vec3(0.61, 0.74, 0.62); k = 0.26; }
 
-        col += c * (core * 0.95 + glow) * k;
+        col += c * (core * 0.90 + glow) * k;
       }
 
       // cursor hotspot bloom
       float md = length(uv - m);
-      col += vec3(1.0, 0.68, 0.32) * exp(-md * 16.0) * 0.16;
+      col += vec3(0.83, 0.64, 0.40) * exp(-md * 16.0) * 0.10;
 
       // slow scan sweep
       float scanY = mix(0.56, -0.56, fract(u_time * 0.045));
       float scan = exp(-abs(uv.y - scanY) * 160.0);
-      col += vec3(1.0, 0.72, 0.36) * scan * 0.05;
+      col += vec3(0.84, 0.70, 0.46) * scan * 0.04;
 
-      // fade toward the bottom edge so it meets the ticker cleanly
-      col *= mix(0.35, 1.0, smoothstep(-0.5, -0.15, uv.y));
+      // text-safe zone: wide layout dims the copy column on the left; portrait
+      // layout keeps the wave in a low band beneath the controls
+      float safe;
+      if (u_mode > 0.5) {
+        safe = mix(1.0, 0.08, smoothstep(0.22, 0.40, q.y));
+      } else {
+        safe = mix(0.08, 1.0, smoothstep(0.34, 0.66, q.x));
+      }
+      col *= safe;
+
+      // click pulse — expanding rings answer the pointer
+      float age = u_pulse.z;
+      if (age < 1.2) {
+        vec2 p = (u_pulse.xy - 0.5 * u_res) / u_res.y;
+        float pd = length(uv - p);
+        float fadeOut = 1.0 - age / 1.2;
+        float ring1 = smoothstep(0.024, 0.0, abs(pd - age * 0.62)) * fadeOut;
+        float ring2 = smoothstep(0.012, 0.0, abs(pd - age * 0.30)) * fadeOut * 0.45;
+        col += vec3(0.84, 0.66, 0.40) * (ring1 + ring2) * 0.50;
+      }
+
+      // fade toward the bottom edge so the canvas meets the ticker cleanly
+      col *= (u_mode > 0.5) ? 1.0 : mix(0.35, 1.0, smoothstep(-0.5, -0.15, uv.y));
 
       col = clamp(col, 0.0, 1.0);
       float a = clamp(max(col.r, max(col.g, col.b)), 0.0, 1.0);
@@ -238,6 +263,8 @@
     const uRes = gl.getUniformLocation(prog, 'u_res');
     const uMouse = gl.getUniformLocation(prog, 'u_mouse');
     const uTime = gl.getUniformLocation(prog, 'u_time');
+    const uMode = gl.getUniformLocation(prog, 'u_mode');
+    const uPulse = gl.getUniformLocation(prog, 'u_pulse');
 
     gl.disable(gl.DEPTH_TEST);
     gl.enable(gl.BLEND);
@@ -248,6 +275,7 @@
     const m = { x: 0, y: 0 };   // smoothed pointer, CSS px, top-left origin
     let target = null;          // pointer position or null
     let lastT = 0;
+    let click = { x: 0, y: 0, t0: null, active: false };
 
     function resize() {
       const w = canvas.clientWidth || 1;
@@ -260,6 +288,7 @@
         canvas.height = ph;
       }
       gl.viewport(0, 0, pw, ph);
+      gl.uniform1f(uMode, (w / h) < 1 ? 1 : 0); // portrait layout hangs the wave low
       if (!target) { m.x = w * 0.68; m.y = h * 0.42; }
     }
 
@@ -279,6 +308,17 @@
       gl.clear(gl.COLOR_BUFFER_BIT);
       gl.uniform2f(uRes, canvas.width, canvas.height);
       gl.uniform2f(uMouse, m.x * dpr, canvas.height - m.y * dpr); // GL y origin = bottom
+
+      let age = 9; // idle: shader ignores ages >= 1.2
+      if (click.active) {
+        if (click.t0 === null) click.t0 = t;
+        age = t - click.t0;
+        if (age > 1.2) click.active = false;
+      }
+      const cx = click.active ? click.x : 0;
+      const cy = click.active ? click.y : 0;
+      gl.uniform3f(uPulse, cx * dpr, canvas.height - cy * dpr, age);
+
       gl.uniform1f(uTime, t);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     }
@@ -288,7 +328,8 @@
     return {
       resize,
       draw,
-      setPointer(x, y) { target = (x === null) ? null : { x, y }; }
+      setPointer(x, y) { target = (x === null) ? null : { x, y }; },
+      pulse(x, y) { click = { x, y, t0: null, active: true }; }
     };
   }
 
@@ -302,15 +343,39 @@
       return;
     }
 
+    const heroNameEl = $('.hero-name', hero);
+    const par = { x: 0, y: 0, tx: 0, ty: 0, moving: false };
+
+    const parallax = e => {
+      if (!heroNameEl || reduce) return;
+      const r = hero.getBoundingClientRect();
+      par.tx = -(((e.clientX - r.left) / r.width) - 0.5) * 14;
+      par.ty = -(((e.clientY - r.top) / r.height) - 0.5) * 8;
+      par.moving = true;
+      wake();
+    };
+
     const onMove = e => {
       const r = canvas.getBoundingClientRect();
       scope.setPointer(e.clientX - r.left, e.clientY - r.top);
+      parallax(e);
     };
-    const onLeave = () => scope.setPointer(null);
+    const onLeave = () => {
+      scope.setPointer(null);
+      if (heroNameEl && !reduce) { par.tx = 0; par.ty = 0; par.moving = true; wake(); }
+    };
+    const onDown = e => {
+      const r = canvas.getBoundingClientRect();
+      const x = e.clientX - r.left, y = e.clientY - r.top;
+      scope.setPointer(x, y);
+      if (!reduce) { scope.pulse(x, y); parallax(e); }
+    };
+    const onUp = e => { if (e.pointerType && e.pointerType !== 'mouse') onLeave(); };
+
     hero.addEventListener('pointermove', onMove, passive);
     hero.addEventListener('pointerleave', onLeave, passive);
-    hero.addEventListener('pointerdown', onMove, passive);
-    hero.addEventListener('pointerup', onLeave, passive);
+    hero.addEventListener('pointerdown', onDown, passive);
+    hero.addEventListener('pointerup', onUp, passive);
 
     let resizeDirty = false;
     addEventListener('resize', () => { resizeDirty = true; wake(); }, passive);
@@ -326,6 +391,21 @@
         return false;
       });
       return;
+    }
+
+    // hero name drifts a few pixels opposite the pointer (smoothing in rAF)
+    if (heroNameEl) {
+      tasks.push(dt => {
+        if (!par.moving) return false;
+        const k = 1 - Math.exp(-dt * 8);
+        par.x += (par.tx - par.x) * k;
+        par.y += (par.ty - par.y) * k;
+        const settled = Math.abs(par.tx - par.x) < 0.03 && Math.abs(par.ty - par.y) < 0.03;
+        if (settled) { par.x = par.tx; par.y = par.ty; par.moving = false; }
+        heroNameEl.style.setProperty('--hx', par.x.toFixed(2) + 'px');
+        heroNameEl.style.setProperty('--hy', par.y.toFixed(2) + 'px');
+        return par.moving;
+      });
     }
 
     let visible = true;
@@ -611,25 +691,54 @@
      Scroll-linked effects — grid parallax + timeline trace draw
      ------------------------------------------------------------ */
   const grid = $('.grid-bg');
+  const progressEl = $('.progress');
   const timeline = $('.timeline');
   const traceProgress = $('#traceProgress');
+  const secHeads = $$('.sec-head');
+  const ticker = $('.ticker');
   let scrollDirty = true;
+  let lastScrollY = window.scrollY || 0;
+  let tickTarget = 0, tickCur = 0;
 
   function updateScrollFx() {
+    const sy = window.scrollY || document.documentElement.scrollTop || 0;
+    const vh = window.innerHeight || 0;
+
     if (grid) {
-      const sy = window.scrollY || document.documentElement.scrollTop || 0;
       const y = reduce ? 0 : -sy * 0.04;
       grid.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0)`;
     }
+    if (progressEl) {
+      const max = Math.max(1, document.documentElement.scrollHeight - vh);
+      progressEl.style.transform = `scaleX(${clamp(sy / max, 0, 1).toFixed(4)})`;
+    }
     if (timeline && traceProgress) {
       const r = timeline.getBoundingClientRect();
-      const vh = window.innerHeight || 0;
       const p = reduce ? 1 : clamp((vh * 0.78 - r.top) / (r.height * 0.92), 0, 1);
       traceProgress.style.strokeDashoffset = String(1 - p);
     }
+    for (let i = 0; i < secHeads.length; i++) {
+      const el = secHeads[i];
+      const r = el.getBoundingClientRect();
+      const p = clamp((vh - r.top) / (vh + r.height), 0, 1) - 0.5;
+      el.style.setProperty('--num-y', reduce ? '0px' : (p * -90).toFixed(1) + 'px');
+    }
   }
 
-  addEventListener('scroll', () => { scrollDirty = true; wake(); }, passive);
+  addEventListener('scroll', () => {
+    scrollDirty = true;
+    const sy = window.scrollY || document.documentElement.scrollTop || 0;
+    const dy = sy - lastScrollY;
+    lastScrollY = sy;
+    if (ticker && !reduce) tickTarget = clamp(dy * 0.32, -5, 5);
+    wake();
+  }, passive);
+
+  addEventListener('resize', () => {
+    scrollDirty = true;
+    lastScrollY = window.scrollY || 0;
+    wake();
+  }, passive);
 
   tasks.push(() => {
     if (!scrollDirty) return false;
@@ -637,6 +746,78 @@
     updateScrollFx();
     return false;
   });
+
+  // ticker leans into fast scrolling, then eases back to level
+  tasks.push(dt => {
+    if (!ticker || reduce) return false;
+    if (Math.abs(tickCur) < 0.01 && Math.abs(tickTarget) < 0.01) return false;
+    const k = 1 - Math.exp(-dt * 12);
+    tickCur += (tickTarget - tickCur) * k;
+    tickTarget *= Math.exp(-dt * 7);
+    if (Math.abs(tickCur) < 0.02 && Math.abs(tickTarget) < 0.02) {
+      tickCur = 0; tickTarget = 0;
+      ticker.style.setProperty('--skew', '0deg');
+      return false;
+    }
+    ticker.style.setProperty('--skew', tickCur.toFixed(2) + 'deg');
+    return true;
+  });
+
+  /* ------------------------------------------------------------
+     About typewriter line — types, holds, deletes, loops.
+     Pauses automatically while the About section is offscreen.
+     ------------------------------------------------------------ */
+  function initTypist() {
+    const el = $('#nowText');
+    if (!el) return;
+    const phrases = [
+      'robot control loops & manipulation',
+      '1-bit speech recognition',
+      '3D scene change detection',
+      'XR privacy proofs-of-concept',
+      'forward-deployed AI systems'
+    ];
+    el.textContent = phrases[0];
+    if (reduce) return;
+
+    const section = $('#about') || el;
+    let visible = true;
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(entries => {
+        visible = entries[0].isIntersecting;
+        wake();
+      }, { threshold: 0.05 }).observe(section);
+    }
+
+    let pi = 0, ci = 0, deleting = false, nextAt = 0, lastWrite = 0;
+    el.textContent = '';
+    tasks.push(() => {
+      if (!visible) return false;
+      const now = performance.now();
+      if (!nextAt) { nextAt = now + 500; return true; }
+      if (now < nextAt) return true;
+      if (now - lastWrite < 28) return true;
+      lastWrite = now;
+      const phrase = phrases[pi];
+      if (!deleting) {
+        ci++;
+        el.textContent = phrase.slice(0, ci);
+        if (ci >= phrase.length) { deleting = true; nextAt = now + 1700; }
+        else nextAt = now + 42;
+      } else {
+        ci--;
+        el.textContent = phrase.slice(0, Math.max(0, ci));
+        if (ci <= 0) {
+          deleting = false;
+          ci = 0;
+          pi = (pi + 1) % phrases.length;
+          nextAt = now + 380;
+        } else nextAt = now + 20;
+      }
+      return true;
+    });
+    wake();
+  }
 
   /* ------------------------------------------------------------
      Project details toggle
@@ -736,6 +917,7 @@
   initCounters();
   initNav();
   initHeroScope();
+  initTypist();
   initScramble();
   initCursor();
   initTilt();

@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>This Portfolio · Gunjan</title>
+  <meta name="description" content="How this hand written portfolio works: a raw WebGL shader, one animation scheduler, three files, zero dependencies. Idea, method, stack and references.">
+  <meta name="theme-color" content="#0b0d0c">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b0d0c'/%3E%3Cpath d='M6 36C18 36 20 22 30 26S44 44 58 28' fill='none' stroke='%23d4a15f' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <noscript><style>.reveal { opacity: 1 !important; transform: none !important; }</style></noscript>
+</head>
+<body data-accent="ochre">
+
+  <div class="grid-bg" aria-hidden="true"></div>
+  <div class="progress" aria-hidden="true"></div>
+  <div class="cursor" aria-hidden="true"><span class="cursor-dot"></span><span class="cursor-ring"></span></div>
+
+  <header class="proj-top mono">
+    <a href="../index.html">← Gunjan</a>
+    <span>P.06 / 06 · Web · Graphics</span>
+  </header>
+
+  <main class="proj-wrap">
+
+    <section class="proj-hero">
+      <p class="proj-kicker mono">Project P.06</p>
+      <h1 class="proj-title">This Portfolio</h1>
+      <p class="proj-lede">
+        In plain words: this website. No framework, no build step: a few hand written files and
+        a small GPU program that draws the wave at the top.
+      </p>
+      <div class="proj-actions mono">
+        <a class="proj-link" href="https://github.com/Gunjan00001/Portfolio_01" target="_blank" rel="noopener">GitHub repo ↗</a>
+        <a class="proj-link ghost" href="../index.html#work">All projects</a>
+      </div>
+    </section>
+
+    <section class="proj-sec reveal">
+      <p class="proj-sec-label mono"><b>01</b> The idea</p>
+      <div>
+        <h2>What this project is</h2>
+        <div class="prose">
+          <p>Most portfolios are assembled from a template. This one is written by hand: <strong>index.html</strong>, <strong>style.css</strong> and <strong>main.js</strong>. There is nothing to install and nothing to compile.</p>
+          <p>The hero animation is a small <strong>WebGL fragment shader</strong> written in GLSL. It draws three muted signal traces on the GPU. They bend toward your pointer, and a click sends out a pulse ring.</p>
+          <p>All JavaScript motion runs through <strong>one shared requestAnimationFrame scheduler</strong>. When nothing is animating, or the tab is hidden, the loop sleeps, so the page stays quiet on your battery.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="proj-sec reveal">
+      <p class="proj-sec-label mono"><b>02</b> Method</p>
+      <div>
+        <h2>How it works</h2>
+        <ol class="steps">
+          <li>
+            <h3>Draw with the GPU</h3>
+            <p>A full screen quad runs one fragment shader. Traces come from layered sine waves, so the cost stays flat no matter how large the window is. The shader only renders while the hero is on screen.</p>
+          </li>
+          <li>
+            <h3>Keep motion cheap</h3>
+            <p>CSS only animates transform and opacity. Pointer smoothing, card tilt, magnetic buttons, the cursor ring, the typewriter line and the timeline draw all ease inside the same loop.</p>
+          </li>
+          <li>
+            <h3>Make the text win</h3>
+            <p>The shader dims the wave in the copy column on wide screens and moves it into a low band on phones, so animation never fights readability.</p>
+          </li>
+          <li>
+            <h3>Respect the reader</h3>
+            <p>When the system asks for reduced motion, animations switch off and the shader draws one still frame. Touch devices skip the custom cursor and the card tilt.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="proj-sec reveal">
+      <p class="proj-sec-label mono"><b>03</b> Stack</p>
+      <div>
+        <h2>Tools that did the work</h2>
+        <ul class="bench-list">
+          <li><span class="skill">HTML + CSS + vanilla JS</span><i class="leader" aria-hidden="true"></i><span class="note">the site files, hand written</span></li>
+          <li><span class="skill">WebGL + GLSL</span><i class="leader" aria-hidden="true"></i><span class="note">hero oscilloscope shader</span></li>
+          <li><span class="skill">requestAnimationFrame scheduler</span><i class="leader" aria-hidden="true"></i><span class="note">one loop for all JS motion</span></li>
+          <li><span class="skill">IntersectionObserver</span><i class="leader" aria-hidden="true"></i><span class="note">reveals, counters, visibility pauses</span></li>
+          <li><span class="skill">Fraunces + IBM Plex Mono</span><i class="leader" aria-hidden="true"></i><span class="note">display serif and lab notebook mono</span></li>
+          <li><span class="skill">GitHub Pages</span><i class="leader" aria-hidden="true"></i><span class="note">free static hosting</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="proj-sec reveal">
+      <p class="proj-sec-label mono"><b>04</b> Results</p>
+      <div>
+        <h2>What makes it different</h2>
+        <ul class="facts">
+          <li><strong>Zero dependencies</strong> and no build step. Two font links are the only external requests.</li>
+          <li><strong>One animation loop</strong> that sleeps when idle and cancels itself on hidden tabs.</li>
+          <li><strong>Fallback ready:</strong> if WebGL fails, the hero becomes a soft CSS glow instead of breaking.</li>
+          <li><strong>Open process:</strong> every edit is recorded in logs.md, and the repo carries its own rules, decisions and colour docs.</li>
+          <li><strong>Every project has its own page</strong> with a plain language breakdown, stack, method and reading list, this page included.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="proj-sec reveal">
+      <p class="proj-sec-label mono"><b>05</b> Reading</p>
+      <div>
+        <h2>References this builds on</h2>
+        <ul class="papers">
+          <li><a href="https://www.khronos.org/webgl/" target="_blank" rel="noopener"><span class="pt">WebGL Specification</span><span class="pm">Khronos Group<em>khronos.org ↗</em></span></a></li>
+          <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame" target="_blank" rel="noopener"><span class="pt">Window.requestAnimationFrame</span><span class="pm">MDN Web Docs<em>MDN ↗</em></span></a></li>
+          <li><a href="https://www.w3.org/TR/mediaqueries-5/#prefers-reduced-motion" target="_blank" rel="noopener"><span class="pt">Media Queries Level 5: prefers reduced motion</span><span class="pm">W3C<em>w3.org ↗</em></span></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <nav class="proj-next mono" aria-label="Project navigation">
+      <a href="../index.html#work">← All projects</a>
+      <a class="next-title" href="asr-one-bit.html">Next: One Bit Wav2Vec2 Conformer ASR →</a>
+    </nav>
+
+  </main>
+
+  <footer class="foot mono">
+    <span>© 2026 Gunjan</span>
+    <span class="foot-status">[ open to work ]</span>
+    <span>Local time <b id="clock">00:00:00</b></span>
+  </footer>
+
+  <script src="../main.js" defer></script>
+</body>
+</html>

@@ -10,8 +10,10 @@ No framework, no build step, no npm. Everything is `index.html` + `style.css` + 
    never delete or rewrite old entries. If it isn't in `logs.md`, it didn't happen.
 2. **Stay dependency-free.** No frameworks, no bundlers, no npm. Two Google Fonts `<link>`s are the
    only external requests. Icons/covers are inline SVG.
-3. **Stay 3 site files.** `index.html`, `style.css`, `main.js`. Don't split unless one exceeds
-   ~900 lines, and log the reason if you do.
+3. **Site layout.** Main page = `index.html` + `style.css` + `main.js` (shared by all pages).
+   Each project has its own page in `projects/*.html` that links `../style.css` and
+   `../main.js` (no per page JS). Don't add more shared files unless one exceeds ~900 lines;
+   log the reason if you do.
 4. **Design tokens live in `style.css` `:root` and in `COLORS.md`.** Changing a color means changing
    both, plus a `logs.md` entry. No raw hex values scattered outside `:root`.
 5. **Animation performance contract** (do not regress):
@@ -43,12 +45,26 @@ No framework, no build step, no npm. Everything is `index.html` + `style.css` + 
     - `bugs` — bug fixes, docs, logging-only or other non-feature changes
     Tag the release commit and push the tag (`git tag 1.0.1 && git push origin 1.0.1`), and note
     the tag in that commit's `logs.md` entry.
+11. **No dashes in visible copy.** Never use `-`, `–` or `—` in anything a visitor can read (body
+    copy, titles, meta descriptions, aria-label, buttons, alt text). Use spaces, `·`, `/`, `:`,
+    `,` or `→` instead. For negative numbers use the Unicode minus `−`. Exception: HTML
+    attributes that are code or URLs (href, class, id, data-*) keep their real characters
+    (repo names, file names).
+12. **No neon colours.** Use only the muted earth toned tokens in `COLORS.md`. No saturated
+    accent hues and no accent coloured `box-shadow` / `drop-shadow` / `filter` glows. Shader
+    colours must match the table in `COLORS.md`.
+13. **Project pages (`projects/*.html`).** Every project has one page containing: a "plain
+    words" lede, "The idea" prose, "How it works" numbered steps, "Stack" list (reuse
+    `.bench-list`), "Results / status" facts, "Reading" paper links with real URLs, and
+    next/back navigation. Every fact must trace to the project's repo README; never invent
+    numbers. Template: `projects/asr-one-bit.html`.
 
 ## File map
 
 | File | Purpose |
 |---|---|
-| `index.html` | All content + structure. |
+| `index.html` | Main page content + structure. |
+| `projects/*.html` | One deep dive page per project (plain words, method, stack, results, papers). |
 | `style.css` | Tokens, layout, CSS animations. |
 | `main.js` | rAF scheduler, WebGL hero shader, scramble, counters, tilt, magnetic button, cursor, timeline trace draw, nav/accent observer, copy-email, clock. |
 | `AGENTS.md` | These rules. |
