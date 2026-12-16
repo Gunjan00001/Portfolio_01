@@ -169,3 +169,7 @@ rewrite old entries. Format: `## YYYY-MM-DD HH:MM — <summary>` then Files / Wh
 - **Robot changes:** removed the click pulse/bloom ring, click flare multipliers and speaker port; click/tap now only nods and raises the right arm to wave. Face is now symmetric: two identical camera lens eyes (bezel, glass dome, sage iris ring, moving pupil), centred smile, centred antenna; added dark back plate on torso for the rear view.
 - **360° orbit:** drag anywhere on the hero rotates the robot (yaw, with release inertia) and tilts pitch ±0.5 rad; pointer capture keeps drags outside the hero; robot faces forward while dragging. Hints added in hero foot ("Drag the robot to rotate") and on phones ("drag the robot to spin it, tap it to make it wave").
 - **Verified:** desktop 1440x900 front view with room backdrop screenshot, simulated pointer drag (~330 px) rotates to the back view screenshot showing head back grooves, torso back, legs and boots; mobile 425x944 screenshot with room in the robot band, hint visible, no overflow (410 = 410); HUD updates; console clean apart from injected extension blob noise; JSON-LD parses; dash scan clean for visible copy.
+## 2026-12-16 — v1.6.1: remove accidentally committed stray file "in"
+
+- **Files:** deleted `in` (a 39 KB duplicate of style.css accidentally created by a shell redirect during testing and swept in by `git add -A` in v1.6.0). Tag `1.6.1`.
+- **Why:** repository hygiene; no site behaviour changes.
