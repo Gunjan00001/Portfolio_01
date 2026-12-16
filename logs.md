@@ -48,6 +48,16 @@ rewrite old entries. Format: `## YYYY-MM-DD HH:MM — <summary>` then Files / Wh
   `https://gunjan00001.github.io/Portfolio_01/`.
 - **Why:** User asked for proper documentation and a README for anyone visiting the repo.
 
+## 2026-12-16 — Versioning rule + tag `1.0.0`
+
+- **Files:** `AGENTS.md` — added rule 10: tags use `major.minor.bugs` (no `v` prefix); major =
+  redesign/breaking, minor = new section/feature/file, bugs = fixes/docs/logging-only. Tag the
+  release commit, push the tag, record it in `logs.md`.
+- **Tag:** `1.0.0` created on the release commit (the commit that adds this rule) and pushed.
+- **Local server note:** the temporary `python -m http.server 8765` used for verification was
+  stopped after testing — the site itself needs no server (open `index.html` directly or run
+  `python -m http.server 8765` → http://localhost:8765).
+
 ## 2026-12-16 — Checked reported 404 on Pages URL
 
 - **Files:** none (investigation only; `logs.md` entry added).

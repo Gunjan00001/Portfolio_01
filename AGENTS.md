@@ -37,6 +37,12 @@ No framework, no build step, no npm. Everything is `index.html` + `style.css` + 
    listing every changed fact. Do not invent facts the resume doesn't support.
 9. Don't paste marketing fluff ("passionate", "leveraging cutting-edge"). Voice: first-person,
    plain, technical, short sentences.
+10. **Version tags are `major.minor.bugs`** — no `v` prefix (e.g. `1.0.0`).
+    - `major` — redesign, breaking structure or content model change
+    - `minor` — new section, feature or file
+    - `bugs` — bug fixes, docs, logging-only or other non-feature changes
+    Tag the release commit and push the tag (`git tag 1.0.1 && git push origin 1.0.1`), and note
+    the tag in that commit's `logs.md` entry.
 
 ## File map
 
