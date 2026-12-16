@@ -48,3 +48,12 @@ rewrite old entries. Format: `## YYYY-MM-DD HH:MM — <summary>` then Files / Wh
   `https://gunjan00001.github.io/Portfolio_01/`.
 - **Why:** User asked for proper documentation and a README for anyone visiting the repo.
 
+## 2026-12-16 — Published to GitHub + GitHub Pages
+
+- **Files:** `.git/` initialized on branch `main`; all 8 files committed (`7c4cbec`) and pushed
+  to `https://github.com/Gunjan00001/Portfolio_01.git` (remote was empty).
+- **What:** enabled GitHub Pages via API — source `main`, path `/`, HTTPS enforced.
+- **Verified live:** `https://gunjan00001.github.io/Portfolio_01/` → HTTP 200, title present;
+  `style.css`, `main.js`, `README.md`, `logs.md` all HTTP 200 on the Pages URL.
+- **Why:** User asked to upload everything to GitHub with proper documentation.
+
