@@ -15,7 +15,7 @@ Education: third year engineering student, B.Tech, 6th semester
 Focus areas: Robotics · Machine Learning · Applied AI · Forward Deployed Engineering
 Experience: student projects only so far; no industry experience yet. Everything listed here is open source or academic/personal work.
 Portfolio site hero: C-01, a raymarched white and black 3D robot (raw WebGL GLSL shader) that follows the cursor with its head and camera eye, blinks, and waves on click.
-Status: open to internships (internships or early career roles in robotics, ML, applied AI or forward deployed engineering)
+Status: open to product-driven work (product-driven work or early career roles in robotics, ML, applied AI or forward deployed engineering)
 
 Contact
 - Email: gunjanp520@gmail.com
@@ -35,7 +35,7 @@ Hero line
 About (bench notes)
 "I'm a third year engineering student working where software meets the physical world: tuning controllers on real hardware, debugging training runs, and sitting with the people who will use a tool to make sure it actually fits their day.
 
-My path runs through four lanes: robotics, machine learning, applied AI and forward deployed engineering. The overlap is the point: systems that are built, tested, and actually used. I'm in my sixth semester now, looking for internships where I can do this on a real team."
+My path runs through four lanes: robotics, machine learning, applied AI and forward deployed engineering. The overlap is the point: systems that are built, tested, and actually used. I'm in my sixth semester now, looking for a team where I can build product-driven systems end to end."
 
 Numbers shown on the site
 - Focus areas: 4 (robotics, ML, AI, FDE)

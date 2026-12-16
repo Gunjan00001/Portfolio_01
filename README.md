@@ -1,7 +1,7 @@
 # Portfolio · Gunjan
 
 A hand written portfolio for **Gunjan**, a third year engineering student working across
-**Robotics · Machine Learning · Applied AI · Forward Deployed Engineering**. Open to internships.
+**Robotics · Machine Learning · Applied AI · Forward Deployed Engineering**. Open to product-driven work.
 
 **Live site:** https://gunjan00001.github.io/Portfolio_01/
 
@@ -15,7 +15,7 @@ Contact: **gunjanp520@gmail.com**
 
 This site is built to be read by people and by machines:
 
-* **Profile snapshot:** Gunjan, third year engineering student (B.Tech, 6th semester), focus areas robotics, machine learning, applied AI and forward deployed engineering. Student projects only so far; no industry experience claimed. Seeking internships.
+* **Profile snapshot:** Gunjan, third year engineering student (B.Tech, 6th semester), focus areas robotics, machine learning, applied AI and forward deployed engineering. Student projects only so far; no industry experience claimed. Open to product-driven work.
 * **`llms.txt`**: a compact index of the profile, skills and projects for LLM agents (includes the truthful numbers shown on the site: 4 focus areas, 5 public projects, 3rd year of study).
 * **`llms-full.txt`**: the complete readable text of the whole site (profile, every skill, every project write up, papers) in one file.
 * **JSON-LD structured data** on every page: `Person` + `ProfilePage` + `ItemList` on the home page, `SoftwareSourceCode` on each project page (name, description, code repository, language, keywords, author, sameAs links).

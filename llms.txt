@@ -4,7 +4,7 @@
 
 Site: https://gunjan00001.github.io/Portfolio_01/
 Language: en
-Status: open to internships
+Status: open to product-driven work
 
 ## Profile
 
@@ -12,7 +12,7 @@ Status: open to internships
 - Education: third year engineering student, B.Tech, 6th semester
 - Focus areas: Robotics, Machine Learning, Applied AI, Forward Deployed Engineering
 - Experience: student projects only so far, no industry experience yet. All work listed here is open source or academic/personal.
-- Seeking: internships or early career roles in robotics, machine learning, applied AI or forward deployed engineering
+- Seeking: product-driven work or early career roles in robotics, machine learning, applied AI or forward deployed engineering
 - Email: gunjanp520@gmail.com
 - GitHub: https://github.com/Gunjan00001
 - LinkedIn: https://www.linkedin.com/in/gunjan-pal-796093284/

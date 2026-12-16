@@ -234,7 +234,7 @@
 
       // ---------------- body group (slight turn toward the pointer) ----------------
       vec3 bq = q - vec3(0.0, -0.25, 0.0);
-      bq.xz = rot(u_look.x * 0.16) * bq.xz;
+      bq.xz = rot(u_look.x * 0.22) * bq.xz;
       bq += vec3(0.0, -0.25, 0.0);
 
       float tShell = sdRoundBox(bq - vec3(0.0, -0.055, 0.0), vec3(0.145, 0.092, 0.085), 0.10);
@@ -244,11 +244,13 @@
 
       float tDark = sdRoundBox(bq - vec3(0.0, -0.06, 0.128), vec3(0.075, 0.05, 0.02), 0.04);
       tDark = min(tDark, sdRoundBox(bq - vec3(0.0, -0.05, -0.148), vec3(0.08, 0.06, 0.02), 0.04)); // back plate
+      tDark = min(tDark, sdTorusZ(bq - vec3(0.0, -0.055, 0.188), vec2(0.052, 0.011))); // chest core ring
       tDark = min(tDark, sdCapsule(bq, vec3(0.0, 0.06, 0.0), vec3(0.0, 0.17, 0.0), 0.082));
       tDark = min(tDark, sdTorusY(bq - vec3(0.0, 0.115, 0.0), vec2(0.082, 0.022)));
       tDark = min(tDark, sdRoundBox(bq - vec3(0.0, -0.25, 0.0), vec3(0.125, 0.03, 0.075), 0.055));
       darkD = min(darkD, tDark);
       sageD = min(sageD, sdSphere(bq - vec3(0.0, -0.055, 0.182), 0.03));
+      ochD = min(ochD, sdSphere(vec3(abs(bq.x), bq.y, bq.z) - vec3(0.322, 0.052, 0.064), 0.019)); // shoulder bolts
 
       // arms (screen right arm waves on tap)
       float aS, aD;
@@ -274,8 +276,8 @@
 
       // ---------------- head group ----------------
       vec3 hq = q - vec3(0.0, 0.16, 0.0);
-      float yaw = u_look.x * 0.52;
-      float pitch = -u_look.y * 0.26;
+      float yaw = u_look.x * 0.74;
+      float pitch = -u_look.y * 0.36;
       pitch += -0.12 * sin(min(u_click, 1.2) * 9.0) * exp(-u_click * 3.5);
       hq.xz = rot(yaw) * hq.xz;
       hq.yz = rot(pitch) * hq.yz;
@@ -300,16 +302,18 @@
       darkD = min(darkD, sdCapsule(h, vec3(0.0, 0.385, 0.0), tipA, 0.014));
       ochD = min(ochD, sdSphere(h - tipA, 0.045));
 
-      // ---- two matching camera lens eyes (mirrored) ----
-      vec3 e = hm - vec3(0.165, 0.045, 0.352);
-      e.xz = rot(-0.42) * e.xz;
-      darkD = min(darkD, sdCylZ(e - vec3(0.0, 0.0, 0.014), 0.128, 0.045));
-      darkD = min(darkD, sdTorusZ(e - vec3(0.0, 0.0, 0.058), vec2(0.126, 0.018)));
-      glassD = min(glassD, sdSphere(e - vec3(0.0, 0.0, 0.02), 0.10));
+      // ---- two matching camera lens eyes (mirrored, forward facing) ----
+      vec3 e = hm - vec3(0.160, 0.038, 0.358);
+      e.xz = rot(-0.22) * e.xz;
+      darkD = min(darkD, sdCylZ(e - vec3(0.0, 0.0, 0.014), 0.134, 0.045));
+      darkD = min(darkD, sdTorusZ(e - vec3(0.0, 0.0, 0.058), vec2(0.132, 0.018)));
+      glassD = min(glassD, sdSphere(e - vec3(0.0, 0.0, 0.02), 0.106));
       float sgnx = h.x < 0.0 ? 1.0 : -1.0;
       vec2 lk = vec2(u_look.x * sgnx, u_look.y);
-      sageD = min(sageD, sdTorusZ(e - vec3(lk.x * 0.010, lk.y * 0.008, 0.108), vec2(0.056, 0.0095)));
-      sageD = min(sageD, sdSphere(e - vec3(lk.x * 0.05, lk.y * 0.042, 0.112), 0.025));
+      float ll = length(lk);
+      if (ll > 1.0) lk /= ll;
+      sageD = min(sageD, sdTorusZ(e - vec3(lk.x * 0.018, lk.y * 0.018, 0.112), vec2(0.060, 0.0105)));
+      sageD = min(sageD, sdSphere(e - vec3(lk.x * 0.058, lk.y * 0.052, 0.116), 0.026));
 
       // ---- small centred smile ----
       float smile = sdCapsule(h, vec3(-0.06, -0.106, 0.372), vec3(0.0, -0.128, 0.386), 0.0105);
@@ -383,7 +387,7 @@
       vec2 uv = (gl_FragCoord.xy - 0.5 * u_res) / u_res.y;
       vec2 suv = uv * u_view.z + u_view.xy;
 
-      vec3 ro = vec3(u_look.x * 0.16, 0.14 + u_look.y * 0.07, 3.2);
+      vec3 ro = vec3(u_look.x * 0.09, 0.14 + u_look.y * 0.04, 3.2);
       vec3 ta = vec3(0.0, 0.06, 0.0);
       vec3 ww = normalize(ta - ro);
       vec3 uu = normalize(cross(vec3(0.0, 1.0, 0.0), ww));
@@ -515,7 +519,7 @@
     let throttle = false; // last resort: render at ~32 fps instead of blurring further
     let lastDrawT = 0;
     let lastAngles = { yaw: 0, pitch: 0 };
-    let ptr = null; // pointer in CSS px relative to canvas, or null
+    let ptr = null; // client coordinates of the pointer, or null
     let lastT = 0;
     let click = { t0: null, on: false };
     let look = { x: 0, y: 0 };
@@ -596,18 +600,21 @@
         }
       }
 
-      // optics target: pointer relative to the hero centre, or a slow scan
+      // optics target: pointer position relative to the canvas (follows anywhere on the page)
       let gx, gy;
       if (dragging) {
         gx = 0; gy = 0;
       } else if (ptr) {
-        gx = Math.max(-1, Math.min(1, ((ptr.x / w) - 0.5) * 2.2));
-        gy = Math.max(-1, Math.min(1, -(((ptr.y / h) - 0.48) * 2.2)));
+        const r = canvas.getBoundingClientRect();
+        const px = ptr.x - r.left;
+        const py = ptr.y - r.top;
+        gx = Math.max(-1, Math.min(1, ((px / w) - 0.5) * 2.0));
+        gy = Math.max(-1, Math.min(1, -(((py / h) - 0.5) * 2.0)));
       } else {
         gx = Math.sin(t * 0.42) * 0.55;
         gy = Math.sin(t * 0.29 + 1.2) * 0.30;
       }
-      const k = 1 - Math.exp(-dt * 6);
+      const k = 1 - Math.exp(-dt * 7);
       look.x += (gx - look.x) * k;
       look.y += (gy - look.y) * k;
 
@@ -636,8 +643,8 @@
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
 
       lastAngles = {
-        yaw: Math.round(look.x * 0.52 * 180 / Math.PI),
-        pitch: Math.round(-look.y * 0.26 * 180 / Math.PI)
+        yaw: Math.round(look.x * 0.74 * 180 / Math.PI),
+        pitch: Math.round(-look.y * 0.36 * 180 / Math.PI)
       };
       return lastAngles;
     }
@@ -688,8 +695,7 @@
 
     const onDown = e => {
       if (e.pointerType === 'mouse' && e.button !== 0) return;
-      const r = canvas.getBoundingClientRect();
-      scope.setPointer(e.clientX - r.left, e.clientY - r.top);
+      scope.setPointer(e.clientX, e.clientY);
       orbit.dragging = true;
       orbit.moved = 0;
       orbit.vyaw = 0;
@@ -700,8 +706,7 @@
       parallax(e);
     };
     const onMove = e => {
-      const r = canvas.getBoundingClientRect();
-      scope.setPointer(e.clientX - r.left, e.clientY - r.top);
+      scope.setPointer(e.clientX, e.clientY);
       if (orbit.dragging) {
         const dx = e.clientX - orbit.lastX;
         const dy = e.clientY - orbit.lastY;
@@ -733,8 +738,8 @@
     };
 
     hero.addEventListener('pointerdown', onDown, passive);
-    hero.addEventListener('pointermove', onMove, passive);
-    hero.addEventListener('pointerleave', onLeave, passive);
+    addEventListener('pointermove', onMove, passive);
+    document.documentElement.addEventListener('pointerleave', onLeave, passive);
     addEventListener('pointerup', onUp, passive);
     addEventListener('pointercancel', onUp, passive);
 

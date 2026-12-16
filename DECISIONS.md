@@ -2,6 +2,27 @@
 
 Running record of what was decided and why. Newest on top. Full history in `logs.md`.
 
+## 2026-12-17 — v1.7.0: robot tracks the cursor properly, better eyes and face; status wording
+
+* **Cursor following fixed and strengthened.** Pointer tracking moved from a hero-only listener to
+  a window `pointermove` listener with client coordinates converted against the canvas rect at
+  draw time (no stale rect after scroll; the robot follows the pointer anywhere over the page
+  while the hero is on screen, and leaves to the idle scan only when the pointer leaves the
+  window). Full-range mapping: ±1 across the canvas width and height, smoothing gain raised to
+  `1 - exp(-dt*7)`. Gains raised: head yaw ±0.74 rad (~42°), pitch ±0.36 rad, body yaw ±0.22
+  rad; camera parallax reduced to 0.09 so the robot itself does the turning. HUD multipliers
+  updated to match. Pupils and iris rings shift up to 0.058 / 0.018 with the look vector,
+  clamped to unit length, on both eyes in the same screen direction.
+* **Robot face and shell polish.** The two lens eyes are now much more forward facing (tilt
+  0.22 rad instead of 0.42) and slightly larger (housing 0.134, bezel 0.132, glass 0.106, iris
+  ring 0.060, pupil 0.026), so it looks straight at you and reads the look direction clearly.
+  Added a dark torus framing the chest core light and small ochre shoulder bolts; kept the back
+  plate, panel grooves, smile, centred antenna, orbit and wave.
+* **Status wording.** Replaced "open to internships" with **`[ open to product-driven work ]`**
+  in the hero, footer, meta/OG descriptions, JSON-LD `seeks` and descriptions, about bio,
+  `llms.txt`, `llms-full.txt` and README (no "internship" or "job" wording left in current
+  copy; old log entries are historical and unchanged).
+
 ## 2026-12-16 — v1.6.2: robot sharpness restored (native resolution baseline)
 
 * **Why:** v1.6.0's 0.62x internal canvas (dropping to 0.36x) looked blurry on desktop.
