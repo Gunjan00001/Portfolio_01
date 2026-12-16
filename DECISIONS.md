@@ -2,6 +2,19 @@
 
 Running record of what was decided and why. Newest on top. Full history in `logs.md`.
 
+## 2026-12-17 — v1.7.1: fix inverted head and body follow direction
+
+* **Bug:** in v1.7.0 the pointer-to-rotation mapping was inverted on both axes: pointer left/up
+  produced a positive HUD yaw but rotated the face to screen right and downward, so the robot
+  looked away from the cursor (user screenshot: cursor top-left, face right).
+* **Fix:** flip the signs at the source in `main.js` GLSL: head `yaw = -u_look.x * 0.78`,
+  `pitch = u_look.y * 0.38`, body `rot(-u_look.x * 0.24)`; the HUD now reports the visual
+  direction (yaw positive = turning right, pitch positive = looking up). Nod dip stays negative.
+  Eye pupils were already moving toward the cursor and are unchanged.
+* **Verified with screenshots at 900x620:** pointer top-left (60,110) → HUD `YAW −39° · PITCH
+  +13°`, face and pupils point screen-left and up; pointer bottom-right (850,560) → HUD `YAW
+  +41° · PITCH −22°`, face and pupils point screen-right and down.
+
 ## 2026-12-17 — v1.7.0: robot tracks the cursor properly, better eyes and face; status wording
 
 * **Cursor following fixed and strengthened.** Pointer tracking moved from a hero-only listener to

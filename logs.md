@@ -186,3 +186,9 @@ rewrite old entries. Format: `## YYYY-MM-DD HH:MM — <summary>` then Files / Wh
 - **Robot polish:** lens eyes more forward facing (0.22 rad tilt) and larger (housing 0.134, bezel 0.132, glass 0.106, iris 0.060, pupil 0.026); dark torus ring around the chest core; ochre shoulder bolts. Back plate, grooves, smile, antenna, orbit and wave kept.
 - **Status wording:** replaced every current "open to internships / seeking internships / internships" with "open to product-driven work" (hero status, footer status, og description, JSON-LD descriptions and seeks, about bio line, llms.txt, llms-full.txt, README). Verified zero "intern" matches left in current copy files.
 - **Verified:** 1180x760 local screenshot with pointer at right shows head/body turned (+34° yaw, -07° pitch on HUD), both pupils looking right, forward-facing lenses, chest ring & shoulder bolts visible; canvas 1456x950 (1.25x DPR baseline) sharp; shader compiles (no no-gl); status text shows `[ open to product-driven work ]` in hero and footer.
+## 2026-12-17 — v1.7.1: fix robot head and body turning away from the cursor (inverted signs)
+
+- **Files:** `main.js`, all 6 HTML pages (`?v=1.7.1`), `DECISIONS.md`, `logs.md`. Tag `1.7.1`.
+- **What:** flipped the look rotation signs in the hero shader: head yaw `-u_look.x * 0.78`, head pitch `u_look.y * 0.38`, body yaw `-u_look.x * 0.24` (v1.7.0 had the sample rotation inverted, so pointer left/up turned the face screen right/down while the HUD showed the opposite). HUD yaw/pitch now match the visible direction; pupil offsets were already correct.
+- **Verified:** 900x620 screenshots: pointer top-left → HUD `YAW −39° · PITCH +13°` with face and pupils pointing left and up; pointer bottom-right → HUD `YAW +41° · PITCH −22°` with face and pupils pointing right and down.
+- **Why:** user reported the robot was still not following the cursor and shared a screenshot showing cursor top-left with the robot facing right.

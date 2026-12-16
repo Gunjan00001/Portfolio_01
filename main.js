@@ -234,7 +234,7 @@
 
       // ---------------- body group (slight turn toward the pointer) ----------------
       vec3 bq = q - vec3(0.0, -0.25, 0.0);
-      bq.xz = rot(u_look.x * 0.22) * bq.xz;
+      bq.xz = rot(-u_look.x * 0.24) * bq.xz;
       bq += vec3(0.0, -0.25, 0.0);
 
       float tShell = sdRoundBox(bq - vec3(0.0, -0.055, 0.0), vec3(0.145, 0.092, 0.085), 0.10);
@@ -276,8 +276,8 @@
 
       // ---------------- head group ----------------
       vec3 hq = q - vec3(0.0, 0.16, 0.0);
-      float yaw = u_look.x * 0.74;
-      float pitch = -u_look.y * 0.36;
+      float yaw = -u_look.x * 0.78;
+      float pitch = u_look.y * 0.38;
       pitch += -0.12 * sin(min(u_click, 1.2) * 9.0) * exp(-u_click * 3.5);
       hq.xz = rot(yaw) * hq.xz;
       hq.yz = rot(pitch) * hq.yz;
@@ -643,8 +643,8 @@
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
 
       lastAngles = {
-        yaw: Math.round(look.x * 0.74 * 180 / Math.PI),
-        pitch: Math.round(-look.y * 0.36 * 180 / Math.PI)
+        yaw: Math.round(look.x * 0.78 * 180 / Math.PI),
+        pitch: Math.round(look.y * 0.38 * 180 / Math.PI)
       };
       return lastAngles;
     }
