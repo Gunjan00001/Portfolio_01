@@ -47,7 +47,9 @@ No framework, no build step, no npm. Everything is `index.html` + `style.css` + 
     - `minor` — new section, feature or file
     - `bugs` — bug fixes, docs, logging-only or other non-feature changes
     Tag the release commit and push the tag (`git tag 1.0.1 && git push origin 1.0.1`), and note
-    the tag in that commit's `logs.md` entry.
+    the tag in that commit's `logs.md` entry. Bump the `?v=X.Y.Z` query on every `style.css` and
+    `main.js` link in all pages with each release: GitHub Pages caches assets for 10 minutes, so
+    without the bump returning visitors keep the old script and CSS.
 11. **No dashes in visible copy.** Never use `-`, `–` or `—` in anything a visitor can read (body
     copy, titles, meta descriptions, aria-label, buttons, alt text). Use spaces, `·`, `/`, `:`,
     `,` or `→` instead. For negative numbers use the Unicode minus `−`. Exception: HTML

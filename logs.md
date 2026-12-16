@@ -156,3 +156,8 @@ rewrite old entries. Format: `## YYYY-MM-DD HH:MM — <summary>` then Files / Wh
 - **Leadership edits:** Student Council removed; JYC / JP Youth Club replaced by Jaypee Youth Club (management club of the college) in the Why section strip, bench Event management note, JSON-LD memberOf (3 orgs), `llms.txt`, `llms-full.txt`, README.
 - **Checks:** visible copy dash scan clean (CSP meta attributes are policy values, not copy); JSON-LD parses on all 6 pages; 6 pages with CSP; 33 target=_blank links all noopener noreferrer; hero screenshots at 1440x900 (idle, pointer right, pointer left, wave override frame), 425x944 (no headspace, robot between CTA and ticker) and 768x944 (content from top, robot right). Wave, follow and looks verified; self hosted fonts and zero external requests kept.
 - **Why:** User feedback round: robot should follow cursor and resemble the sketch, be white/black, remove mobile/tablet headspace, remove portfolio project, remove Student Council and JYC (use Jaypee Youth Club), change robot/landing background.
+## 2026-12-16 — v1.5.1: cache busting for style.css and main.js
+
+- **Files:** all 6 HTML pages (`style.css?v=1.5.0`, `main.js?v=1.5.0`), `AGENTS.md` rule 10 note, `logs.md`. Tag `1.5.1`.
+- **What:** GitHub Pages serves assets with `Cache-Control: max-age=600`, so returning visitors could keep the old v1.4.0 `main.js` (dark robot) and `style.css` for up to ten minutes even after the new HTML was live. Added a release query string to every stylesheet and script link and documented the bump rule in AGENTS.md rule 10.
+- **Why:** User reported the live site still showing the previous robot; server side checks confirmed the live files were v1.5.0, so the cause was browser cache.
