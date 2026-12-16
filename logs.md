@@ -173,3 +173,9 @@ rewrite old entries. Format: `## YYYY-MM-DD HH:MM — <summary>` then Files / Wh
 
 - **Files:** deleted `in` (a 39 KB duplicate of style.css accidentally created by a shell redirect during testing and swept in by `git add -A` in v1.6.0). Tag `1.6.1`.
 - **Why:** repository hygiene; no site behaviour changes.
+## 2026-12-16 — v1.6.2: fix blurry robot (native sharp resolution baseline, throttle instead of blur)
+
+- **Files:** `main.js`, all 6 HTML pages (`?v=1.6.2`), `README.md`, `AGENTS.md`, `DECISIONS.md`, `logs.md`. Tag `1.6.2`.
+- **What:** replaced the 0.62x–0.36x internal render scale with a native sharp baseline: canvas = CSS px × min(DPR, 1.5) capped by pixel budget (1.5M desktop, 0.95M portrait) → 1425x900 on a 1440x900 DPR 1 screen (previous was 884x558). Adaptive resolution now only flexes 0.82x–1.12x around that baseline; further slowness enables a ~32 fps frame throttle instead of dropping below 0.82x. Paid for the pixels by halving SDF work: mirrored legs and ears via abs(x), 3 head groove tori instead of 5, 64 march steps, 8 shadow steps, 3 AO taps. Removed the brief soft-alpha silhouette experiment (partial coverage on an early hit made interior pixels translucent and ghosted in screenshots; hits are opaque again with tight epsilon 0.0012).
+- **Verified:** canvas 1425x900 on 1440x900 desktop, crisp robot screenshot with room backdrop, no ghosting, no console errors; syntax and JSON-LD checks pass.
+- **Why:** user said the robot was blurry.

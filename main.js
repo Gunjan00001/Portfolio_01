@@ -258,26 +258,19 @@
       armSD(lq, u_wave, aS, aD);
       shellD = min(shellD, aS); darkD = min(darkD, aD);
 
-      // ---------------- legs (stand still in robot space) ----------------
-      vec3 mq = q; mq.x = -mq.x;
-      float legS = sdCapsule(q, vec3(0.145, -0.28, 0.0), vec3(0.155, -0.46, 0.0), 0.068);
-      legS = smin(legS, sdCapsule(q, vec3(0.155, -0.52, 0.0), vec3(0.165, -0.66, 0.005), 0.064), 0.03);
-      legS = smin(legS, sdRoundBox(q - vec3(0.17, -0.79, 0.03), vec3(0.085, 0.035, 0.115), 0.06), 0.04);
-      float legS2 = sdCapsule(mq, vec3(0.145, -0.28, 0.0), vec3(0.155, -0.46, 0.0), 0.068);
-      legS2 = smin(legS2, sdCapsule(mq, vec3(0.155, -0.52, 0.0), vec3(0.165, -0.66, 0.005), 0.064), 0.03);
-      legS2 = smin(legS2, sdRoundBox(mq - vec3(0.17, -0.79, 0.03), vec3(0.085, 0.035, 0.115), 0.06), 0.04);
-      shellD = min(shellD, min(legS, legS2));
+      // ---------------- legs (mirrored, stand still in robot space) ----------------
+      vec3 lg = q; lg.x = abs(lg.x);
+      float legS = sdCapsule(lg, vec3(0.145, -0.28, 0.0), vec3(0.155, -0.46, 0.0), 0.068);
+      legS = smin(legS, sdCapsule(lg, vec3(0.155, -0.52, 0.0), vec3(0.165, -0.66, 0.005), 0.064), 0.03);
+      legS = smin(legS, sdRoundBox(lg - vec3(0.17, -0.79, 0.03), vec3(0.085, 0.035, 0.115), 0.06), 0.04);
+      shellD = min(shellD, legS);
 
-      float legD = sdSphere(q - vec3(0.155, -0.285, 0.0), 0.085);
-      legD = min(legD, sdSphere(q - vec3(0.155, -0.49, 0.005), 0.078));
-      legD = min(legD, sdSphere(q - vec3(0.165, -0.675, 0.005), 0.058));
-      legD = min(legD, sdRoundBox(q - vec3(0.17, -0.852, 0.03), vec3(0.085, 0.012, 0.115), 0.048));
-      float legD2 = sdSphere(mq - vec3(0.155, -0.285, 0.0), 0.085);
-      legD2 = min(legD2, sdSphere(mq - vec3(0.155, -0.49, 0.005), 0.078));
-      legD2 = min(legD2, sdSphere(mq - vec3(0.165, -0.675, 0.005), 0.058));
-      legD2 = min(legD2, sdRoundBox(mq - vec3(0.17, -0.852, 0.03), vec3(0.085, 0.012, 0.115), 0.048));
-      darkD = min(darkD, min(legD, legD2));
-      ochD = min(ochD, min(sdSphere(q - vec3(0.155, -0.49, 0.084), 0.021), sdSphere(mq - vec3(0.155, -0.49, 0.084), 0.021)));
+      float legD = sdSphere(lg - vec3(0.155, -0.285, 0.0), 0.085);
+      legD = min(legD, sdSphere(lg - vec3(0.155, -0.49, 0.005), 0.078));
+      legD = min(legD, sdSphere(lg - vec3(0.165, -0.675, 0.005), 0.058));
+      legD = min(legD, sdRoundBox(lg - vec3(0.17, -0.852, 0.03), vec3(0.085, 0.012, 0.115), 0.048));
+      darkD = min(darkD, legD);
+      ochD = min(ochD, sdSphere(lg - vec3(0.155, -0.49, 0.084), 0.021));
 
       // ---------------- head group ----------------
       vec3 hq = q - vec3(0.0, 0.16, 0.0);
@@ -290,24 +283,16 @@
 
       float head = length(h) - 0.40;
       float gr = sdTorusY(h, vec2(0.40, 0.0065));
-      gr = min(gr, sdTorusY(h - vec3(0.0, 0.215, 0.0), vec2(0.3373, 0.0065)));
-      gr = min(gr, sdTorusY(h + vec3(0.0, 0.215, 0.0), vec2(0.3373, 0.0065)));
       gr = min(gr, sdTorusZ(h, vec2(0.40, 0.0065)));
       gr = min(gr, sdTorusX(h, vec2(0.40, 0.0065)));
       head = max(head, -gr);
 
-      float ear = sdCylX(h - vec3(0.392, -0.02, -0.02), 0.105, 0.045);
-      ear = min(ear, sdCylX(h - vec3(-0.392, -0.02, -0.02), 0.105, 0.045));
+      vec3 hm = h; hm.x = abs(hm.x);
+      float ear = sdCylX(hm - vec3(0.392, -0.02, -0.02), 0.105, 0.045);
       head = smin(head, ear, 0.025);
       shellD = min(shellD, head);
-      darkD = min(darkD, min(
-        sdTorusX(h - vec3(0.438, -0.02, -0.02), vec2(0.105, 0.018)),
-        sdTorusX(h - vec3(-0.438, -0.02, -0.02), vec2(0.105, 0.018))
-      ));
-      ochD = min(ochD, min(
-        sdSphere(h - vec3(0.432, -0.02, -0.02), 0.032),
-        sdSphere(h - vec3(-0.432, -0.02, -0.02), 0.032)
-      ));
+      darkD = min(darkD, sdTorusX(hm - vec3(0.438, -0.02, -0.02), vec2(0.105, 0.018)));
+      ochD = min(ochD, sdSphere(hm - vec3(0.432, -0.02, -0.02), 0.032));
 
       // antenna, centred on top
       float sway = sin(t * 1.6) * 0.03 + u_look.x * 0.03;
@@ -316,7 +301,6 @@
       ochD = min(ochD, sdSphere(h - tipA, 0.045));
 
       // ---- two matching camera lens eyes (mirrored) ----
-      vec3 hm = h; hm.x = abs(hm.x);
       vec3 e = hm - vec3(0.165, 0.045, 0.352);
       e.xz = rot(-0.42) * e.xz;
       darkD = min(darkD, sdCylZ(e - vec3(0.0, 0.0, 0.014), 0.128, 0.045));
@@ -341,22 +325,23 @@
       return res;
     }
 
-    float raymarch(vec3 ro, vec3 rd) {
+    // returns vec2(distance, coverage)
+    vec2 raymarch(vec3 ro, vec3 rd) {
       vec3 oc = ro - vec3(0.0, 0.06, 0.0);
       float b = dot(oc, rd);
       float c = dot(oc, oc) - 1.75 * 1.75;
       float h = b * b - c;
-      if (h < 0.0) return -1.0;
+      if (h < 0.0) return vec2(-1.0, 0.0);
       h = sqrt(h);
       float t = max(0.0, -b - h);
       float tmax = -b + h;
-      for (int i = 0; i < 60; i++) {
+      for (int i = 0; i < 64; i++) {
         vec2 m = map(ro + rd * t);
-        if (m.x < 0.0014) return t;
+        if (m.x < 0.0012) return vec2(t, 1.0);
         t += m.x * 0.88;
         if (t > tmax) break;
       }
-      return -1.0;
+      return vec2(-1.0, 0.0);
     }
 
     vec3 calcNormal(vec3 p) {
@@ -373,7 +358,7 @@
     float softShadow(vec3 ro, vec3 rd, float tmin, float tmax, float k) {
       float res = 1.0;
       float t = tmin;
-      for (int i = 0; i < 12; i++) {
+      for (int i = 0; i < 8; i++) {
         float h = map(ro + rd * t).x;
         res = min(res, k * h / t);
         t += clamp(h, 0.03, 0.28);
@@ -385,8 +370,8 @@
     float calcAO(vec3 p, vec3 n) {
       float occ = 0.0;
       float sca = 1.0;
-      for (int i = 0; i < 4; i++) {
-        float h = 0.014 + 0.13 * float(i);
+      for (int i = 0; i < 3; i++) {
+        float h = 0.016 + 0.16 * float(i);
         float d = map(p + n * h).x;
         occ += (h - d) * sca;
         sca *= 0.72;
@@ -405,13 +390,14 @@
       vec3 vv = cross(ww, uu);
       vec3 rd = normalize(suv.x * uu + suv.y * vv + 1.52 * ww);
 
-      float t = raymarch(ro, rd);
-      if (t < 0.0) {
+      vec2 hit = raymarch(ro, rd);
+      if (hit.x < 0.0) {
         gl_FragColor = vec4(0.0, 0.0, 0.0, 0.0);
         return;
       }
+      float cov = hit.y;
 
-      vec3 p = ro + rd * t;
+      vec3 p = ro + rd * hit.x;
       float id = map(p).y;
       vec3 n = calcNormal(p);
       vec3 v = -rd;
@@ -464,7 +450,7 @@
 
       col = col / (1.0 + col * 0.50);
       col = pow(clamp(col, 0.0, 1.0), vec3(1.0 / 2.2));
-      gl_FragColor = vec4(col, 1.0);
+      gl_FragColor = vec4(col * cov, cov);
     }
   `;
 
@@ -525,7 +511,10 @@
     gl.clearColor(0, 0, 0, 0);
 
     let pw = 1, ph = 1, compact = false;
-    let quality = 0; // 0 = pick a base, then adapt
+    let qMul = 1; // adaptive multiplier around the native sharp baseline (0.82..1.12)
+    let throttle = false; // last resort: render at ~32 fps instead of blurring further
+    let lastDrawT = 0;
+    let lastAngles = { yaw: 0, pitch: 0 };
     let ptr = null; // pointer in CSS px relative to canvas, or null
     let lastT = 0;
     let click = { t0: null, on: false };
@@ -535,19 +524,23 @@
     let ema = 0.016;
     let frames = 0;
 
-    function limits() {
-      return compact ? { min: 0.5, max: 1.15 } : { min: 0.36, max: 0.8 };
+    // native sharp baseline: CSS pixels x DPR (capped 1.5), limited by a pixel budget
+    function baseline(w, h) {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      let q = Math.min(dpr, 1.5);
+      const maxPix = (w / h < 1.0) ? 950000 : 1500000;
+      q = Math.min(q, Math.sqrt(maxPix / Math.max(1, w * h)));
+      return Math.max(0.6, q);
     }
 
     function resize() {
       const w = canvas.clientWidth || 1;
       const h = canvas.clientHeight || 1;
       compact = (w / h) < 1.0;
-      if (!quality) quality = compact ? 0.95 : 0.62;
-      const lim = limits();
-      quality = Math.max(lim.min, Math.min(lim.max, quality));
-      pw = Math.max(1, Math.round(w * quality));
-      ph = Math.max(1, Math.round(h * quality));
+      qMul = Math.max(0.82, Math.min(1.12, qMul));
+      const q = baseline(w, h) * qMul;
+      pw = Math.max(1, Math.round(w * q));
+      ph = Math.max(1, Math.round(h * q));
       if (canvas.width !== pw || canvas.height !== ph) {
         canvas.width = pw;
         canvas.height = ph;
@@ -572,24 +565,34 @@
     }
 
     function draw(t) {
+      if (throttle && lastDrawT && (t - lastDrawT) < 0.030) return lastAngles;
+      lastDrawT = t;
       const w = canvas.clientWidth || 1;
       const h = canvas.clientHeight || 1;
       const rawDt = lastT ? Math.max(0.001, t - lastT) : 0.016;
       const dt = Math.min(rawDt, 0.05);
       lastT = t;
 
-      // adaptive internal resolution: keep frame time near 16 ms
+      // stay sharp: adapt resolution only between 0.82x and 1.12x of the native baseline,
+      // then fall back to ~32 fps instead of blurring the robot
       ema = ema * 0.92 + Math.min(rawDt, 0.25) * 0.08;
       frames++;
-      if (frames >= 45) {
+      if (frames >= 40) {
         frames = 0;
-        const lim = limits();
-        if (ema > 0.027 && quality > lim.min) {
-          quality = Math.max(lim.min, quality * 0.86);
-          resize();
-        } else if (ema < 0.017 && quality < lim.max) {
-          quality = Math.min(lim.max, quality * 1.07);
-          resize();
+        if (ema > 0.028) {
+          if (qMul > 0.83) {
+            qMul = Math.max(0.82, qMul * 0.9);
+            resize();
+          } else {
+            throttle = true;
+          }
+        } else if (ema < 0.0175) {
+          if (throttle) {
+            throttle = false;
+          } else if (qMul < 1.11) {
+            qMul = Math.min(1.12, qMul * 1.05);
+            resize();
+          }
         }
       }
 
@@ -632,9 +635,11 @@
       gl.uniform3f(uView, v[0], v[1], v[2]);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
 
-      const yaw = Math.round(look.x * 0.52 * 180 / Math.PI);
-      const pitch = Math.round(-look.y * 0.26 * 180 / Math.PI);
-      return { yaw, pitch };
+      lastAngles = {
+        yaw: Math.round(look.x * 0.52 * 180 / Math.PI),
+        pitch: Math.round(-look.y * 0.26 * 180 / Math.PI)
+      };
+      return lastAngles;
     }
 
     resize();

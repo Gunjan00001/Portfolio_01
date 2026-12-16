@@ -115,7 +115,8 @@ backdrop; head, body and both lens eyes follow the pointer; HUD yaw/pitch change
 bloom burst), role scramble, letter stagger, counters once-only (04, 05, 03), project tilt +
 expand, copy email toast, rail active state + accent morph (6 sections), no page background
 grid, reduced-motion, self hosted fonts load, hero starts at the top on phones and tablets with
-no dead space, adaptive hero resolution conserves frame time. Validate the JSON-LD blocks parse,
+no dead space, hero renders sharp at its native resolution baseline and only flexes 0.82x to
+1.12x before throttling to 32 fps. Validate the JSON-LD blocks parse,
 `llms-full.txt` names every project, CSP causes no site violations, and re-run the checks in
 SECURITY.md.
 

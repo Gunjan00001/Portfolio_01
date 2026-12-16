@@ -2,6 +2,20 @@
 
 Running record of what was decided and why. Newest on top. Full history in `logs.md`.
 
+## 2026-12-16 — v1.6.2: robot sharpness restored (native resolution baseline)
+
+* **Why:** v1.6.0's 0.62x internal canvas (dropping to 0.36x) looked blurry on desktop.
+* **Resolution policy:** internal canvas = CSS pixels × min(DPR, 1.5), capped by a pixel budget
+  (1.5M desktop, 0.95M portrait). On a 1440x900 DPR 1 screen that is 1425x900 native (was
+  884x558). Adaptive scaling only flexes between 0.82x and 1.12x of that baseline; if the frame
+  time is still above ~28 ms at 0.82x, the renderer throttles to ~32 fps instead of going any
+  blurrier. Fast GPUs can climb to 1.12x (slight supersample).
+* **Shader cost cuts to pay for it:** 64 march steps, 8 shadow steps, 3 AO taps, 3 head groove
+  tori instead of 5, ears and legs mirrored with `abs(x)` (one evaluation per side instead of
+  two), same visual design. Tried a soft-alpha silhouette (partial coverage where the march
+  stops near the surface) but it made interior pixels semi-transparent and ghosted on the
+  software rasterizer, so hits are opaque again with the original tight hit epsilon.
+
 ## 2026-12-16 — v1.6.0: sunset studio backdrop, smoother raymarcher, symmetric eyes, orbit to 360°, no bloom burst
 
 * **Landing background**: `.hero` now has `background-image: url('assets/room.svg')` (cover,
