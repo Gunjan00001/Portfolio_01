@@ -8,8 +8,10 @@ No framework, no build step, no npm. Everything is `index.html` + `style.css` + 
 1. **Log everything.** Every edit, content change, placeholder swap, color tweak, decision, or fix
    MUST get an entry appended to `logs.md` (date, what changed, which files, why). Append-only —
    never delete or rewrite old entries. If it isn't in `logs.md`, it didn't happen.
-2. **Stay dependency-free.** No frameworks, no bundlers, no npm. Two Google Fonts `<link>`s are the
-   only external requests. Icons/covers are inline SVG.
+2. **Stay dependency-free.** No frameworks, no bundlers, no npm. **Zero third party requests at
+   runtime:** Fraunces and IBM Plex Mono (latin subsets) are self hosted as woff2 files in
+   `assets/fonts/` and declared with `@font-face` at the top of `style.css`. Icons/covers are
+   inline SVG.
 3. **Site layout.** Main page = `index.html` + `style.css` + `main.js` (shared by all pages).
    Each project has its own page in `projects/*.html` that links `../style.css` and
    `../main.js` (no per page JS). Don't add more shared files unless one exceeds ~900 lines;
@@ -65,7 +67,21 @@ No framework, no build step, no npm. Everything is `index.html` + `style.css` + 
     `SoftwareSourceCode`), `llms.txt`, `llms-full.txt`, `sitemap.xml` (add a `<url>` for any new
     page) and `robots.txt` (must stay open: never block crawlers). Keep the canonical URL
     `https://gunjan00001.github.io/Portfolio_01/...` accurate on every page. All visible facts
-    must exist as real HTML text (no text baked into images, no JS only content).
+    must exist as real HTML text (no text baked into images, no JS only content). Never state
+    experience, numbers or results the owner does not have; see SECURITY.md and the resume rule.
+15. **Security baseline (do not weaken).**
+    - Every page keeps the CSP meta: `default-src 'none'; script-src 'self'; style-src 'self'
+      'unsafe-inline'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none';
+      upgrade-insecure-requests` and `<meta name="referrer" content="strict-origin-when-cross-origin">`.
+      Test changes in a browser: zero CSP violations from site code.
+    - Keep zero third party runtime requests (self hosted fonts in `assets/fonts/`).
+    - Every `target="_blank"` link uses `rel="noopener noreferrer"`; no `http://` links.
+    - No `eval`, `new Function`, `innerHTML`/`outerHTML`/`insertAdjacentHTML`, `document.write`,
+      `fetch`/XHR, cookies, web storage, `window.open` or inline `on*` attributes. Write dynamic
+      text with `textContent` only.
+    - No secrets, tokens or `.env` files in the repo or its history. Keep `SECURITY.md` and
+      `.well-known/security.txt` (bump `Expires` when within a year). Record each security
+      review in `logs.md`.
 
 ## File map
 
@@ -74,7 +90,8 @@ No framework, no build step, no npm. Everything is `index.html` + `style.css` + 
 | `index.html` | Main page content + structure. |
 | `projects/*.html` | One deep dive page per project (plain words, method, stack, results, papers). |
 | `style.css` | Tokens, layout, CSS animations. |
-| `main.js` | rAF scheduler, WebGL GLSL hero instrument (2 link IK robot arm + policy network), scramble, typewriter, counters, tilt, magnetic button, cursor, ticker skew, nav/accent observer, copy-email, clock. |
+| `main.js` | rAF scheduler, WebGL GLSL hero robot (raymarched SDF, optics tracking, blink, click nod), scramble, typewriter, counters, tilt, magnetic button, cursor, ticker skew, nav/accent observer, copy-email, clock. |
+| `assets/fonts/*.woff2` | Self hosted Fraunces + IBM Plex Mono latin subsets (zero external requests). |
 | `AGENTS.md` | These rules. |
 | `DECISIONS.md` | Chosen approach + what was deliberately skipped. |
 | `COLORS.md` | Palette tokens, role→hue mapping, usage rules. |
@@ -83,14 +100,17 @@ No framework, no build step, no npm. Everything is `index.html` + `style.css` + 
 | `robots.txt` | Open to all crawlers + AI agents; points to the sitemap. |
 | `sitemap.xml` | All 7 page URLs. |
 | `llms.txt` · `llms-full.txt` | Compact + full plain text of the profile and projects for AI agents. |
+| `SECURITY.md` | Threat model, controls, checks run and residual risks. |
+| `.well-known/security.txt` | RFC 9116 disclosure contact (bump `Expires` yearly). |
 
 ## Verify before claiming done
 
-Open `index.html` directly (file://). Check: no console errors, hero instrument (robot arm IK
-follows the pointer, joints and gripper move, policy network pulses, HUD angles change, click
-pulse rings), role scramble, letter stagger, counters once-only, project tilt + expand, copy
-email toast, rail active state + accent morph (5 sections), no page background grid,
-reduced-motion. Also validate the JSON-LD blocks parse and `llms-full.txt` names every project.
+Open `index.html` directly (file://). Check: no console errors (ignore injected browser extension noise), hero
+robot C-01 (raymarched 3D, head tracks the pointer, eyes blink, HUD yaw/pitch changes, click
+nods and shows a pulse ring), role scramble, letter stagger, counters once-only, project tilt +
+expand, copy email toast, rail active state + accent morph (6 sections), no page background
+grid, reduced-motion, self hosted fonts load. Validate the JSON-LD blocks parse, `llms-full.txt`
+names every project, CSP causes no site violations, and re-run the checks in SECURITY.md.
 
 Responsive matrix (no horizontal overflow, no clipped text, comfortable tap targets):
 320x568 · 375x812 · 768x1024 · 1024x768 · 1440x900 · 1920x1080 · 844x390 (short landscape).

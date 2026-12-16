@@ -1,28 +1,39 @@
 # Gunjan
 
-> Robotics, machine learning, applied AI and forward deployed engineer. I build systems that leave the screen: robot arms that move precisely, models that hold up in production, and AI tools that ship where the work actually happens.
+> Third year engineering student (B.Tech, 6th semester) working across robotics, machine learning, applied AI and forward deployed engineering. Builds public projects: low bit speech recognition, an XR privacy demo, 3D scene change detection, a Rust kernel simulator, and a hand written portfolio with a raymarched robot hero.
 
 Site: https://gunjan00001.github.io/Portfolio_01/
 Language: en
-Status: open to work
+Status: open to internships
 
 ## Profile
 
 - Name: Gunjan (also appears as Gunjan Pal)
-- Roles: Robotics Engineer, Machine Learning Engineer, Applied AI Engineer, Forward Deployed Engineer
+- Education: third year engineering student, B.Tech, 6th semester
+- Focus areas: Robotics, Machine Learning, Applied AI, Forward Deployed Engineering
+- Experience: student projects only so far, no industry experience yet. All work listed here is open source or academic/personal.
+- Seeking: internships or early career roles in robotics, machine learning, applied AI or forward deployed engineering
 - Email: gunjanp520@gmail.com
 - GitHub: https://github.com/Gunjan00001
 - LinkedIn: https://www.linkedin.com/in/gunjan-pal-796093284/
 - X: https://x.com/Gunjanpaljii
-- Bio: I work where software meets the physical world: tuning controllers on real hardware, debugging training runs, and sitting with operators to make tools that actually fit their day. My path runs through four lanes (robotics, machine learning, applied AI and forward deployed engineering) and the overlap is the point: systems that are built, shipped, and actually used.
+- Bio: I'm a third year engineering student working where software meets the physical world: tuning controllers on real hardware, debugging training runs, and sitting with the people who will use a tool to make sure it actually fits their day. My path runs through four lanes (robotics, machine learning, applied AI and forward deployed engineering) and the overlap is the point: systems that are built, tested, and actually used.
 
 ## Why hire me
 
-- I cover the whole stack: hardware, models and deployment on one bench (robotics, ML, applied AI, forward deployed engineering).
+I'm a third year engineering student who doesn't stop at a demo. I find out what the work actually needs, build the system, measure it honestly and show the results.
+
+- I cover the whole stack: hardware, models and deployment on one bench (robotics, ML, applied AI, forward deployed engineering). I learn end to end.
 - I measure honestly: my write ups publish the numbers that hurt (packed inference about 20x slower than FP32; 0.0000 on an external 3D scene change benchmark).
 - I make hard ideas easy to use: every project is explained in plain words, in talks and in demos.
 - I own outcomes and bring people along: accountability, responsibility, mentoring, customer empathy and public speaking.
 - I lead teams: Head of CICR (Creative and Innovation Cell in Robotics), Management Head of the Dronotics Club, with Student Council and JYC (JP Youth Club, the Jaypee Youth Club management club) experience.
+
+## Numbers shown on the site
+
+- Focus areas: 4 (robotics, ML, AI, FDE)
+- Public projects: 6 (five open source repos plus this portfolio)
+- Year of study: 3rd year, B.Tech, 6th semester
 
 ## Projects
 
@@ -31,7 +42,7 @@ Status: open to work
 - [Schlüsselbild](https://gunjan00001.github.io/Portfolio_01/projects/schluesselbild.html): Encrypted pages that only reveal their secret through a Meta Quest 3 passthrough AR overlay. AES 256 GCM ciphertext printed as segmented QR codes; Unity and C# MVP, 111 EditMode tests. Code: https://github.com/Gunjan00001/Schl-sselbild
 - [3D Scene Change Detection](https://gunjan00001.github.io/Portfolio_01/projects/scene-change-3d.html): Two phone clips of one room go in; a labelled 3D list of what moved, appeared or vanished comes out. VGGT 1B, DINOv2 large, Qwen3 VL 32B. Code: https://github.com/Gunjan00001/Humanoid
 - [Mini OS Kernel Simulator](https://gunjan00001.github.io/Portfolio_01/projects/mini-os-kernel.html): A miniature OS kernel simulator in Rust: process management, CPU scheduling, memory and paging, synchronization, IPC, deadlock handling, driven from a colourised terminal UI. Code: https://github.com/Gunjan00001/Mini-OS-Kernel-Simulator
-- [This Portfolio](https://gunjan00001.github.io/Portfolio_01/projects/portfolio.html): Hand written HTML, CSS and vanilla JS with a raw WebGL GLSL hero (two link robot arm solving inverse kinematics toward the pointer plus a policy network). Zero dependencies. Code: https://github.com/Gunjan00001/Portfolio_01
+- [This Portfolio](https://gunjan00001.github.io/Portfolio_01/projects/portfolio.html): Hand written HTML, CSS and vanilla JS with a raw WebGL GLSL hero: C-01, a raymarched 3D robot with tracking optics, blinking eyes, click nod and studio lighting. Zero dependencies. Code: https://github.com/Gunjan00001/Portfolio_01
 
 ## Skills
 

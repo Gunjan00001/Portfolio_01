@@ -6,6 +6,8 @@
   <title>This Portfolio · Gunjan</title>
   <meta name="description" content="How this hand written portfolio works: a raw WebGL shader, one animation scheduler, three files, zero dependencies. Idea, method, stack and references.">
   <meta name="theme-color" content="#0b0d0c">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="author" content="Gunjan">
   <meta name="robots" content="index,follow">
   <link rel="canonical" href="https://gunjan00001.github.io/Portfolio_01/projects/portfolio.html">
@@ -15,9 +17,6 @@
   <meta name="twitter:title" content="This Portfolio · Gunjan">
   <meta name="color-scheme" content="dark">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b0d0c'/%3E%3Cpath d='M6 36C18 36 20 22 30 26S44 44 58 28' fill='none' stroke='%23d4a15f' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../style.css">
   <noscript><style>.reveal { opacity: 1 !important; transform: none !important; }</style></noscript>
   <script type="application/ld+json">
@@ -25,11 +24,11 @@
   "@context": "https://schema.org",
   "@type": "SoftwareSourceCode",
   "name": "This Portfolio",
-  "description": "Hand written HTML, CSS and vanilla JS portfolio with a raw WebGL GLSL hero: a two link robot arm solving inverse kinematics toward the pointer plus a pulsing policy network. Zero dependencies.",
+  "description": "Hand written HTML, CSS and vanilla JS portfolio with a raw WebGL GLSL hero: a raymarched 3D robot (C-01) with tracking optics, blinking eyes and studio lighting. Zero dependencies.",
   "url": "https://gunjan00001.github.io/Portfolio_01/projects/portfolio.html",
   "codeRepository": "https://github.com/Gunjan00001/Portfolio_01",
   "programmingLanguage": "JavaScript",
-  "keywords": "portfolio, WebGL, GLSL, inverse kinematics, robot arm, neural network animation, vanilla JavaScript, HTML, CSS",
+  "keywords": "portfolio, WebGL, GLSL, raymarching, signed distance fields, robot animation, vanilla JavaScript, HTML, CSS",
   "author": {
     "@type": "Person",
     "@id": "https://gunjan00001.github.io/Portfolio_01/#person",
@@ -63,10 +62,11 @@
       <h1 class="proj-title">This Portfolio</h1>
       <p class="proj-lede">
         In plain words: this website. No framework, no build step: a few hand written files and
-        a small GPU program that draws the wave at the top.
+        a small GPU program that renders the friendly robot at the top, which follows your
+        cursor, blinks, and nods when you click.
       </p>
       <div class="proj-actions mono">
-        <a class="proj-link" href="https://github.com/Gunjan00001/Portfolio_01" target="_blank" rel="noopener">GitHub repo ↗</a>
+        <a class="proj-link" href="https://github.com/Gunjan00001/Portfolio_01" target="_blank" rel="noopener noreferrer">GitHub repo ↗</a>
         <a class="proj-link ghost" href="../index.html#work">All projects</a>
       </div>
     </section>
@@ -77,8 +77,8 @@
         <h2>What this project is</h2>
         <div class="prose">
           <p>Most portfolios are assembled from a template. This one is written by hand: <strong>index.html</strong>, <strong>style.css</strong> and <strong>main.js</strong>. There is nothing to install and nothing to compile.</p>
-          <p>The hero animation is a small <strong>WebGL fragment shader</strong> written in GLSL. It draws three muted signal traces on the GPU. They bend toward your pointer, and a click sends out a pulse ring.</p>
-          <p>All JavaScript motion runs through <strong>one shared requestAnimationFrame scheduler</strong>. When nothing is animating, or the tab is hidden, the loop sleeps, so the page stays quiet on your battery.</p>
+          <p>The hero is a live 3D robot called <strong>C-01</strong>, drawn by a raw <strong>WebGL fragment shader</strong> written in GLSL. One shader raymarches a signed distance field: a rounded head, a glossy visor, blinking emissive eyes that track your pointer, an antenna, a chest core, studio lights, soft shadows and ambient occlusion. Clicking makes it nod and sends an expanding ring; a small mono HUD shows the live yaw and pitch.</p>
+          <p>All JavaScript motion runs through <strong>one shared requestAnimationFrame scheduler</strong>. When nothing is animating, or the tab is hidden, the loop sleeps, so the page stays quiet on battery.</p>
         </div>
       </div>
     </section>
@@ -90,15 +90,15 @@
         <ol class="steps">
           <li>
             <h3>Draw with the GPU</h3>
-            <p>A full screen quad runs one fragment shader. Traces come from layered sine waves, so the cost stays flat no matter how large the window is. The shader only renders while the hero is on screen.</p>
+            <p>A full screen quad runs one fragment raymarcher. The robot, its visor, eyes and accents are all signed distance shapes in GLSL, lit with a soft shadow and ambient occlusion. A bounding sphere early out keeps the cost low, and the shader only renders while the hero is on screen.</p>
           </li>
           <li>
             <h3>Keep motion cheap</h3>
-            <p>CSS only animates transform and opacity. Pointer smoothing, card tilt, magnetic buttons, the cursor ring, the typewriter line and the timeline draw all ease inside the same loop.</p>
+            <p>CSS only animates transform and opacity. Optics tracking and smoothing, card tilt, magnetic buttons, the cursor ring, the typewriter line, ticker skew and the scroll progress hairline all ease inside the same loop.</p>
           </li>
           <li>
             <h3>Make the text win</h3>
-            <p>The shader dims the wave in the copy column on wide screens and moves it into a low band on phones, so animation never fights readability.</p>
+            <p>The robot sits in the right half on wide screens and peeks up from a low band on portrait screens, so the animation never fights the copy for attention.</p>
           </li>
           <li>
             <h3>Respect the reader</h3>
@@ -114,7 +114,7 @@
         <h2>Tools that did the work</h2>
         <ul class="bench-list">
           <li><span class="skill">HTML + CSS + vanilla JS</span><i class="leader" aria-hidden="true"></i><span class="note">the site files, hand written</span></li>
-          <li><span class="skill">WebGL + GLSL</span><i class="leader" aria-hidden="true"></i><span class="note">hero oscilloscope shader</span></li>
+          <li><span class="skill">WebGL + GLSL</span><i class="leader" aria-hidden="true"></i><span class="note">hero robot raymarcher</span></li>
           <li><span class="skill">requestAnimationFrame scheduler</span><i class="leader" aria-hidden="true"></i><span class="note">one loop for all JS motion</span></li>
           <li><span class="skill">IntersectionObserver</span><i class="leader" aria-hidden="true"></i><span class="note">reveals, counters, visibility pauses</span></li>
           <li><span class="skill">Fraunces + IBM Plex Mono</span><i class="leader" aria-hidden="true"></i><span class="note">display serif and lab notebook mono</span></li>
@@ -142,9 +142,9 @@
       <div>
         <h2>References this builds on</h2>
         <ul class="papers">
-          <li><a href="https://www.khronos.org/webgl/" target="_blank" rel="noopener"><span class="pt">WebGL Specification</span><span class="pm">Khronos Group<em>khronos.org ↗</em></span></a></li>
-          <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame" target="_blank" rel="noopener"><span class="pt">Window.requestAnimationFrame</span><span class="pm">MDN Web Docs<em>MDN ↗</em></span></a></li>
-          <li><a href="https://www.w3.org/TR/mediaqueries-5/#prefers-reduced-motion" target="_blank" rel="noopener"><span class="pt">Media Queries Level 5: prefers reduced motion</span><span class="pm">W3C<em>w3.org ↗</em></span></a></li>
+          <li><a href="https://www.khronos.org/webgl/" target="_blank" rel="noopener noreferrer"><span class="pt">WebGL Specification</span><span class="pm">Khronos Group<em>khronos.org ↗</em></span></a></li>
+          <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame" target="_blank" rel="noopener noreferrer"><span class="pt">Window.requestAnimationFrame</span><span class="pm">MDN Web Docs<em>MDN ↗</em></span></a></li>
+          <li><a href="https://www.w3.org/TR/mediaqueries-5/#prefers-reduced-motion" target="_blank" rel="noopener noreferrer"><span class="pt">Media Queries Level 5: prefers reduced motion</span><span class="pm">W3C<em>w3.org ↗</em></span></a></li>
         </ul>
       </div>
     </section>

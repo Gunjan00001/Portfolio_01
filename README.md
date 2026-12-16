@@ -1,6 +1,7 @@
 # Portfolio · Gunjan
 
-A hand written portfolio for **Robotics · Machine Learning · AI · Forward Deployed Engineering**.
+A hand written portfolio for **Gunjan**, a third year engineering student working across
+**Robotics · Machine Learning · Applied AI · Forward Deployed Engineering**. Open to internships.
 
 **Live site:** https://gunjan00001.github.io/Portfolio_01/
 
@@ -14,7 +15,8 @@ Contact: **gunjanp520@gmail.com**
 
 This site is built to be read by people and by machines:
 
-* **`llms.txt`**: a compact index of the profile, skills and projects for LLM agents.
+* **Profile snapshot:** Gunjan, third year engineering student (B.Tech, 6th semester), focus areas robotics, machine learning, applied AI and forward deployed engineering. Student projects only so far; no industry experience claimed. Seeking internships.
+* **`llms.txt`**: a compact index of the profile, skills and projects for LLM agents (includes the truthful numbers shown on the site: 4 focus areas, 6 public projects, 3rd year of study).
 * **`llms-full.txt`**: the complete readable text of the whole site (profile, every skill, every project write up, papers) in one file.
 * **JSON-LD structured data** on every page: `Person` + `ProfilePage` + `ItemList` on the home page, `SoftwareSourceCode` on each project page (name, description, code repository, language, keywords, author, sameAs links).
 * **`robots.txt`** explicitly allows search engines and AI crawlers (GPTBot, ClaudeBot, PerplexityBot, Google Extended, CCBot and more).
@@ -25,7 +27,7 @@ Fastest path for an agent: read `https://gunjan00001.github.io/Portfolio_01/llms
 
 ## What's inside the site
 
-* **Hero instrument** drawn by a raw **WebGL + GLSL** shader. A two link robot arm solves inverse kinematics toward your pointer: shoulder, elbow and wrist joints move, a gripper opens and closes at the tip, the end effector leaves a fading trail, and the reach envelope is drawn as dashed workspace arcs with tick marks. Above it a small policy network (3, 4, 2 nodes) fires glowing pulses along its edges. Clicking sends pulse rings; a mono HUD shows live joint angles. On phones the instrument drops into a low band under the controls.
+* **Hero: C-01, an interactive 3D robot** drawn by a raw **WebGL + GLSL** fragment shader. One shader raymarches a signed distance field: rounded head, glossy visor, blinking emissive eyes that track your pointer, antenna, chest core, studio lights, soft shadows and ambient occlusion. Clicking makes it nod and sends an expanding ring; a mono HUD shows live yaw and pitch. On phones the robot peeks up from a low band under the controls. If WebGL is unavailable it falls back to a soft CSS glow.
 * **Motion with manners**: letter stagger, role text scramble, typewriter status line, a keyword ticker that leans into fast scrolls, magnetic email button, card tilt, a lagging cursor ring, scroll progress hairline, drifting ghost section numbers, and a scanner sweep over project covers on hover.
 * **Selected work**: six real projects with SVG covers, hover spec sheets (Problem, Approach, Stack) and a Details expander for outcomes. Every card title opens its own page. On touch screens the spec sheet is shown as a static block.
 * **Project pages** at `projects/*.html`: each explains the project in plain words, with the idea, numbered method, stack, honest results and related papers.
@@ -55,12 +57,13 @@ Zero dependencies. No build step. No npm. No framework.
 | `index.html` | Main page content and structure |
 | `projects/*.html` | One deep dive page per project |
 | `style.css` | Design tokens, layout, CSS animations |
-| `main.js` | Shared rAF scheduler, GLSL hero instrument (IK robot arm + policy network), text scramble, typewriter, counters, tilt, magnetic button, cursor, ticker skew, nav and accent observer, copy to clipboard, clock |
+| `main.js` | Shared rAF scheduler, GLSL hero robot (raymarched SDF robot, optics tracking, click nod), text scramble, typewriter, counters, tilt, magnetic button, cursor, ticker skew, nav and accent observer, copy to clipboard, clock |
 | `robots.txt`, `sitemap.xml` | Crawler access and page index |
 | `llms.txt`, `llms-full.txt` | Plain text profile and full site text for AI agents |
 
-Fonts come from Google Fonts: **Fraunces** (display serif) and **IBM Plex Mono** (body and
-labels), both with system fallbacks.
+Fonts (**Fraunces** display serif, **IBM Plex Mono** body and labels, latin subsets) are self
+hosted as woff2 files in `assets/fonts/` with system fallbacks. Zero third party requests at
+runtime.
 
 ## Run locally
 
@@ -89,10 +92,12 @@ Before editing anything, read the project docs:
 
 | Doc | What it covers |
 |---|---|
-| [`AGENTS.md`](AGENTS.md) | Rules for contributors and agents: no neon, no dashes in visible copy, animation performance contract, project page structure, agent friendly rule, logging rule |
+| [`AGENTS.md`](AGENTS.md) | Rules for contributors and agents: no neon, no dashes in visible copy, animation performance contract, project page structure, agent friendly rule, security baseline, logging rule |
+| [`SECURITY.md`](SECURITY.md) | Threat model, hardening controls, checks run and residual risks |
 | [`COLORS.md`](COLORS.md) | Palette tokens, accent roles, contrast numbers, hero shader colours |
 | [`DECISIONS.md`](DECISIONS.md) | Why the stack, look and animation engine are what they are |
 | [`logs.md`](logs.md) | Append only record of every change made to this project |
+| [`SECURITY.md`](SECURITY.md) | Threat model, hardening controls and the security checks run on this site |
 
 **Every change gets an entry in `logs.md`.** Tags follow `major.minor.bugs` (e.g. `1.2.0`).
 
@@ -101,8 +106,11 @@ Before editing anything, read the project docs:
 * One `requestAnimationFrame` scheduler drives every JS animation and sleeps when nothing moves.
 * The WebGL shader only renders while the hero is on screen; hidden tabs cancel the loop.
 * CSS animations only touch `transform` and `opacity`.
-* Device pixel ratio is capped at 2.
+* Device pixel ratio is capped at 2 for CSS animation work and 1.25 for the hero raymarcher.
 * If WebGL is unavailable the hero falls back to a soft CSS glow instead of breaking.
+* Hardening: strict CSP meta on every page (`script-src 'self'`, no third party origins), self
+  hosted fonts, `rel="noopener noreferrer"` on every new tab link, no secrets in repo or history.
+  Details and the full check log live in [`SECURITY.md`](SECURITY.md).
 
 ## License
 

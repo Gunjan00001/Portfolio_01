@@ -2,6 +2,44 @@
 
 Running record of what was decided and why. Newest on top. Full history in `logs.md`.
 
+## 2026-12-16 — v1.4.0: raymarched 3D robot hero, honest student profile, security hardening
+
+* **Hero replaced again (user feedback: the IK arm looked cheap and forced).** Now **C-01**, a
+  raymarched 3D robot in a single GLSL fragment shader: rounded graphite head, glossy black
+  visor, mint emissive eyes that track the pointer and blink on two timers, small smile,
+  antenna with swaying tip, ear discs, collar ring, chest core. Studio lighting (warm key with
+  soft shadows, cool fill, ochre rim), 5-tap ambient occlusion, fresnel environment reflection,
+  filmic tone map and gamma. Pointer moves the optics (head yaw/pitch, pupil offsets, slight
+  camera parallax); click triggers a head nod, an eye/accent flare and an expanding 3D pulse
+  ring. Idle: gentle float and slow look-around. Wide layout puts it in the right half, medium
+  aspect recenters, portrait makes it peek up from the low band under the CTAs. Opaque canvas
+  painted with linear `#0b0d0c` so it blends with the flat page. Bounding-sphere early out;
+  rays outside exit at once; DPR capped at 1.25 (0.82 on portrait); renders only while the hero
+  is visible; reduced motion draws one still frame; `no-gl` CSS glow fallback kept. HUD now
+  reads optics yaw/pitch. Old IK/network shader and uniforms removed.
+* **Truthful student profile (user: third year B.Tech, 6th semester, no industry experience).**
+  Hero lede, about bio, titles/meta rewritten for a third year engineering student. Status
+  becomes `[ open to internships ]` (hero + footer + JSON-LD `seeks`). Stats replaced with
+  true numbers: Focus areas 04, Public projects 06 (five repos plus this site), Year of study
+  03 (B.Tech, 6th semester). Work title now "Things I've built". Why hire me lede and card 01
+  reworded to learning/building end to end; card 04 keeps the real club roles. Typist phrases
+  no longer imply a job. JSON-LD `jobTitle` = Engineering Student; `llms.txt`, `llms-full.txt`
+  and README now state education, "student projects only, no industry experience yet" and
+  seeking internships.
+* **Security and privacy hardening (see `SECURITY.md`).**
+  * Fonts (Fraunces, IBM Plex Mono, latin subsets) downloaded to `assets/fonts/*.woff2` and
+    declared with `@font-face` in `style.css`; all Google Fonts links removed. Zero third party
+    requests at runtime now.
+  * Strict CSP meta on all 7 pages (`default-src 'none'; script-src 'self'; style-src 'self'
+    'unsafe-inline'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none';
+    upgrade-insecure-requests`) plus referrer meta `strict-origin-when-cross-origin`.
+  * Every `target="_blank"` link upgraded to `rel="noopener noreferrer"` (38 links).
+  * Added `.well-known/security.txt` (RFC 9116), `.nojekyll` (so dotfiles are served raw),
+    `SECURITY.md` (assets, boundaries, controls, check results, residual GitHub Pages limits),
+    AGENTS rule 15 (security baseline). `main.js` has no dangerous sinks (checked).
+  * Strix pentest attempt (`strix -t . -m quick -n`) could not run: Docker daemon unavailable
+    and no LLM key configured. Manual and tool based review done instead and recorded.
+
 ## 2026-12-16 — v1.3.0: "Why you should hire me" section
 
 * Added section `05 / Why hire me` between Bench and Contact (Contact back to 06, rail gains

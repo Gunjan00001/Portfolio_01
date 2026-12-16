@@ -20,8 +20,8 @@ There is **no page background grid** (removed in v1.2.0). The background is flat
 
 | Role | Token | Hex | Contrast on `--bg` | Where |
 |---|---|---|---|---|
-| Robotics / Hero / Work / Ochre pages | `--ochre` | `#d4a15f` | ≈ 8.3 : 1 | Hero instrument arm, name dot, Work section, P.03 & P.06 accents, nav default |
-| ML / About / Sage pages | `--sage` | `#9cbd9f` | ≈ 9.4 : 1 | About section, doodle arrow, typist line, P.01 & P.04 accents, ML bench group, hero network |
+| Robotics / Hero / Work / Ochre pages | `--ochre` | `#d4a15f` | ≈ 8.3 : 1 | Hero robot accents (antenna tip, ear dots, collar ring, chest core, pulse ring), name dot, Work section, P.03 & P.06 accents, nav default |
+| ML / About / Sage pages | `--sage` | `#9cbd9f` | ≈ 9.4 : 1 | Hero robot eyes and smile, About section, doodle arrow, typist line, P.01 & P.04 accents, ML bench group |
 | AI / Bench / Heather pages | `--heather` | `#b1a3c6` | ≈ 8.2 : 1 | Bench section accent, AI bench group, P.02 accent |
 | FDE / Contact / Clay pages | `--clay` | `#cd8a72` | ≈ 6.9 : 1 | Contact accent, FDE bench group, P.05 accents |
 
@@ -30,21 +30,25 @@ Derived at runtime (never hardcoded as hex):
 - `--sec-accent`: local section accent from `[data-accent="…"]` (`ochre`, `sage`, `heather`, `clay`).
 - `--c`: per element accent set inline (`style="--c: var(--sage)"`).
 
-## Hero instrument palette (GLSL, `main.js` → FRAG)
+## Hero robot palette (GLSL, `main.js` → FRAG, linear light space)
 
-Two GLSL constants only: `OCHRE = vec3(0.83, 0.63, 0.37)` and `SAGE = vec3(0.61, 0.74, 0.62)`.
+Constants: `BGL = vec3(0.0031, 0.0041, 0.0036)` (linear of `#0b0d0c`), `OCH = vec3(0.66, 0.36, 0.12)`
+(linear ochre), `SAGE = vec3(0.33, 0.52, 0.36)` (linear sage).
 
 | Element | Colour | Notes |
 |---|---|---|
-| Arm links, pedestal, joints, reach arcs, ticks | OCHRE | pedestal / links use widths 0.0075, 0.0058, 0.0030 |
-| Gripper fingers, end effector trail, reticle, policy network | SAGE | trail fades from 1.0 to 0.0 over 8 samples |
-| Click pulse rings | OCHRE | two rings, fade out over 1.2 s |
-| Conduit flow, network pulses | SAGE | additive strokes, `gl.blendFunc(ONE, ONE)` |
-
-Region fade (keeps copy readable, see AGENTS.md rule 5):
-- wide layout: `smoothstep(0.38, 0.50, q.x)` — instrument lives in the right half only.
-- portrait layout: `mix(1.0, 0.02, smoothstep(0.225, 0.30, q.y))` — instrument lives in the low band.
-- pixels with region < 0.015 return transparent (early out).
+| Robot shell (body, head, ears, neck) | albedo `vec3(0.058, 0.068, 0.061)` graphite | matte ceramic, spec power 34 |
+| Visor glass | albedo `vec3(0.004, 0.005, 0.005)` | high gloss, spec power 90, stronger env reflection |
+| Eyes | `SAGE * 2.3` (+ 1.2 flare on click) | emissive, blink every ~4.8 s, track pointer |
+| Smile | `SAGE * 0.80` | dim emissive |
+| Antenna tip, ear dots, collar ring, chest core | `OCH * 1.55` (+ 1.3 flare on click) | emissive accents |
+| Click pulse ring | `OCH * 1.9`, fading over 1.2 s | expanding 3D torus |
+| Key light | `vec3(1.0, 0.87, 0.70) * 1.65` | warm, upper right, soft shadowed |
+| Fill light | `vec3(0.42, 0.56, 0.46) * 0.78` | cool sage, left |
+| Rim light | `vec3(0.76, 0.47, 0.21) * 1.45` | ochre, behind left |
+| Floor bounce | `vec3(0.032, 0.022, 0.012)` | under surfaces |
+| Backdrop halo | `OCH * 0.022` + `SAGE * 0.012` exp falloff | blends into flat `--bg` |
+| Tone map | `c / (1 + c * 0.52)` then gamma 2.2 | keeps emissives from blowing out |
 
 Favicon stroke: `#d4a15f` (URL encoded `%23d4a15f`).
 

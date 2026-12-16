@@ -11,8 +11,10 @@ This file contains the complete readable content of the portfolio: profile, skil
 ===============================================================================
 
 Name: Gunjan (also appears as Gunjan Pal)
-Roles: Robotics Engineer · Machine Learning Engineer · Applied AI Engineer · Forward Deployed Engineer
-Status: open to work
+Education: third year engineering student, B.Tech, 6th semester
+Focus areas: Robotics · Machine Learning · Applied AI · Forward Deployed Engineering
+Experience: student projects only so far; no industry experience yet. Everything listed here is open source or academic/personal work.
+Status: open to internships (internships or early career roles in robotics, ML, applied AI or forward deployed engineering)
 
 Contact
 - Email: gunjanp520@gmail.com
@@ -28,19 +30,24 @@ Leadership and clubs
 
 Hero line
 "Robotics / Machine Learning / AI / Forward Deployed"
-"I build systems that leave the screen: robot arms that move precisely, models that hold up in production, and AI tools that ship where the work actually happens."
+"I'm a third year engineering student building systems that leave the screen: robot arms that move precisely, models that hold up under real tests, and AI tools built close to the people who use them."
 
 About (bench notes)
-"I work where software meets the physical world. That means I'm equally at home tuning a controller on real hardware, debugging a training run, and sitting with an operator to figure out why the tool nobody uses doesn't fit their day.
+"I'm a third year engineering student working where software meets the physical world: tuning controllers on real hardware, debugging training runs, and sitting with the people who will use a tool to make sure it actually fits their day.
 
-My path runs through four lanes: robotics, machine learning, applied AI and forward deployed engineering. The overlap is the point: systems that are built, shipped, and actually used."
+My path runs through four lanes: robotics, machine learning, applied AI and forward deployed engineering. The overlap is the point: systems that are built, tested, and actually used. I'm in my sixth semester now, looking for internships where I can do this on a real team."
+
+Numbers shown on the site
+- Focus areas: 4 (robotics, ML, AI, FDE)
+- Public projects: 6 (five open source repos plus this portfolio)
+- Year of study: 3rd year, B.Tech, 6th semester
 
 Currently working on (rotating notes on the site)
 - robot control loops and manipulation
-- 1 bit speech recognition
+- one bit speech recognition
 - 3D scene change detection
 - XR privacy proofs of concept
-- forward deployed AI systems
+- n8n workflow automation
 
 ===============================================================================
 2. SKILLS
@@ -103,10 +110,10 @@ Leadership and clubs
 3. WHY YOU SHOULD HIRE ME
 ===============================================================================
 
-Lede: "I don't stop at a demo. I find out what the work actually needs, build the system, measure it honestly and hand it over running. Here is what that looks like in practice."
+Lede: "I'm a third year engineering student who doesn't stop at a demo. I find out what the work actually needs, build the system, measure it honestly and show the results. Here is what that looks like in practice."
 
 01 I cover the whole stack
-Hardware, models and deployment are one bench for me. I can tune a controller on real hardware in the morning, debug a quantized speech model after lunch, and sit with operators to make the tool fit their day.
+Hardware, models and deployment are one bench for me. I learn end to end: tuning a controller on real hardware, quantizing a speech model, sitting with the people who will use the tool to make it fit their day.
 
 02 I measure honestly
 My write ups publish the numbers that hurt: packed inference running around 20x slower than FP32, and a 3D change detector scoring 0.0000 on an external benchmark. You get the real picture before you bet on it.
@@ -333,29 +340,29 @@ URL: https://gunjan00001.github.io/Portfolio_01/projects/portfolio.html
 Repo: https://github.com/Gunjan00001/Portfolio_01
 Tags: Web, Graphics
 
-In plain words: this website. No framework, no build step: a few hand written files and a small GPU program that draws the interactive instrument at the top.
+In plain words: this website. No framework, no build step: a few hand written files and a small GPU program that renders the friendly robot at the top, which follows your cursor, blinks, and nods when you click.
 
 What this project is
 Most portfolios are assembled from a template. This one is written by hand: index.html, style.css and main.js. There is nothing to install and nothing to compile.
-The hero is a live instrument drawn by a raw WebGL fragment shader on the GPU. A two link robot arm solves inverse kinematics toward your pointer (or follows a slow idle patrol): shoulder, elbow and wrist joints are solved every frame, a gripper opens and closes at the tip, the end effector leaves a fading trail, and the reach envelope is drawn as dashed workspace arcs. Above it, a small policy network (3, 4, 2 nodes) fires glowing pulses along its edges. Clicking sends out pulse rings, and the mono HUD shows the live joint angles q1 and q2. On phones the instrument drops into a low band under the controls, with the network hidden.
+The hero is a live 3D robot called C-01, drawn by a raw WebGL fragment shader on the GPU. One shader raymarches a signed distance field: a rounded head, a glossy visor, blinking emissive eyes that track your pointer, an antenna, a chest core, studio lights, soft shadows and ambient occlusion. Clicking makes it nod and sends an expanding ring; a small mono HUD shows the live yaw and pitch. On phones the robot peeks up from a low band under the controls.
 All JavaScript motion runs through one shared requestAnimationFrame scheduler. When nothing is animating, or the tab is hidden, the loop sleeps, so the page stays quiet on battery.
 
 How it works
-1. Draw with the GPU: a full screen quad runs one fragment shader. Arm segments, joints, the target reticle, the reach arcs, the network edges and the click rings are all signed distance shapes in GLSL. The shader only renders while the hero is on screen.
-2. Keep motion cheap: CSS only animates transform and opacity. Pointer smoothing, card tilt, magnetic buttons, cursor ring, the typewriter line, ticker skew and the scroll progress hairline all ease inside the same loop.
-3. Make the text win: a region fade in the shader clears the copy column on wide screens and keeps the instrument in the low band on portrait screens, so animation never fights readability.
+1. Draw with the GPU: a full screen quad runs one fragment raymarcher. The robot, its visor, eyes and accents are all signed distance shapes in GLSL, lit with a soft shadow and ambient occlusion. A bounding sphere early out keeps the cost low, and the shader only renders while the hero is on screen.
+2. Keep motion cheap: CSS only animates transform and opacity. Optics tracking and smoothing, card tilt, magnetic buttons, cursor ring, the typewriter line, ticker skew and the scroll progress hairline all ease inside the same loop.
+3. Make the text win: the robot sits in the right half on wide screens and peeks up from a low band on portrait screens, so animation never fights readability.
 4. Respect the reader: when the system asks for reduced motion, animations switch off and the shader draws one still frame. Touch devices get a static project spec block instead of hover overlays.
 
 Stack
 - HTML + CSS + vanilla JS: hand written site files
-- WebGL + GLSL: hero instrument shader
+- WebGL + GLSL: hero robot raymarcher
 - requestAnimationFrame scheduler: one loop for all JS motion
 - IntersectionObserver: reveals, counters, visibility pauses
 - Fraunces + IBM Plex Mono: display serif and lab notebook mono
 - GitHub Pages: free static hosting
 
 Highlights
-- Zero dependencies and no build step. Two font links are the only external requests.
+- Zero dependencies and no build step. Fonts are self hosted; zero third party requests at runtime.
 - One animation loop that sleeps when idle and cancels itself on hidden tabs.
 - Fallback ready: if WebGL fails, the hero becomes a soft CSS glow instead of breaking.
 - Open process: every edit is recorded in logs.md, and the repo carries its own rules, decisions and colour docs.
