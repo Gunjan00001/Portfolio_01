@@ -14,7 +14,7 @@ Name: Gunjan (also appears as Gunjan Pal)
 Education: third year engineering student, B.Tech, 6th semester
 Focus areas: Robotics · Machine Learning · Applied AI · Forward Deployed Engineering
 Experience: student projects only so far; no industry experience yet. Everything listed here is open source or academic/personal work.
-Portfolio site hero: C-01, a raymarched white and black 3D robot (raw WebGL GLSL shader) that follows the cursor with its head and camera eye, blinks, and waves on click.
+Portfolio site hero: C-01, a raymarched all white 3D robot with pearl grey joints and sage glowing lens eyes (raw WebGL GLSL shader) that turns its head, body and pupils toward the cursor, orbits 360 degrees on drag, and nods and waves on tap.
 Status: open to product-driven work (product-driven work or early career roles in robotics, ML, applied AI or forward deployed engineering)
 
 Contact

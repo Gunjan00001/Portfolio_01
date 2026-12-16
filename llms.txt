@@ -45,7 +45,7 @@ I'm a third year engineering student who doesn't stop at a demo. I find out what
 
 ## Hero animation
 
-The home page hero is C-01, an interactive raymarched 3D robot drawn by a raw WebGL GLSL fragment shader: white and black shell, big panelled sphere head, one large camera lens eye with a glowing iris and pupil that track the pointer, a round speaker port, antenna, armoured torso and jointed arms and legs. Click it and the right arm waves, the accents flare, and a pulse ring expands. Code for the site: https://github.com/Gunjan00001/Portfolio_01
+The home page hero is C-01, an interactive raymarched 3D robot drawn by a raw WebGL GLSL fragment shader over a sunset studio backdrop: all white shell with pearl grey joints, big panelled sphere head, two matching camera lens eyes (black glass, sage glowing iris rings and pupils that follow the pointer), a small smile, antenna, armoured torso with a sage chest light, jointed arms with claw fingers and chunky legs with boots. It turns its head, body and pupils toward the cursor anywhere on the page; drag to orbit it a full 360 degrees to see the back, legs and head; tap or click to make it nod and wave its right arm. Code for the site: https://github.com/Gunjan00001/Portfolio_01
 
 ## Skills
 

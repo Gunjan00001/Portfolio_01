@@ -2,6 +2,24 @@
 
 Running record of what was decided and why. Newest on top. Full history in `logs.md`.
 
+## 2026-12-17 — v1.8.0: all white robot
+
+* **User asked for a fully white robot.** Repainted the whole body: shell id 1 is now bright warm
+  white `vec3(0.86, 0.855, 0.835)`; every formerly black part (lens housings and bezels, neck,
+  pelvis, chest and back panels, core ring, all joints, boot soles, antenna stem and tip, ear,
+  shoulder and knee bolts) is now cool pearl grey `vec3(0.66, 0.685, 0.72)` so the silhouette and
+  joints still read through shading and AO. Removed the ochre emissive material and all ochre
+  dots; the only colour left on the robot is the sage glow of the lens irises, pupils, chest
+  light and smile, plus the near-black glass lens domes.
+* **Lighting retuned for white:** key `vec3(1.0, 0.90, 0.78) * 1.48`, fill
+  `vec3(0.50, 0.60, 0.56) * 0.58`, rim `vec3(0.82, 0.56, 0.32) * 1.10`, plus lower pearl
+  specular/env so the white shell stays soft instead of clipping.
+* **Docs synced (agent friendly, rule 14):** `COLORS.md` robot palette, `README.md` hero
+  bullet, `AGENTS.md` verify line, `llms.txt` and `llms-full.txt` hero descriptions now say all
+  white with pearl joints and two lens eyes; `llms.txt` hero note also finally matches the two
+  lens eyes, 360° orbit and tap wave (old text still mentioned one lens, speaker port and pulse
+  ring).
+
 ## 2026-12-17 — v1.7.1: fix inverted head and body follow direction
 
 * **Bug:** in v1.7.0 the pointer-to-rotation mapping was inverted on both axes: pointer left/up

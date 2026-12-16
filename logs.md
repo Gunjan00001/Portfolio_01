@@ -192,3 +192,9 @@ rewrite old entries. Format: `## YYYY-MM-DD HH:MM — <summary>` then Files / Wh
 - **What:** flipped the look rotation signs in the hero shader: head yaw `-u_look.x * 0.78`, head pitch `u_look.y * 0.38`, body yaw `-u_look.x * 0.24` (v1.7.0 had the sample rotation inverted, so pointer left/up turned the face screen right/down while the HUD showed the opposite). HUD yaw/pitch now match the visible direction; pupil offsets were already correct.
 - **Verified:** 900x620 screenshots: pointer top-left → HUD `YAW −39° · PITCH +13°` with face and pupils pointing left and up; pointer bottom-right → HUD `YAW +41° · PITCH −22°` with face and pupils pointing right and down.
 - **Why:** user reported the robot was still not following the cursor and shared a screenshot showing cursor top-left with the robot facing right.
+## 2026-12-17 — v1.8.0: all white robot, agent docs refreshed
+
+- **Files:** `main.js`, all 6 HTML pages (`?v=1.8.0`), `COLORS.md`, `README.md`, `AGENTS.md`, `llms.txt`, `llms-full.txt`, `DECISIONS.md`, `logs.md`. Tag `1.8.0`.
+- **What:** shell albedo raised to bright warm white `vec3(0.86,0.855,0.835)`; all previously black parts (lens housings, bezels, neck, pelvis, chest/back panels, core ring, joints, soles, antenna, bolts) changed to pearl grey `vec3(0.66,0.685,0.72)`; removed the ochre emissive material and dots so the only colour on the robot is sage glow (eyes, chest light, smile) with black glass lenses; lights retuned (key 1.48, fill 0.58, rim 1.10). Docs and agent files synced to the all white description, including llms.txt hero note now describing two lens eyes, 360 orbit and tap wave.
+- **Verified:** local 1180x760 screenshot with pointer top-left shows white/pearl robot facing left-up (HUD YAW -30 / PITCH +08 at capture), crisp at 1456x950 canvas, no shader errors. Agent files re-checked below.
+- **Why:** user asked whether the site is agent friendly and to give the robot a fully white colour.

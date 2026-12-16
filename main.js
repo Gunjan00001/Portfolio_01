@@ -162,7 +162,7 @@
     uniform vec2 u_orbit;  // x = yaw (radians), y = pitch (radians)
     uniform vec3 u_view;   // xy = uv shift, z = zoom scale
 
-    const vec3 OCH  = vec3(0.66, 0.36, 0.12);
+    const vec3 OCH  = vec3(0.66, 0.36, 0.12); // unused, kept out of shading
     const vec3 SAGE = vec3(0.33, 0.52, 0.36);
 
     mat2 rot(float a) { float c = cos(a), s = sin(a); return mat2(c, s, -s, c); }
@@ -230,7 +230,7 @@
       oq.yz = rot(u_orbit.y) * oq.yz;
       q = oq + vec3(0.0, 0.05, 0.0);
 
-      float shellD = 1e5, darkD = 1e5, glassD = 1e5, sageD = 1e5, ochD = 1e5, mouthD = 1e5;
+      float shellD = 1e5, darkD = 1e5, glassD = 1e5, sageD = 1e5, mouthD = 1e5;
 
       // ---------------- body group (slight turn toward the pointer) ----------------
       vec3 bq = q - vec3(0.0, -0.25, 0.0);
@@ -250,7 +250,7 @@
       tDark = min(tDark, sdRoundBox(bq - vec3(0.0, -0.25, 0.0), vec3(0.125, 0.03, 0.075), 0.055));
       darkD = min(darkD, tDark);
       sageD = min(sageD, sdSphere(bq - vec3(0.0, -0.055, 0.182), 0.03));
-      ochD = min(ochD, sdSphere(vec3(abs(bq.x), bq.y, bq.z) - vec3(0.322, 0.052, 0.064), 0.019)); // shoulder bolts
+      darkD = min(darkD, sdSphere(vec3(abs(bq.x), bq.y, bq.z) - vec3(0.322, 0.052, 0.064), 0.019)); // shoulder bolts
 
       // arms (screen right arm waves on tap)
       float aS, aD;
@@ -272,7 +272,7 @@
       legD = min(legD, sdSphere(lg - vec3(0.165, -0.675, 0.005), 0.058));
       legD = min(legD, sdRoundBox(lg - vec3(0.17, -0.852, 0.03), vec3(0.085, 0.012, 0.115), 0.048));
       darkD = min(darkD, legD);
-      ochD = min(ochD, sdSphere(lg - vec3(0.155, -0.49, 0.084), 0.021));
+      darkD = min(darkD, sdSphere(lg - vec3(0.155, -0.49, 0.084), 0.021));
 
       // ---------------- head group ----------------
       vec3 hq = q - vec3(0.0, 0.16, 0.0);
@@ -294,13 +294,13 @@
       head = smin(head, ear, 0.025);
       shellD = min(shellD, head);
       darkD = min(darkD, sdTorusX(hm - vec3(0.438, -0.02, -0.02), vec2(0.105, 0.018)));
-      ochD = min(ochD, sdSphere(hm - vec3(0.432, -0.02, -0.02), 0.032));
+      darkD = min(darkD, sdSphere(hm - vec3(0.432, -0.02, -0.02), 0.032));
 
       // antenna, centred on top
       float sway = sin(t * 1.6) * 0.03 + u_look.x * 0.03;
       vec3 tipA = vec3(0.03 + sway, 0.56, -0.01);
       darkD = min(darkD, sdCapsule(h, vec3(0.0, 0.385, 0.0), tipA, 0.014));
-      ochD = min(ochD, sdSphere(h - tipA, 0.045));
+      darkD = min(darkD, sdSphere(h - tipA, 0.045));
 
       // ---- two matching camera lens eyes (mirrored, forward facing) ----
       vec3 e = hm - vec3(0.160, 0.038, 0.358);
@@ -324,7 +324,6 @@
       if (darkD < res.x) res = vec2(darkD, 2.0);
       if (glassD < res.x) res = vec2(glassD, 3.0);
       if (sageD < res.x) res = vec2(sageD, 4.0);
-      if (ochD < res.x) res = vec2(ochD, 5.0);
       if (mouthD < res.x) res = vec2(mouthD, 6.0);
       return res;
     }
@@ -410,22 +409,20 @@
 
       if (id > 3.5 && id < 4.5) {
         col = SAGE * 2.1;
-      } else if (id > 4.5 && id < 5.5) {
-        col = OCH * 1.55;
       } else if (id > 5.5) {
         col = SAGE * 0.80;
       } else {
         vec3 L1 = normalize(vec3(0.52, 0.80, 0.58));
         vec3 L2 = normalize(vec3(-0.78, 0.22, 0.42));
         vec3 L3 = normalize(vec3(-0.38, 0.52, -0.76));
-        vec3 keyCol  = vec3(1.0, 0.88, 0.72) * 1.65;
-        vec3 fillCol = vec3(0.46, 0.58, 0.52) * 0.62;
-        vec3 rimCol  = vec3(0.80, 0.52, 0.26) * 1.15;
+        vec3 keyCol  = vec3(1.0, 0.90, 0.78) * 1.48;
+        vec3 fillCol = vec3(0.50, 0.60, 0.56) * 0.58;
+        vec3 rimCol  = vec3(0.82, 0.56, 0.32) * 1.10;
 
-        vec3 albedo = id < 1.5 ? vec3(0.60, 0.585, 0.545) : (id < 2.5 ? vec3(0.024, 0.026, 0.026) : vec3(0.004, 0.005, 0.005));
-        float specPow = id < 1.5 ? 36.0 : (id < 2.5 ? 58.0 : 120.0);
-        float specAmt = id < 1.5 ? 0.28 : (id < 2.5 ? 0.65 : 1.5);
-        float envAmt  = id < 1.5 ? 0.26 : (id < 2.5 ? 0.55 : 1.6);
+        vec3 albedo = id < 1.5 ? vec3(0.86, 0.855, 0.835) : (id < 2.5 ? vec3(0.66, 0.685, 0.72) : vec3(0.004, 0.005, 0.005));
+        float specPow = id < 1.5 ? 36.0 : (id < 2.5 ? 52.0 : 120.0);
+        float specAmt = id < 1.5 ? 0.22 : (id < 2.5 ? 0.50 : 1.5);
+        float envAmt  = id < 1.5 ? 0.22 : (id < 2.5 ? 0.42 : 1.6);
 
         float occ = calcAO(p, n);
         float sh = softShadow(p + n * 0.004, L1, 0.03, 2.6, 7.0);
