@@ -29,6 +29,10 @@ Contact: **gunjanp520@gmail.com**
   heather, clay) that morph as you move between sections. No neon anywhere.
 * **Respectful defaults**: `prefers-reduced-motion` gets a still frame and static content,
   touch devices skip cursor and tilt, everything works without JavaScript.
+* **Phone, tablet and desktop**: fluid type with `clamp()`, single column layouts under 900px,
+  a bottom pill nav on small screens, larger tap targets on coarse pointers, static project
+  spec blocks wherever hover is unavailable, a compressed hero for short landscape screens,
+  and a wider layout for large monitors. Verified with no horizontal overflow from 320px up.
 
 ## Projects
 

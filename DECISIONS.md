@@ -2,6 +2,23 @@
 
 Running record of what was decided and why. Newest on top. Full history in `logs.md`.
 
+## 2026-12-16 — v1.1.1: responsive pass (phone, tablet, desktop)
+
+* Fluid type: hero name min 3.6rem (3.45rem at ≤360px) so 320px phones never clip; section and
+  contact titles lowered at the small end. Hero uses `100vh` then `100svh`.
+* Touch: `(hover: none)` or ≤640px turns the hover spec sheet into a static block inside the
+  cover, so Problem / Approach / Stack are readable without hover. Hover only effects (cover
+  dim, scanner) are gated behind `@media (hover: hover)`.
+* Rail on ≤900px: tighter pill with padded links (≈ 30px tap targets) and 8px dots.
+* Short landscape (≤600px height): compressed hero paddings, name sized by `min(15vw, 23vh)`,
+  scroll cue hidden. Big monitors (≥1700px): `--maxw: 96rem`, body 16px.
+* Coarse pointer tap targets enlarged (toggles, magnet, footer links, papers).
+* Project pages: `.proj-sec > * { min-width: 0 }` and `.papers .pm` no longer `nowrap`; this
+  fixes a 10px overflow at 320px caused by the paper meta line forcing the grid track wide.
+* Added `<meta name="color-scheme" content="dark">` to all pages.
+* Verified: 35 page × width checks (320, 375, 768, 1024, 1440) zero horizontal overflow, plus
+  1920 / 2560 / 844x390 checks; zero console errors.
+
 ## 2026-12-16 — v1.1.0: muted palette, new motion, real projects, project pages
 
 * **Palette (no neon):** replaced bright accents with muted earth tones: `--ochre #d4a15f` (was amber),

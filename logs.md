@@ -99,3 +99,20 @@ rewrite old entries. Format: `## YYYY-MM-DD HH:MM — <summary>` then Files / Wh
 - **Contact/socials:** email set to `gunjanp520@gmail.com` (button, mailto); LinkedIn `https://www.linkedin.com/in/gunjan-pal-796093284/` and X `https://x.com/Gunjanpaljii` added as real links; GitHub kept; Resume link still placeholder.
 - **Docs:** README rewritten (projects table, motion list, docs index, contact), DECISIONS.md v1.1.0 entry added, COLORS.md rewritten, AGENTS.md rules 3, 11, 12, 13 updated.
 - **Verified:** Chrome at 1440x900 and 375x812: all 6 project pages load, zero console errors, no horizontal overflow at 375 (sw 360), muted palette and safe zones rendered, socials/emails/title links correct. Temporary local server stopped after testing.
+
+## 2026-12-16 — v1.1.1: phone, tablet and desktop responsive pass
+
+- **Files:** `style.css`, all 7 HTML pages (`<meta name="color-scheme" content="dark">`), `AGENTS.md`, `DECISIONS.md`, `README.md`, `logs.md`. Tag `1.1.1`.
+- **What:**
+  - Fluid type at the small end: `.hero-name` clamp min 3.6rem (3.45rem at ≤360px); `.sec-title` min 2.2rem; `.contact-title` min 2.35rem. Hero `min-height: 100vh` then `100svh`.
+  - Gated hover only effects (cover svg dim, spec overlay reveal) inside `@media (hover: hover)`.
+  - New `@media (hover: none), (max-width: 640px)` block: `.project-cover` becomes static flow (no fixed aspect ratio) and `.project-spec` becomes a visible static block, so touch and narrow screens read Problem / Approach / Stack without hover.
+  - ≤900px rail pill: tighter gap and padding, `.rail a { padding: .5rem .55rem }` tap targets, 8px dots; footer and toast clearance 5rem.
+  - New `@media (pointer: coarse)` tap target bumps (project toggle, magnet, socials, mail and more links, proj-next links, proj-top).
+  - New `@media (max-height: 600px)` short landscape rules: compressed hero paddings, name `clamp(3rem, min(15vw, 23vh), 8.5rem)`, scroll cue hidden.
+  - New `@media (min-width: 1700px)`: `--maxw: 96rem`, body 16px.
+  - ≤520px and ≤360px refinements: kicker and CTA gaps, more-pad margin, proj-top type, next title size, proj-link padding, footer gap, stat padding.
+  - Fix: project page 320px overflow (paper `.pm` `white-space: nowrap` widened the grid track), removed nowrap and added `.proj-sec > * { min-width: 0 }`.
+  - `a, button { touch-action: manipulation }`; `text-size-adjust: 100%`.
+- **Why:** User asked for the site to be phone, tablet and PC friendly across screen ratios.
+- **Verified:** 35 checks across 7 pages × 5 widths (320, 375, 768, 1024, 1440): zero horizontal overflow, zero console errors; screenshots reviewed at 320x568, 375x812, 768x1024, 844x390, 1024x768, 1440x900, 1920x1080, 2560x1440. Temporary local server stopped after testing.

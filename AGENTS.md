@@ -77,4 +77,9 @@ No framework, no build step, no npm. Everything is `index.html` + `style.css` + 
 
 Open `index.html` directly (file://). Check: no console errors, hero shader + cursor bend, role
 scramble, letter stagger, counters once-only, project tilt + expand, timeline draws on scroll,
-copy email toast, rail active state + accent morph, 375 / 768 / 1440px, reduced-motion.
+copy email toast, rail active state + accent morph, reduced-motion.
+
+Responsive matrix (no horizontal overflow, no clipped text, comfortable tap targets):
+320x568 · 375x812 · 768x1024 · 1024x768 · 1440x900 · 1920x1080 · 844x390 (short landscape).
+Touch (`hover: none`) shows the project spec sheet as a static block; rail becomes a bottom pill
+at ≤900px; the hero compresses at ≤600px height; layout widens at ≥1700px.

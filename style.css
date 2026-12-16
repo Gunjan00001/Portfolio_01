@@ -57,6 +57,7 @@ body[data-accent="clay"]    { --accent: var(--clay); }
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   scrollbar-color: var(--line2) var(--bg);
 }
 
@@ -77,6 +78,7 @@ h1, h2, h3, p, dl, dd, figure { margin: 0; }
 ul, ol { margin: 0; padding: 0; list-style: none; }
 button { font: inherit; color: inherit; }
 a { color: inherit; }
+a, button { touch-action: manipulation; }
 
 ::selection { background: var(--accent); color: var(--bg); }
 
@@ -232,6 +234,7 @@ a { color: inherit; }
 
 /* ============ HERO ============ */
 .hero {
+  min-height: 100vh;
   min-height: 100svh;
   display: flex;
   flex-direction: column;
@@ -279,7 +282,7 @@ a { color: inherit; }
 .hero-name {
   font-family: var(--serif);
   font-weight: 900;
-  font-size: clamp(4.4rem, 15.5vw, 12rem);
+  font-size: clamp(3.6rem, 15.5vw, 12rem);
   line-height: .9;
   letter-spacing: -.035em;
   margin-left: -.04em;
@@ -447,7 +450,7 @@ a { color: inherit; }
 .sec-title {
   font-family: var(--serif);
   font-weight: 600;
-  font-size: clamp(2.5rem, 6.2vw, 5rem);
+  font-size: clamp(2.2rem, 6.2vw, 5rem);
   line-height: .98;
   letter-spacing: -.025em;
 }
@@ -581,8 +584,10 @@ a { color: inherit; }
   color: var(--c);
   transition: transform .6s var(--ease), opacity .45s ease;
 }
-.project:hover .project-cover > svg,
-.project:focus-within .project-cover > svg { transform: translate3d(0, -6px, 0) scale(1.02); opacity: .22; }
+@media (hover: hover) {
+  .project:hover .project-cover > svg,
+  .project:focus-within .project-cover > svg { transform: translate3d(0, -6px, 0) scale(1.02); opacity: .22; }
+}
 
 /* scanner sweep across the blueprint on hover (transform/opacity only) */
 .project-cover::after {
@@ -629,8 +634,10 @@ a { color: inherit; }
   transition: transform .55s var(--ease);
   overflow: hidden;
 }
-.project:hover .project-spec,
-.project:focus-within .project-spec { transform: none; }
+@media (hover: hover) {
+  .project:hover .project-spec,
+  .project:focus-within .project-spec { transform: none; }
+}
 .project-spec dl { display: grid; gap: .5rem; }
 .project-spec dt { font-size: 9.5px; letter-spacing: .18em; text-transform: uppercase; color: var(--c); }
 .project-spec dd { font-size: 12px; line-height: 1.5; color: var(--ink); }
@@ -784,7 +791,7 @@ a { color: inherit; }
 .contact-title {
   font-family: var(--serif);
   font-weight: 600;
-  font-size: clamp(2.7rem, 8.2vw, 6.75rem);
+  font-size: clamp(2.35rem, 8.2vw, 6.75rem);
   line-height: .96;
   letter-spacing: -.03em;
   margin-bottom: clamp(2rem, 5vw, 3.25rem);
@@ -953,6 +960,7 @@ a { color: inherit; }
   padding-block: clamp(2.25rem, 5.5vh, 3.75rem);
   border-top: 1px solid var(--line2);
 }
+.proj-sec > * { min-width: 0; }
 .proj-sec-label { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
 .proj-sec-label b { display: block; font-weight: 500; color: var(--sec-accent); margin-bottom: .35rem; }
 .proj-sec h2 {
@@ -1005,7 +1013,7 @@ a { color: inherit; }
 }
 .papers a:hover { color: var(--sec-accent); padding-left: .4rem; }
 .papers .pt { font-family: var(--serif); font-size: 1.12rem; line-height: 1.25; letter-spacing: -.005em; }
-.papers .pm { font-family: var(--mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+.papers .pm { font-family: var(--mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
 .papers .pm em { font-style: normal; color: var(--sec-accent); margin-left: .5rem; }
 
 .proj-next {
@@ -1031,32 +1039,100 @@ a { color: inherit; }
   .rail {
     left: 50%;
     top: auto;
-    bottom: max(.9rem, env(safe-area-inset-bottom));
+    bottom: max(.85rem, env(safe-area-inset-bottom));
     transform: translateX(-50%);
     flex-direction: row;
-    gap: .95rem;
-    padding: .6rem .9rem;
-    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    gap: .2rem;
+    padding: .35rem .55rem;
+    background: color-mix(in srgb, var(--bg) 90%, transparent);
     border: 1px solid var(--line2);
     border-radius: 999px;
   }
+  .rail a { padding: .5rem .55rem; } /* comfortable tap target */
+  .rail i { width: 8px; height: 8px; }
   .rail span { display: none; }
   .hero-foot { display: none; }
   .about-grid { grid-template-columns: 1fr; }
   .projects { grid-template-columns: 1fr; }
   .project-cell:nth-child(even) { margin-top: 0; }
   .bench-grid { grid-template-columns: 1fr; }
-  .foot { padding-bottom: calc(4.9rem + env(safe-area-inset-bottom)); }
-  .toast { bottom: 4.9rem; }
+  .foot { padding-bottom: calc(5rem + env(safe-area-inset-bottom)); }
+  .toast { bottom: 5rem; }
   .hero { padding-top: clamp(4.5rem, 12vh, 6rem); padding-bottom: clamp(3.5rem, 10vh, 5rem); }
 }
 
+/* Touch screens and narrow windows: the hover spec sheet becomes a static block
+   inside the cover, so Problem / Approach / Stack stay readable without hover */
+@media (hover: none), (max-width: 640px) {
+  .project-cover {
+    aspect-ratio: auto;
+    display: block;
+    padding: 1.15rem 1.25rem 0;
+  }
+  .project-cover > svg {
+    width: 100%;
+    max-width: 24rem;
+    margin: 1.5rem auto .2rem;
+  }
+  .project:hover .project-cover > svg,
+  .project:focus-within .project-cover > svg { transform: none; opacity: 1; }
+  .project-spec {
+    position: static;
+    transform: none;
+    padding: 1rem 0 1.2rem;
+    margin-top: .9rem;
+    background: transparent;
+    border-top: 1px dashed var(--line2);
+  }
+  .project:hover .project-spec,
+  .project:focus-within .project-spec { transform: none; }
+}
+
+/* Coarse pointers: bigger tap targets */
+@media (pointer: coarse) {
+  .project-toggle { padding: .65rem 1rem; }
+  .magnet { padding: 1.05rem 1.4rem; }
+  .socials a, .mail-link, .more-links a { padding-block: .35rem; }
+  .proj-next a { padding-block: .35rem; }
+  .proj-top { padding-block: 1rem; }
+}
+
+/* Phones: stack bench notes, tighter stats and contact layout */
 @media (max-width: 520px) {
   .bench-list li { flex-wrap: wrap; gap: .1rem .6rem; }
   .leader { display: none; }
   .note { text-align: left; width: 100%; }
   .contact-row { align-items: flex-start; flex-direction: column; }
   .stat dd { font-size: 2.7rem; }
+  .kicker { gap: .35rem 1rem; }
+  .hero-cta { gap: .6rem 1.4rem; }
+  .more-pad { margin-inline: 1.15rem; }
+  .proj-top { font-size: 10px; letter-spacing: .1em; gap: .35rem 1rem; }
+  .proj-next .next-title { font-size: 1.1rem; }
+  .proj-link { padding: .55rem .8rem; }
+}
+
+@media (max-width: 360px) {
+  .hero-name { font-size: 3.45rem; }
+  .foot { gap: .35rem 1rem; }
+  .stat { padding: 1.15rem 1.2rem 1.05rem; }
+}
+
+/* Landscape phones and short windows: compress the hero so nothing clips above the fold */
+@media (max-height: 600px) {
+  .hero { padding-top: 3.5rem; padding-bottom: 2.75rem; }
+  .hero-foot { display: none; }
+  .hero-name { font-size: clamp(3rem, min(15vw, 23vh), 8.5rem); }
+  .kicker { margin-bottom: .8rem; }
+  .hero-roles { margin-top: .85rem; }
+  .hero-lede { margin-top: .9rem; }
+  .hero-cta { margin-top: 1rem; }
+}
+
+/* Large desktop monitors: wider layout and slightly larger body text */
+@media (min-width: 1700px) {
+  :root { --maxw: 96rem; }
+  body { font-size: 16px; }
 }
 
 /* ============ REDUCED MOTION ============ */
