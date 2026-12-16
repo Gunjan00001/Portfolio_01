@@ -2,6 +2,27 @@
 
 Running record of what was decided and why. Newest on top. Full history in `logs.md`.
 
+## 2026-12-16 — v1.3.0: "Why you should hire me" section
+
+* Added section `05 / Why hire me` between Bench and Contact (Contact back to 06, rail gains
+  "Why me", nav observer list updated). Structure: serif lede plus a 2x2 grid of four cards
+  (collapses to one column at ≤760px), each with an accent number, serif title, short body and
+  a mono link to proof on the site.
+* Four reasons: (01) covers the whole stack, links to Work; (02) measures honestly, links to
+  the P.04 honest negative result; (03) makes hard ideas easy to use, links to the P.01 plain
+  words page; (04) owns outcomes and brings people along, links to Contact. Reason 02 reuses
+  real numbers from the project READMEs (about 20× slower packed inference, 0.0000 SceneDiff
+  AP), so the section stays evidence backed instead of fluff.
+* **Leadership strip** below the cards (`.why-roles` / `.role-list`, two columns, one column at
+  ≤760px): Head of CICR (Creative and Innovation Cell in Robotics); Management Head, Dronotics
+  Club (the drones club); Student Council; JYC · JP Youth Club (Jaypee Youth Club, the college
+  management club). Card 04 also names the CICR and Dronotics roles. Bench Human skills gains
+  Leadership and Event management rows. JSON-LD Person gains `memberOf` entries for all four
+  organisations and extra `knowsAbout` terms.
+* Synced `llms.txt` and `llms-full.txt` (new "Why hire me" content, sections renumbered, leadership
+  roles added to profile, skills and Why sections) per AGENTS.md rule 14. JSON-LD on the home
+  page already covers the whole page semantically.
+
 ## 2026-12-16 — v1.2.0: robot arm hero, no grid, no timeline, human skills, agent friendly
 
 * **Removed the background grid**: `.grid-bg` element, CSS and JS parallax are gone (looked

@@ -16,6 +16,14 @@ Status: open to work
 - X: https://x.com/Gunjanpaljii
 - Bio: I work where software meets the physical world: tuning controllers on real hardware, debugging training runs, and sitting with operators to make tools that actually fit their day. My path runs through four lanes (robotics, machine learning, applied AI and forward deployed engineering) and the overlap is the point: systems that are built, shipped, and actually used.
 
+## Why hire me
+
+- I cover the whole stack: hardware, models and deployment on one bench (robotics, ML, applied AI, forward deployed engineering).
+- I measure honestly: my write ups publish the numbers that hurt (packed inference about 20x slower than FP32; 0.0000 on an external 3D scene change benchmark).
+- I make hard ideas easy to use: every project is explained in plain words, in talks and in demos.
+- I own outcomes and bring people along: accountability, responsibility, mentoring, customer empathy and public speaking.
+- I lead teams: Head of CICR (Creative and Innovation Cell in Robotics), Management Head of the Dronotics Club, with Student Council and JYC (JP Youth Club, the Jaypee Youth Club management club) experience.
+
 ## Projects
 
 - [One Bit Wav2Vec2 Conformer ASR](https://gunjan00001.github.io/Portfolio_01/projects/asr-one-bit.html): Pushing a Wav2Vec2 Conformer speech recognizer toward near binary weights. FP32 baseline 1.93% WER at 2.37 GB; 2 bit FFN 2.58% WER at 1.13 GB; compression winner 2.74% WER below 1 GB (989 MB). Code: https://github.com/Gunjan00001/ASR_1bit
@@ -40,7 +48,13 @@ LLM agents, RAG (hybrid retrieval, citations), evals (golden sets, refusal paths
 Discovery to deployment, containers (Docker, Kubernetes), infrastructure (cloud, on prem, air gapped), observability, customer engineering (runbooks, handover, training), n8n automation (workflow orchestration, integrations), Rust, C#, Python.
 
 ### Human skills
-Accountability, responsibility, taking ownership, public speaking, technical communication, mentoring, collaboration, customer empathy, adaptability, time management.
+Accountability, responsibility, taking ownership, public speaking, technical communication, mentoring, collaboration, customer empathy, adaptability, time management, leadership, event management.
+
+### Leadership and clubs
+- Head of CICR (Creative and Innovation Cell in Robotics), the robotics club
+- Management Head of the Dronotics Club, the drones club
+- Student Council
+- JYC (JP Youth Club, Jaypee Youth Club), the management club of the college
 
 ## Full text
 

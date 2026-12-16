@@ -20,6 +20,12 @@ Contact
 - LinkedIn: https://www.linkedin.com/in/gunjan-pal-796093284/
 - X: https://x.com/Gunjanpaljii
 
+Leadership and clubs
+- Head of CICR (Creative and Innovation Cell in Robotics), the robotics club
+- Management Head of the Dronotics Club, the drones club
+- Student Council
+- JYC (JP Youth Club, Jaypee Youth Club), the management club of the college
+
 Hero line
 "Robotics / Machine Learning / AI / Forward Deployed"
 "I build systems that leave the screen: robot arms that move precisely, models that hold up in production, and AI tools that ship where the work actually happens."
@@ -84,9 +90,41 @@ Human skills
 - Customer empathy: listens first, then builds
 - Adaptability: stays calm when requirements change
 - Time management: ships on schedule, flags risks early
+- Leadership: heads CICR and the Dronotics Club team
+- Event management: plans and runs events with Student Council and JYC
+
+Leadership and clubs
+- Head of CICR (Creative and Innovation Cell in Robotics), the robotics club
+- Management Head of the Dronotics Club, the drones club
+- Student Council
+- JYC (JP Youth Club, Jaypee Youth Club), the management club of the college
 
 ===============================================================================
-3. PROJECTS
+3. WHY YOU SHOULD HIRE ME
+===============================================================================
+
+Lede: "I don't stop at a demo. I find out what the work actually needs, build the system, measure it honestly and hand it over running. Here is what that looks like in practice."
+
+01 I cover the whole stack
+Hardware, models and deployment are one bench for me. I can tune a controller on real hardware in the morning, debug a quantized speech model after lunch, and sit with operators to make the tool fit their day.
+
+02 I measure honestly
+My write ups publish the numbers that hurt: packed inference running around 20x slower than FP32, and a 3D change detector scoring 0.0000 on an external benchmark. You get the real picture before you bet on it.
+
+03 I make hard ideas easy to use
+Low bit speech models, inverse kinematics and encrypted AR pages are heavy topics. I explain them in plain words, in talks, in demos and on every project page, so engineers, customers and leadership all follow the same story.
+
+04 I own outcomes and bring people along
+Accountability and responsibility are habits, not badges. I step up when something breaks, mentor teammates, listen before building and stay until the system runs without me. I also lead teams: Head of CICR (Creative and Innovation Cell in Robotics) and Management Head of the Dronotics Club.
+
+Leadership and clubs
+- Head of CICR: Creative and Innovation Cell in Robotics
+- Management Head, Dronotics Club: the drones club
+- Student Council: student leadership
+- JYC, JP Youth Club: Jaypee Youth Club, the college management club
+
+===============================================================================
+4. PROJECTS
 ===============================================================================
 
 -------------------------------------------------------------------------------
@@ -330,7 +368,7 @@ References
 - Media Queries Level 5: prefers reduced motion. W3C. https://www.w3.org/TR/mediaqueries-5/#prefers-reduced-motion
 
 ===============================================================================
-4. SITE MAP
+5. SITE MAP
 ===============================================================================
 - https://gunjan00001.github.io/Portfolio_01/ (home)
 - https://gunjan00001.github.io/Portfolio_01/projects/asr-one-bit.html

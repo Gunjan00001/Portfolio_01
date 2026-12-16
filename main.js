@@ -720,7 +720,7 @@
      ------------------------------------------------------------ */
   function initNav() {
     const links = $$('.rail a');
-    const sections = ['top', 'about', 'work', 'bench', 'contact']
+    const sections = ['top', 'about', 'work', 'bench', 'why', 'contact']
       .map(id => document.getElementById(id))
       .filter(Boolean);
     let current = '';
