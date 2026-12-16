@@ -48,6 +48,13 @@ rewrite old entries. Format: `## YYYY-MM-DD HH:MM — <summary>` then Files / Wh
   `https://gunjan00001.github.io/Portfolio_01/`.
 - **Why:** User asked for proper documentation and a README for anyone visiting the repo.
 
+## 2026-12-16 — Inline SVG favicon
+
+- **Files:** `index.html` — added `<link rel="icon">` data-URI SVG (dark tile + amber wave).
+- **What:** removes the `/favicon.ico` 404 seen in the local server log and gives the tab a mark.
+- **Why:** small polish; keeps zero extra files/requests.
+- **Verified:** pushed; Pages will serve it from `index.html`.
+
 ## 2026-12-16 — Published to GitHub + GitHub Pages
 
 - **Files:** `.git/` initialized on branch `main`; all 8 files committed (`7c4cbec`) and pushed
