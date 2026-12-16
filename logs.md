@@ -48,6 +48,17 @@ rewrite old entries. Format: `## YYYY-MM-DD HH:MM — <summary>` then Files / Wh
   `https://gunjan00001.github.io/Portfolio_01/`.
 - **Why:** User asked for proper documentation and a README for anyone visiting the repo.
 
+## 2026-12-16 — Checked reported 404 on Pages URL
+
+- **Files:** none (investigation only; `logs.md` entry added).
+- **What:** User reported GitHub Pages 404. Re-checked: `https://gunjan00001.github.io/Portfolio_01/`
+  returns HTTP 200 with the latest build (`0ebf2a3`, status `built`); `style.css` live too.
+  `gh api .../pages/builds` shows the middle log-only commit `a01c1f5` had a transient
+  "Page build failed", immediately followed by a successful build.
+  `https://gunjan00001.github.io/` (root) 404s — no `Gunjan00001.github.io` repo exists — and
+  paths are **case-sensitive** (`/portfolio_01/` 404s). No code change needed.
+- **Why:** Record outcome of the 404 report; correct URL and known 404 variants documented.
+
 ## 2026-12-16 — Inline SVG favicon
 
 - **Files:** `index.html` — added `<link rel="icon">` data-URI SVG (dark tile + amber wave).
