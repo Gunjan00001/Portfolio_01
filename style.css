@@ -267,6 +267,24 @@ a, button { touch-action: manipulation; }
   justify-content: center;
   padding: clamp(5.5rem, 13vh, 9rem) var(--pad) clamp(5rem, 12vh, 7rem);
   overflow: hidden;
+  background-color: var(--bg);
+  background-image: url('assets/room.svg');
+  background-size: cover;
+  background-position: center 58%;
+  background-repeat: no-repeat;
+  touch-action: pan-y;
+}
+
+/* readability scrim over the sunset studio backdrop */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(10, 11, 13, .97) 0%, rgba(10, 11, 13, .93) 26%, rgba(10, 11, 13, .62) 48%, rgba(10, 11, 13, .22) 72%, rgba(10, 11, 13, .42) 100%),
+    linear-gradient(180deg, rgba(10, 11, 13, .62) 0%, rgba(10, 11, 13, 0) 28%, rgba(10, 11, 13, 0) 66%, rgba(10, 11, 13, .72) 100%);
 }
 
 #scope {
@@ -275,20 +293,21 @@ a, button { touch-action: manipulation; }
   width: 100%;
   height: 100%;
   display: block;
-  z-index: 0;
+  z-index: 1;
   pointer-events: none;
 }
 
-.hero.no-gl::before {
+.hero.no-gl::after {
   content: "";
   position: absolute;
   inset: 18% -10% 2% 38%;
+  z-index: 1;
   background: radial-gradient(48% 52% at 52% 52%, color-mix(in srgb, var(--ink) 13%, transparent), transparent 70%), radial-gradient(40% 45% at 50% 60%, color-mix(in srgb, var(--sage) 12%, transparent), transparent 75%);
   filter: blur(30px);
   pointer-events: none;
 }
 
-.hero-inner { position: relative; z-index: 1; width: 100%; max-width: var(--maxw); margin-inline: auto; }
+.hero-inner { position: relative; z-index: 2; width: 100%; max-width: var(--maxw); margin-inline: auto; }
 
 .kicker {
   display: flex;
@@ -387,7 +406,7 @@ a, button { touch-action: manipulation; }
   left: var(--pad);
   right: var(--pad);
   bottom: clamp(1.25rem, 4vh, 2.2rem);
-  z-index: 1;
+  z-index: 2;
   display: flex;
   align-items: center;
   gap: 1rem;
@@ -399,6 +418,17 @@ a, button { touch-action: manipulation; }
 }
 .hero-foot-line { position: relative; width: 72px; height: 1px; background: var(--line2); overflow: hidden; }
 .hero-foot .hero-hud { margin-left: 1.25rem; color: var(--sage); letter-spacing: .14em; }
+.hero-foot .hero-spin-hint { margin-left: auto; color: var(--muted); letter-spacing: .16em; }
+
+/* small spin hint on phones and portrait tablets (hero foot is hidden there) */
+.hero-spin {
+  display: none;
+  margin-top: .95rem;
+  font-size: 10px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
 .hero-foot-line::after {
   content: "";
   position: absolute;
@@ -1198,11 +1228,18 @@ a, button { touch-action: manipulation; }
     justify-content: flex-start;
     padding-top: 2.3rem;
     padding-bottom: 4.7rem;
+    background-position: center bottom;
   }
+  .hero::before {
+    background:
+      linear-gradient(180deg, rgba(10, 11, 13, .97) 0%, rgba(10, 11, 13, .94) 44%, rgba(10, 11, 13, .52) 72%, rgba(10, 11, 13, .6) 100%);
+  }
+  .hero-spin { display: block; }
   .kicker { margin-bottom: 1.1rem; }
   .hero-roles { margin-top: 1.1rem; }
   .hero-lede { margin-top: 1rem; }
   .hero-cta { margin-top: 1.25rem; }
+  .hero-foot .hero-spin-hint { display: none; }
 }
 /* Phones in portrait: reserve a standing band between the buttons and the ticker for the robot */
 @media (max-width: 640px) and (orientation: portrait) {

@@ -32,19 +32,24 @@ Derived at runtime (never hardcoded as hex):
 
 ## Hero robot palette (GLSL, `main.js` → FRAG, linear light space, white and black robot)
 
-Constants: `BGL = vec3(0.0030, 0.00334, 0.00403)` (linear of `#0a0b0d`), `OCH = vec3(0.66, 0.36, 0.12)`
-(linear ochre), `SAGE = vec3(0.33, 0.52, 0.36)` (linear sage).
+The canvas is **transparent**: pixels that miss the robot output `vec4(0.0)` and show the CSS
+backdrop (`assets/room.svg` under the `.hero::before` scrim). There is no shader background.
+
+Constants: `OCH = vec3(0.66, 0.36, 0.12)` (linear ochre), `SAGE = vec3(0.33, 0.52, 0.36)` (linear sage).
 
 | Material (id) | Albedo (linear) | Look |
 |---|---|---|
 | Shell, id 1: head, ears, torso, shoulder pads, arms, claw fingers, legs, boots | `vec3(0.60, 0.585, 0.545)` warm off white | matte ceramic, spec power 36, spec amount 0.28 |
-| Dark, id 2: lens housing, speaker port, neck, pelvis, chest panel, hip / knee / ankle / elbow / wrist / palm joints, boot soles, antenna stem, chest panel | `vec3(0.024, 0.026, 0.026)` black gunmetal | semi gloss, spec power 58, spec amount 0.65 |
-| Glass, id 3: camera lens dome | `vec3(0.004, 0.005, 0.005)` | high gloss, spec power 120, spec amount 1.5, env 1.6 |
-| Glow sage, id 4: lens iris ring, pupil, speaker ring, chest light | `SAGE * 2.2` (+ 1.1 flare on click) | emissive |
-| Glow ochre, id 5: antenna tip, ear bolts, knee bolts, chest core | `OCH * 1.55` (+ 1.2 flare on click) | emissive |
-| Pulse ring, id 6 | `OCH * 1.9`, fading over 1.2 s | expanding 3D torus |
+| Dark, id 2: lens housings and bezels, neck, pelvis, chest and back panels, hip / knee / ankle / elbow / wrist / palm joints, boot soles, antenna stem | `vec3(0.024, 0.026, 0.026)` black gunmetal | semi gloss, spec power 58, spec amount 0.65 |
+| Glass, id 3: two camera lens domes | `vec3(0.004, 0.005, 0.005)` | high gloss, spec power 120, spec amount 1.5, env 1.6 |
+| Glow sage, id 4: lens iris rings, pupils, chest light | `SAGE * 2.1` | emissive |
+| Glow ochre, id 5: antenna tip, ear bolts, knee bolts | `OCH * 1.55` | emissive |
+| Soft sage, id 6: centered smile | `SAGE * 0.80` | emissive |
 
-Lights and backdrop:
+There is no click flare and no pulse ring (removed in v1.6.0). A tap only nods the head and waves
+the right arm (`u_wave`).
+
+Lights (camera framed on the robot only; background comes from CSS):
 
 | Light | Colour | Notes |
 |---|---|---|
@@ -52,9 +57,17 @@ Lights and backdrop:
 | Fill | `vec3(0.46, 0.58, 0.52) * 0.62` | cool sage, left |
 | Rim | `vec3(0.80, 0.52, 0.26) * 1.15` | ochre, behind left |
 | Floor bounce | `vec3(0.03, 0.022, 0.013)` | under surfaces |
-| Backdrop | cool light pool `vec3(0.030, 0.037, 0.048) * exp` + floor `vec3(0.026, 0.031, 0.040) * (1 - smoothstep)` + faint sage `SAGE * 0.008` | cool graphite studio, blends into flat `--bg` |
-| No GL fallback | inline CSS radial gradients of `var(--ink) 13%` and `var(--sage) 12%` | cool glow, never the old warm haze |
 | Tone map | `c / (1 + c * 0.50)` then gamma 2.2 | keeps whites soft, not blown out |
+| No GL fallback | inline CSS radial gradients of `var(--ink) 12%` | cool glow behind robot area |
+
+## Landing backdrop (`assets/room.svg`) and scrim
+
+Hand drawn sunset studio vector: sky gradient `#3a2a4e → #8a4a63 → #e07a58 → #ffb072 → #ffd79c`,
+city silhouettes `#6a4868 / #402d52 / #2a1e3a` with lit windows `#ffd9a2`, wall `#2c2438 →
+#17141f`, floor `#3a2422 → #150d0e`, lamp and lantern gradients `#ff8a58 → #c43a28`, teal sofa
+`#4f9a8d → #1c4644`, rug `#b15a5e → #3c2648`. To swap in a real photo: replace the file
+(or point the `.hero` `background-image` at the new asset) and keep the `.hero::before` scrim
+(dark `rgba(10, 11, 13, …)` gradients) so the copy stays readable.
 
 Favicon stroke: `#d4a15f`; favicon tile fill `#0a0b0d` (URL encoded `%230a0b0d`). `theme-color` meta: `#0a0b0d`.
 

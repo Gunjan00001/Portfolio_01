@@ -136,6 +136,17 @@
      waves on click) and chunky legs with boots. Studio lighting,
      soft shadows, ambient occlusion. Renders only while onscreen.
      ------------------------------------------------------------ */
+  /* ------------------------------------------------------------
+     Hero: C-01, an interactive raymarched robot (raw WebGL + GLSL)
+     A single fragment shader marches a signed distance field of a
+     white and black robot: big panelled sphere head, two matching
+     camera lens eyes with sage irises that track the pointer, a
+     small smile, antenna, armoured torso, jointed arms (right arm
+     waves on tap) and chunky legs with boots. Drag to orbit the
+     robot a full 360 degrees and see its back. Adaptive internal
+     resolution keeps the frame rate smooth; the canvas is
+     transparent so the sunset studio backdrop shows through.
+     ------------------------------------------------------------ */
   const VERT = `
     attribute vec2 a;
     void main() { gl_Position = vec4(a, 0.0, 1.0); }
@@ -146,13 +157,13 @@
     uniform vec2 u_res;
     uniform float u_time;
     uniform vec2 u_look;   // smoothed optics direction, -1..1
-    uniform float u_click; // seconds since last click (>= 2 = idle)
+    uniform float u_click; // seconds since last tap (>= 2 = idle)
     uniform float u_wave;  // right arm wave angle in radians
+    uniform vec2 u_orbit;  // x = yaw (radians), y = pitch (radians)
     uniform vec3 u_view;   // xy = uv shift, z = zoom scale
 
-    const vec3 BGL  = vec3(0.0030, 0.00334, 0.00403);  // linear #0a0b0d (cool graphite)
-    const vec3 OCH  = vec3(0.66, 0.36, 0.12);         // linear ochre
-    const vec3 SAGE = vec3(0.33, 0.52, 0.36);         // linear sage
+    const vec3 OCH  = vec3(0.66, 0.36, 0.12);
+    const vec3 SAGE = vec3(0.33, 0.52, 0.36);
 
     mat2 rot(float a) { float c = cos(a), s = sin(a); return mat2(c, s, -s, c); }
 
@@ -186,7 +197,7 @@
     float sdTorusZ(vec3 p, vec2 t) { return length(vec2(length(p.xy) - t.x, p.z)) - t.y; }
     float sdTorusX(vec3 p, vec2 t) { return length(vec2(length(p.yz) - t.x, p.x)) - t.y; }
 
-    // arm for one side (p in body space, x is the arm's own side), rotates about the shoulder
+    // one arm (p in body space, x is the arm's own side), rotates about the shoulder
     void armSD(vec3 p, float ang, out float sh, out float dk) {
       vec3 S = vec3(0.295, 0.01, 0.0);
       vec3 a = p - S;
@@ -195,48 +206,51 @@
 
       float shell = sdCapsule(w, vec3(0.30, -0.01, 0.0), vec3(0.345, -0.185, 0.015), 0.055);
       shell = min(shell, sdCapsule(w, vec3(0.35, -0.225, 0.02), vec3(0.335, -0.375, 0.05), 0.058));
-      // claw fingers
       vec3 H = vec3(0.333, -0.425, 0.06);
       shell = min(shell, sdCapsule(w, H + vec3(0.048, -0.028, 0.01), H + vec3(0.038, -0.115, 0.05), 0.027));
       shell = min(shell, sdCapsule(w, H + vec3(-0.018, -0.042, 0.02), H + vec3(-0.02, -0.128, 0.055), 0.027));
       shell = min(shell, sdCapsule(w, H + vec3(-0.055, -0.002, 0.03), H + vec3(-0.078, -0.078, 0.07), 0.024));
 
-      float dark = sdSphere(w - vec3(0.35, -0.205, 0.018), 0.060);          // elbow
-      dark = min(dark, sdSphere(w - vec3(0.336, -0.392, 0.052), 0.060));     // wrist cuff
-      dark = min(dark, sdSphere(w - H, 0.058));                              // palm
+      float dark = sdSphere(w - vec3(0.35, -0.205, 0.018), 0.060);
+      dark = min(dark, sdSphere(w - vec3(0.336, -0.392, 0.052), 0.060));
+      dark = min(dark, sdSphere(w - H, 0.058));
       sh = shell;
       dk = dark;
     }
 
-    // material ids: 1 shell (white), 2 dark, 3 glass, 4 sage glow, 5 ochre glow, 6 pulse ring
+    // ids: 1 shell (white), 2 dark, 3 glass, 4 sage glow, 5 ochre glow, 6 soft sage (mouth)
     vec2 map(vec3 p) {
       float t = u_time;
       vec3 q = p;
-      q.y -= 0.012 * sin(t * 1.1);
+      q.y -= 0.010 * sin(t * 1.1);
 
-      float shellD = 1e5, darkD = 1e5, glassD = 1e5, sageD = 1e5, ochD = 1e5;
+      // user orbit: full yaw, clamped pitch (around the robot centre)
+      vec3 oq = q - vec3(0.0, 0.05, 0.0);
+      oq.xz = rot(u_orbit.x) * oq.xz;
+      oq.yz = rot(u_orbit.y) * oq.yz;
+      q = oq + vec3(0.0, 0.05, 0.0);
+
+      float shellD = 1e5, darkD = 1e5, glassD = 1e5, sageD = 1e5, ochD = 1e5, mouthD = 1e5;
 
       // ---------------- body group (slight turn toward the pointer) ----------------
       vec3 bq = q - vec3(0.0, -0.25, 0.0);
       bq.xz = rot(u_look.x * 0.16) * bq.xz;
       bq += vec3(0.0, -0.25, 0.0);
 
-      // torso + shoulder pads (white)
       float tShell = sdRoundBox(bq - vec3(0.0, -0.055, 0.0), vec3(0.145, 0.092, 0.085), 0.10);
       tShell = smin(tShell, sdSphere(bq - vec3(0.275, 0.02, 0.0), 0.095), 0.05);
       tShell = smin(tShell, sdSphere(bq - vec3(-0.275, 0.02, 0.0), 0.095), 0.05);
       shellD = min(shellD, tShell);
 
-      // chest panel + neck + pelvis (dark)
       float tDark = sdRoundBox(bq - vec3(0.0, -0.06, 0.128), vec3(0.075, 0.05, 0.02), 0.04);
+      tDark = min(tDark, sdRoundBox(bq - vec3(0.0, -0.05, -0.148), vec3(0.08, 0.06, 0.02), 0.04)); // back plate
       tDark = min(tDark, sdCapsule(bq, vec3(0.0, 0.06, 0.0), vec3(0.0, 0.17, 0.0), 0.082));
       tDark = min(tDark, sdTorusY(bq - vec3(0.0, 0.115, 0.0), vec2(0.082, 0.022)));
       tDark = min(tDark, sdRoundBox(bq - vec3(0.0, -0.25, 0.0), vec3(0.125, 0.03, 0.075), 0.055));
       darkD = min(darkD, tDark);
-      // chest core light (sage)
       sageD = min(sageD, sdSphere(bq - vec3(0.0, -0.055, 0.182), 0.03));
 
-      // arms (right arm on screen raises to wave on click)
+      // arms (screen right arm waves on tap)
       float aS, aD;
       armSD(bq, 0.0, aS, aD);
       shellD = min(shellD, aS); darkD = min(darkD, aD);
@@ -244,7 +258,7 @@
       armSD(lq, u_wave, aS, aD);
       shellD = min(shellD, aS); darkD = min(darkD, aD);
 
-      // ---------------- legs (stand still in world space) ----------------
+      // ---------------- legs (stand still in robot space) ----------------
       vec3 mq = q; mq.x = -mq.x;
       float legS = sdCapsule(q, vec3(0.145, -0.28, 0.0), vec3(0.155, -0.46, 0.0), 0.068);
       legS = smin(legS, sdCapsule(q, vec3(0.155, -0.52, 0.0), vec3(0.165, -0.66, 0.005), 0.064), 0.03);
@@ -263,19 +277,17 @@
       legD2 = min(legD2, sdSphere(mq - vec3(0.165, -0.675, 0.005), 0.058));
       legD2 = min(legD2, sdRoundBox(mq - vec3(0.17, -0.852, 0.03), vec3(0.085, 0.012, 0.115), 0.048));
       darkD = min(darkD, min(legD, legD2));
-      // knee bolts (ochre)
       ochD = min(ochD, min(sdSphere(q - vec3(0.155, -0.49, 0.084), 0.021), sdSphere(mq - vec3(0.155, -0.49, 0.084), 0.021)));
 
       // ---------------- head group ----------------
       vec3 hq = q - vec3(0.0, 0.16, 0.0);
-      float yaw = u_look.x * 0.62;
-      float pitch = -u_look.y * 0.30;
-      pitch += -0.14 * sin(min(u_click, 1.2) * 9.0) * exp(-u_click * 3.5);
+      float yaw = u_look.x * 0.52;
+      float pitch = -u_look.y * 0.26;
+      pitch += -0.12 * sin(min(u_click, 1.2) * 9.0) * exp(-u_click * 3.5);
       hq.xz = rot(yaw) * hq.xz;
       hq.yz = rot(pitch) * hq.yz;
       vec3 h = hq + vec3(0.0, 0.16, 0.0) - vec3(0.0, 0.54, 0.0);
 
-      // big sphere with panel grooves
       float head = length(h) - 0.40;
       float gr = sdTorusY(h, vec2(0.40, 0.0065));
       gr = min(gr, sdTorusY(h - vec3(0.0, 0.215, 0.0), vec2(0.3373, 0.0065)));
@@ -284,12 +296,10 @@
       gr = min(gr, sdTorusX(h, vec2(0.40, 0.0065)));
       head = max(head, -gr);
 
-      // side ear discs
       float ear = sdCylX(h - vec3(0.392, -0.02, -0.02), 0.105, 0.045);
       ear = min(ear, sdCylX(h - vec3(-0.392, -0.02, -0.02), 0.105, 0.045));
       head = smin(head, ear, 0.025);
       shellD = min(shellD, head);
-      // ear rings + bolts
       darkD = min(darkD, min(
         sdTorusX(h - vec3(0.438, -0.02, -0.02), vec2(0.105, 0.018)),
         sdTorusX(h - vec3(-0.438, -0.02, -0.02), vec2(0.105, 0.018))
@@ -299,42 +309,35 @@
         sdSphere(h - vec3(-0.432, -0.02, -0.02), 0.032)
       ));
 
-      // antenna (sways)
+      // antenna, centred on top
       float sway = sin(t * 1.6) * 0.03 + u_look.x * 0.03;
-      vec3 tipA = vec3(0.19 + sway, 0.54, -0.06);
-      darkD = min(darkD, sdCapsule(h, vec3(0.105, 0.375, -0.035), tipA, 0.014));
+      vec3 tipA = vec3(0.03 + sway, 0.56, -0.01);
+      darkD = min(darkD, sdCapsule(h, vec3(0.0, 0.385, 0.0), tipA, 0.014));
       ochD = min(ochD, sdSphere(h - tipA, 0.045));
 
-      // ---- big camera lens eye (right-front on screen) ----
-      vec3 e = h - vec3(-0.178, 0.02, 0.358);
-      e.xz = rot(0.46) * e.xz;
-      darkD = min(darkD, sdCylZ(e - vec3(0.0, 0.0, 0.015), 0.16, 0.05));
-      darkD = min(darkD, sdTorusZ(e - vec3(0.0, 0.0, 0.062), vec2(0.158, 0.02)));
-      glassD = min(glassD, sdSphere(e - vec3(0.0, 0.0, 0.02), 0.128));
-      // iris ring and pupil that shift with the optics
-      vec2 lk = vec2(u_look.x, u_look.y);
-      sageD = min(sageD, sdTorusZ(e - vec3(lk.x * 0.012, lk.y * 0.012, 0.146), vec2(0.07, 0.0105)));
-      sageD = min(sageD, sdSphere(e - vec3(lk.x * 0.052, lk.y * 0.046, 0.142), 0.026));
+      // ---- two matching camera lens eyes (mirrored) ----
+      vec3 hm = h; hm.x = abs(hm.x);
+      vec3 e = hm - vec3(0.165, 0.045, 0.352);
+      e.xz = rot(-0.42) * e.xz;
+      darkD = min(darkD, sdCylZ(e - vec3(0.0, 0.0, 0.014), 0.128, 0.045));
+      darkD = min(darkD, sdTorusZ(e - vec3(0.0, 0.0, 0.058), vec2(0.126, 0.018)));
+      glassD = min(glassD, sdSphere(e - vec3(0.0, 0.0, 0.02), 0.10));
+      float sgnx = h.x < 0.0 ? 1.0 : -1.0;
+      vec2 lk = vec2(u_look.x * sgnx, u_look.y);
+      sageD = min(sageD, sdTorusZ(e - vec3(lk.x * 0.010, lk.y * 0.008, 0.108), vec2(0.056, 0.0095)));
+      sageD = min(sageD, sdSphere(e - vec3(lk.x * 0.05, lk.y * 0.042, 0.112), 0.025));
 
-      // ---- round speaker port (left-front, lower) ----
-      vec3 mo = h - vec3(0.15, -0.13, 0.345);
-      mo.xz = rot(-0.40) * mo.xz;
-      darkD = min(darkD, sdCylZ(mo - vec3(0.0, 0.0, 0.012), 0.098, 0.035));
-      sageD = min(sageD, sdTorusZ(mo - vec3(0.0, 0.0, 0.05), vec2(0.078, 0.0105)));
-
-      // ---------------- click pulse ring ----------------
-      float pulseD = 10.0;
-      if (u_click < 1.2) {
-        float pr = 0.72 + u_click * 1.25;
-        pulseD = sdTorusZ(vec3(q.x, q.y - 0.05, q.z - 0.5), vec2(pr, 0.012));
-      }
+      // ---- small centred smile ----
+      float smile = sdCapsule(h, vec3(-0.06, -0.106, 0.372), vec3(0.0, -0.128, 0.386), 0.0105);
+      smile = min(smile, sdCapsule(h, vec3(0.0, -0.128, 0.386), vec3(0.06, -0.106, 0.372), 0.0105));
+      mouthD = smile;
 
       vec2 res = vec2(shellD, 1.0);
       if (darkD < res.x) res = vec2(darkD, 2.0);
       if (glassD < res.x) res = vec2(glassD, 3.0);
       if (sageD < res.x) res = vec2(sageD, 4.0);
       if (ochD < res.x) res = vec2(ochD, 5.0);
-      if (pulseD < res.x) res = vec2(pulseD, 6.0);
+      if (mouthD < res.x) res = vec2(mouthD, 6.0);
       return res;
     }
 
@@ -347,17 +350,17 @@
       h = sqrt(h);
       float t = max(0.0, -b - h);
       float tmax = -b + h;
-      for (int i = 0; i < 88; i++) {
+      for (int i = 0; i < 60; i++) {
         vec2 m = map(ro + rd * t);
-        if (m.x < 0.0012) return t;
-        t += m.x * 0.84;
+        if (m.x < 0.0014) return t;
+        t += m.x * 0.88;
         if (t > tmax) break;
       }
       return -1.0;
     }
 
     vec3 calcNormal(vec3 p) {
-      const float e = 0.0020;
+      const float e = 0.0022;
       vec2 k = vec2(1.0, -1.0);
       return normalize(
         k.xyy * map(p + k.xyy * e).x +
@@ -370,11 +373,11 @@
     float softShadow(vec3 ro, vec3 rd, float tmin, float tmax, float k) {
       float res = 1.0;
       float t = tmin;
-      for (int i = 0; i < 20; i++) {
+      for (int i = 0; i < 12; i++) {
         float h = map(ro + rd * t).x;
         res = min(res, k * h / t);
-        t += clamp(h, 0.03, 0.25);
-        if (res < 0.005 || t > tmax) break;
+        t += clamp(h, 0.03, 0.28);
+        if (res < 0.006 || t > tmax) break;
       }
       return clamp(res, 0.0, 1.0);
     }
@@ -382,40 +385,46 @@
     float calcAO(vec3 p, vec3 n) {
       float occ = 0.0;
       float sca = 1.0;
-      for (int i = 0; i < 5; i++) {
-        float h = 0.012 + 0.11 * float(i);
+      for (int i = 0; i < 4; i++) {
+        float h = 0.014 + 0.13 * float(i);
         float d = map(p + n * h).x;
         occ += (h - d) * sca;
         sca *= 0.72;
       }
-      return clamp(1.0 - 2.3 * occ, 0.0, 1.0);
+      return clamp(1.0 - 2.2 * occ, 0.0, 1.0);
     }
 
     void main() {
       vec2 uv = (gl_FragCoord.xy - 0.5 * u_res) / u_res.y;
       vec2 suv = uv * u_view.z + u_view.xy;
 
-      // camera with light pointer parallax
-      vec3 ro = vec3(u_look.x * 0.26, 0.14 + u_look.y * 0.10, 3.2);
+      vec3 ro = vec3(u_look.x * 0.16, 0.14 + u_look.y * 0.07, 3.2);
       vec3 ta = vec3(0.0, 0.06, 0.0);
       vec3 ww = normalize(ta - ro);
       vec3 uu = normalize(cross(vec3(0.0, 1.0, 0.0), ww));
       vec3 vv = cross(ww, uu);
       vec3 rd = normalize(suv.x * uu + suv.y * vv + 1.52 * ww);
 
-      // backdrop: cool graphite studio with a soft cool light pool and a quiet floor
-      vec3 col = BGL;
-      col += vec3(0.030, 0.037, 0.048) * exp(-dot(suv - vec2(0.0, 0.10), suv - vec2(0.0, 0.10)) * 2.8);
-      col += vec3(0.026, 0.031, 0.040) * (1.0 - smoothstep(-0.56, -0.04, suv.y));
-      col += SAGE * exp(-dot(suv - vec2(0.0, 0.02), suv - vec2(0.0, 0.02)) * 9.0) * 0.008;
-
       float t = raymarch(ro, rd);
-      if (t > 0.0) {
-        vec3 p = ro + rd * t;
-        float id = map(p).y;
-        vec3 n = calcNormal(p);
-        vec3 v = -rd;
+      if (t < 0.0) {
+        gl_FragColor = vec4(0.0, 0.0, 0.0, 0.0);
+        return;
+      }
 
+      vec3 p = ro + rd * t;
+      float id = map(p).y;
+      vec3 n = calcNormal(p);
+      vec3 v = -rd;
+
+      vec3 col;
+
+      if (id > 3.5 && id < 4.5) {
+        col = SAGE * 2.1;
+      } else if (id > 4.5 && id < 5.5) {
+        col = OCH * 1.55;
+      } else if (id > 5.5) {
+        col = SAGE * 0.80;
+      } else {
         vec3 L1 = normalize(vec3(0.52, 0.80, 0.58));
         vec3 L2 = normalize(vec3(-0.78, 0.22, 0.42));
         vec3 L3 = normalize(vec3(-0.38, 0.52, -0.76));
@@ -423,48 +432,36 @@
         vec3 fillCol = vec3(0.46, 0.58, 0.52) * 0.62;
         vec3 rimCol  = vec3(0.80, 0.52, 0.26) * 1.15;
 
-        float flare = exp(-u_click * 2.8) * step(u_click, 1.2);
+        vec3 albedo = id < 1.5 ? vec3(0.60, 0.585, 0.545) : (id < 2.5 ? vec3(0.024, 0.026, 0.026) : vec3(0.004, 0.005, 0.005));
+        float specPow = id < 1.5 ? 36.0 : (id < 2.5 ? 58.0 : 120.0);
+        float specAmt = id < 1.5 ? 0.28 : (id < 2.5 ? 0.65 : 1.5);
+        float envAmt  = id < 1.5 ? 0.26 : (id < 2.5 ? 0.55 : 1.6);
 
-        if (id > 3.5 && id < 4.5) {
-          col = SAGE * (2.2 + 1.1 * flare);
-        } else if (id > 4.5 && id < 5.5) {
-          col = OCH * (1.55 + 1.2 * flare);
-        } else if (id > 5.5) {
-          col = OCH * 1.9 * max(0.0, 1.0 - u_click / 1.2);
-        } else {
-          float m = id;
-          vec3 albedo = m < 1.5 ? vec3(0.60, 0.585, 0.545) : (m < 2.5 ? vec3(0.024, 0.026, 0.026) : vec3(0.004, 0.005, 0.005));
-          float specPow = m < 1.5 ? 36.0 : (m < 2.5 ? 58.0 : 120.0);
-          float specAmt = m < 1.5 ? 0.28 : (m < 2.5 ? 0.65 : 1.5);
-          float envAmt  = m < 1.5 ? 0.22 : (m < 2.5 ? 0.55 : 1.6);
+        float occ = calcAO(p, n);
+        float sh = softShadow(p + n * 0.004, L1, 0.03, 2.6, 7.0);
 
-          float occ = calcAO(p, n);
-          float sh = softShadow(p + n * 0.004, L1, 0.03, 2.6, 7.0);
+        float dif1 = max(dot(n, L1), 0.0) * sh;
+        float dif2 = max(dot(n, L2), 0.0);
+        float dif3 = max(dot(n, L3), 0.0);
+        float amb = 0.5 + 0.5 * n.y;
 
-          float dif1 = max(dot(n, L1), 0.0) * sh;
-          float dif2 = max(dot(n, L2), 0.0);
-          float dif3 = max(dot(n, L3), 0.0);
-          float amb = 0.5 + 0.5 * n.y;
+        vec3 lin = keyCol * dif1 + fillCol * dif2 + rimCol * dif3 * 0.6;
+        lin += vec3(0.035, 0.04, 0.037) * amb * occ;
+        lin += vec3(0.03, 0.022, 0.013) * max(-n.y, 0.0) * occ;
 
-          vec3 lin = keyCol * dif1 + fillCol * dif2 + rimCol * dif3 * 0.6;
-          lin += vec3(0.035, 0.04, 0.037) * amb * occ;
-          lin += vec3(0.03, 0.022, 0.013) * max(-n.y, 0.0) * occ;
+        vec3 hv = normalize(L1 + v);
+        float spe = pow(max(dot(n, hv), 0.0), specPow) * specAmt * sh * 2.0;
 
-          vec3 hv = normalize(L1 + v);
-          float spe = pow(max(dot(n, hv), 0.0), specPow) * specAmt * sh * 2.0;
+        float fres = pow(1.0 - max(dot(n, v), 0.0), 3.0);
+        vec3 r = reflect(rd, n);
+        vec3 env = mix(vec3(0.012, 0.014, 0.013), vec3(0.12, 0.135, 0.125), smoothstep(-0.35, 0.6, r.y));
+        env += keyCol * pow(max(dot(r, L1), 0.0), 16.0) * 0.9;
+        env += rimCol * pow(max(dot(r, L3), 0.0), 22.0) * 0.7;
+        env += SAGE * pow(max(dot(r, normalize(vec3(0.0, 0.1, 1.0))), 0.0), 8.0) * 0.22;
 
-          float fres = pow(1.0 - max(dot(n, v), 0.0), 3.0);
-          vec3 r = reflect(rd, n);
-          vec3 env = mix(vec3(0.012, 0.014, 0.013), vec3(0.12, 0.135, 0.125), smoothstep(-0.35, 0.6, r.y));
-          env += keyCol * pow(max(dot(r, L1), 0.0), 16.0) * 0.9;
-          env += rimCol * pow(max(dot(r, L3), 0.0), 22.0) * 0.7;
-          env += SAGE * pow(max(dot(r, normalize(vec3(0.0, 0.1, 1.0))), 0.0), 8.0) * 0.22;
-
-          col = albedo * lin + keyCol * spe + env * (0.035 + 0.9 * fres) * envAmt * occ;
-        }
+        col = albedo * lin + keyCol * spe + env * (0.035 + 0.9 * fres) * envAmt * occ;
       }
 
-      // soft filmic curve and gamma
       col = col / (1.0 + col * 0.50);
       col = pow(clamp(col, 0.0, 1.0), vec3(1.0 / 2.2));
       gl_FragColor = vec4(col, 1.0);
@@ -475,11 +472,11 @@
     let gl = null;
     try {
       gl = canvas.getContext('webgl', {
-        alpha: false,
+        alpha: true,
+        premultipliedAlpha: true,
         antialias: false,
         depth: false,
         stencil: false,
-        premultipliedAlpha: false,
         powerPreference: 'high-performance'
       });
     } catch (err) { gl = null; }
@@ -519,26 +516,38 @@
     const uLook  = gl.getUniformLocation(prog, 'u_look');
     const uClick = gl.getUniformLocation(prog, 'u_click');
     const uWave  = gl.getUniformLocation(prog, 'u_wave');
+    const uOrbit = gl.getUniformLocation(prog, 'u_orbit');
     const uView  = gl.getUniformLocation(prog, 'u_view');
-    if ([uRes, uTime, uLook, uClick, uWave, uView].some(v => v === null)) return null;
+    if ([uRes, uTime, uLook, uClick, uWave, uOrbit, uView].some(v => v === null)) return null;
 
     gl.disable(gl.DEPTH_TEST);
     gl.disable(gl.BLEND);
-    gl.clearColor(0.039, 0.043, 0.051, 1);
+    gl.clearColor(0, 0, 0, 0);
 
-    let dpr = 1, pw = 1, ph = 1, compact = false;
+    let pw = 1, ph = 1, compact = false;
+    let quality = 0; // 0 = pick a base, then adapt
     let ptr = null; // pointer in CSS px relative to canvas, or null
     let lastT = 0;
     let click = { t0: null, on: false };
-    const look = { x: 0, y: 0 };
+    let look = { x: 0, y: 0 };
+    let orbit = { yaw: 0, pitch: 0 };
+    let dragging = false;
+    let ema = 0.016;
+    let frames = 0;
+
+    function limits() {
+      return compact ? { min: 0.5, max: 1.15 } : { min: 0.36, max: 0.8 };
+    }
 
     function resize() {
       const w = canvas.clientWidth || 1;
       const h = canvas.clientHeight || 1;
       compact = (w / h) < 1.0;
-      dpr = Math.min(window.devicePixelRatio || 1, 1.25) * (compact ? 0.86 : 1.0);
-      pw = Math.max(1, Math.round(w * dpr));
-      ph = Math.max(1, Math.round(h * dpr));
+      if (!quality) quality = compact ? 0.95 : 0.62;
+      const lim = limits();
+      quality = Math.max(lim.min, Math.min(lim.max, quality));
+      pw = Math.max(1, Math.round(w * quality));
+      ph = Math.max(1, Math.round(h * quality));
       if (canvas.width !== pw || canvas.height !== ph) {
         canvas.width = pw;
         canvas.height = ph;
@@ -551,7 +560,6 @@
       const h = canvas.clientHeight || 1;
       const A = w / h;
       if (A < 1.0) {
-        // phone portrait: robot stands in the reserved band between the buttons and the ticker
         const s = 3.45, cy = -0.34;
         return [0, -cy * s, s];
       }
@@ -566,12 +574,30 @@
     function draw(t) {
       const w = canvas.clientWidth || 1;
       const h = canvas.clientHeight || 1;
-      const dt = lastT ? Math.min(t - lastT, 0.05) : 0.016;
+      const rawDt = lastT ? Math.max(0.001, t - lastT) : 0.016;
+      const dt = Math.min(rawDt, 0.05);
       lastT = t;
+
+      // adaptive internal resolution: keep frame time near 16 ms
+      ema = ema * 0.92 + Math.min(rawDt, 0.25) * 0.08;
+      frames++;
+      if (frames >= 45) {
+        frames = 0;
+        const lim = limits();
+        if (ema > 0.027 && quality > lim.min) {
+          quality = Math.max(lim.min, quality * 0.86);
+          resize();
+        } else if (ema < 0.017 && quality < lim.max) {
+          quality = Math.min(lim.max, quality * 1.07);
+          resize();
+        }
+      }
 
       // optics target: pointer relative to the hero centre, or a slow scan
       let gx, gy;
-      if (ptr) {
+      if (dragging) {
+        gx = 0; gy = 0;
+      } else if (ptr) {
         gx = Math.max(-1, Math.min(1, ((ptr.x / w) - 0.5) * 2.2));
         gy = Math.max(-1, Math.min(1, -(((ptr.y / h) - 0.48) * 2.2)));
       } else {
@@ -582,7 +608,7 @@
       look.x += (gx - look.x) * k;
       look.y += (gy - look.y) * k;
 
-      // click: pulse ring + flare for 1.2 s, right arm wave for 1.5 s
+      // tap: nod for 1.2 s, right arm wave for 1.5 s
       let age = 9;
       let wave = 0;
       if (click.on) {
@@ -602,12 +628,12 @@
       gl.uniform2f(uLook, look.x, look.y);
       gl.uniform1f(uClick, click.on ? age : 9);
       gl.uniform1f(uWave, wave);
+      gl.uniform2f(uOrbit, orbit.yaw, orbit.pitch);
       gl.uniform3f(uView, v[0], v[1], v[2]);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
 
-      // HUD readout: head yaw and pitch in degrees (matches the shader gains)
-      const yaw = Math.round(look.x * 0.62 * 180 / Math.PI);
-      const pitch = Math.round(-look.y * 0.30 * 180 / Math.PI);
+      const yaw = Math.round(look.x * 0.52 * 180 / Math.PI);
+      const pitch = Math.round(-look.y * 0.26 * 180 / Math.PI);
       return { yaw, pitch };
     }
 
@@ -617,6 +643,8 @@
       resize,
       draw,
       setPointer(x, y) { ptr = (x === null) ? null : { x, y }; },
+      setOrbit(yaw, pitch) { orbit.yaw = yaw; orbit.pitch = pitch; },
+      setDragging(d) { dragging = !!d; },
       pulse() { click = { t0: null, on: true }; }
     };
   }
@@ -642,6 +670,7 @@
 
     const heroNameEl = $('.hero-name', hero);
     const par = { x: 0, y: 0, tx: 0, ty: 0, moving: false };
+    const orbit = { yaw: 0, pitch: 0, vyaw: 0, dragging: false, moved: 0, lastX: 0, lastY: 0 };
 
     const parallax = e => {
       if (!heroNameEl || reduce) return;
@@ -652,29 +681,57 @@
       wake();
     };
 
+    const onDown = e => {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      const r = canvas.getBoundingClientRect();
+      scope.setPointer(e.clientX - r.left, e.clientY - r.top);
+      orbit.dragging = true;
+      orbit.moved = 0;
+      orbit.vyaw = 0;
+      orbit.lastX = e.clientX;
+      orbit.lastY = e.clientY;
+      try { hero.setPointerCapture(e.pointerId); } catch (err) { /* no capture available */ }
+      scope.setDragging(true);
+      parallax(e);
+    };
     const onMove = e => {
       const r = canvas.getBoundingClientRect();
       scope.setPointer(e.clientX - r.left, e.clientY - r.top);
+      if (orbit.dragging) {
+        const dx = e.clientX - orbit.lastX;
+        const dy = e.clientY - orbit.lastY;
+        orbit.lastX = e.clientX;
+        orbit.lastY = e.clientY;
+        orbit.yaw += dx * 0.0095;
+        orbit.pitch = Math.max(-0.5, Math.min(0.5, orbit.pitch + dy * 0.006));
+        orbit.vyaw = dx * 0.55;
+        orbit.moved += Math.abs(dx) + Math.abs(dy);
+        scope.setOrbit(orbit.yaw, orbit.pitch);
+      }
       parallax(e);
     };
+    const onUp = e => {
+      if (!orbit.dragging) return;
+      orbit.dragging = false;
+      scope.setDragging(false);
+      if (orbit.moved < 8) {
+        if (!reduce) scope.pulse();
+      } else if (e.pointerType === 'mouse') {
+        orbit.vyaw = orbit.vyaw || 0;
+      }
+      if (e.pointerType && e.pointerType !== 'mouse') onLeave();
+    };
     const onLeave = () => {
+      if (orbit.dragging) return;
       scope.setPointer(null);
       if (heroNameEl && !reduce) { par.tx = 0; par.ty = 0; par.moving = true; wake(); }
     };
-    const onDown = e => {
-      const r = canvas.getBoundingClientRect();
-      scope.setPointer(e.clientX - r.left, e.clientY - r.top);
-      if (!reduce) {
-        scope.pulse();
-        parallax(e);
-      }
-    };
-    const onUp = e => { if (e.pointerType && e.pointerType !== 'mouse') onLeave(); };
 
+    hero.addEventListener('pointerdown', onDown, passive);
     hero.addEventListener('pointermove', onMove, passive);
     hero.addEventListener('pointerleave', onLeave, passive);
-    hero.addEventListener('pointerdown', onDown, passive);
-    hero.addEventListener('pointerup', onUp, passive);
+    addEventListener('pointerup', onUp, passive);
+    addEventListener('pointercancel', onUp, passive);
 
     let resizeDirty = false;
     addEventListener('resize', () => { resizeDirty = true; wake(); }, passive);
@@ -719,6 +776,12 @@
     tasks.push((dt, t) => {
       if (resizeDirty) { resizeDirty = false; scope.resize(); }
       if (!visible) return false;
+      // orbit inertia after a drag
+      if (!orbit.dragging && Math.abs(orbit.vyaw) > 0.002) {
+        orbit.yaw += orbit.vyaw * dt;
+        orbit.vyaw *= Math.exp(-dt * 3.2);
+        scope.setOrbit(orbit.yaw, orbit.pitch);
+      }
       const ang = scope.draw(t);
       if (t - hudAt > 0.1) { hudAt = t; writeHud(ang); }
       return true;

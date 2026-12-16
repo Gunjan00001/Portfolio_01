@@ -94,6 +94,7 @@ No framework, no build step, no npm. Everything is `index.html` + `style.css` + 
 | `style.css` | Tokens, layout, CSS animations. |
 | `main.js` | rAF scheduler, WebGL GLSL hero robot (raymarched SDF, optics tracking, blink, click nod), scramble, typewriter, counters, tilt, magnetic button, cursor, ticker skew, nav/accent observer, copy-email, clock. |
 | `assets/fonts/*.woff2` | Self hosted Fraunces + IBM Plex Mono latin subsets (zero external requests). |
+| `assets/room.svg` | Landing backdrop: hand drawn sunset studio room (replaceable with the owner's reference image). |
 | `AGENTS.md` | These rules. |
 | `DECISIONS.md` | Chosen approach + what was deliberately skipped. |
 | `COLORS.md` | Palette tokens, role→hue mapping, usage rules. |
@@ -108,13 +109,15 @@ No framework, no build step, no npm. Everything is `index.html` + `style.css` + 
 ## Verify before claiming done
 
 Open `index.html` directly (file://). Check: no console errors (ignore injected browser extension noise), hero
-robot C-01 (raymarched 3D white and black robot, head, body and lens follow the pointer, HUD
-yaw/pitch changes, click waves the right arm, flares accents and shows a pulse ring), role
-scramble, letter stagger, counters once-only (04, 05, 03), project tilt + expand, copy email
-toast, rail active state + accent morph (6 sections), no page background grid, reduced-motion,
-self hosted fonts load, hero starts at the top on phones and tablets with no dead space.
-Validate the JSON-LD blocks parse, `llms-full.txt` names every project, CSP causes no site
-violations, and re-run the checks in SECURITY.md.
+robot C-01 (raymarched 3D white and black robot on a transparent canvas over the sunset room
+backdrop; head, body and both lens eyes follow the pointer; HUD yaw/pitch changes; drag orbits
+360 degrees including the back; tap or click makes it nod and wave, with no pulse ring or
+bloom burst), role scramble, letter stagger, counters once-only (04, 05, 03), project tilt +
+expand, copy email toast, rail active state + accent morph (6 sections), no page background
+grid, reduced-motion, self hosted fonts load, hero starts at the top on phones and tablets with
+no dead space, adaptive hero resolution conserves frame time. Validate the JSON-LD blocks parse,
+`llms-full.txt` names every project, CSP causes no site violations, and re-run the checks in
+SECURITY.md.
 
 Responsive matrix (no horizontal overflow, no clipped text, comfortable tap targets):
 320x568 · 375x812 · 768x1024 · 1024x768 · 1440x900 · 1920x1080 · 844x390 (short landscape).

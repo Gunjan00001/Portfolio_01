@@ -2,6 +2,33 @@
 
 Running record of what was decided and why. Newest on top. Full history in `logs.md`.
 
+## 2026-12-16 — v1.6.0: sunset studio backdrop, smoother raymarcher, symmetric eyes, orbit to 360°, no bloom burst
+
+* **Landing background**: `.hero` now has `background-image: url('assets/room.svg')` (cover,
+  center 58%) under a `.hero::before` readability scrim (left dark gradient + top/bottom fade).
+  The reference image from chat is not exposed as a file on disk, so an original vector version
+  of the same scene was drawn: sunset sky and skyline through big windows, desk with red lamp,
+  red chair, teal sofa, rug, plants, bookshelf, hanging lantern, warm floor spill. Replacing
+  `assets/room.svg` (or the CSS URL) with a real photo swaps it with no other change. The
+  previous `.hero.no-gl::before` glow moved to `::after`; `#scope` and overlays re-layered.
+* **Lag fixed**: the raymarcher was drawing ~2M pixels per frame at full CSS/DPR resolution.
+  Now the canvas renders at a reduced internal resolution: base 0.62x desktop (0.95x portrait),
+  with adaptive scaling every 45 frames from an EMA of frame time (down to 0.36x, up to 0.8x;
+  portrait 0.5x–1.15x), DPR independent and CSS-upscaled. Shader cost also cut: 60 march steps,
+  12 shadow steps, 4 AO taps, transparent canvas with early miss exit. Still raw WebGL/GLSL.
+* **Click bloom removed**: deleted the expanding pulse ring (id 6 torus), the flare multipliers on
+  emissive accents and the old speaker port. Click/tap now only nods the head and waves the
+  right arm.
+* **Symmetric face**: two matching camera lens eyes (mirrored housing, bezel, glass, sage iris
+  ring and pupil) replace the single lens + speaker; pupils move toward the pointer on both
+  eyes; small centred sage smile; antenna centred on top. Added a dark back plate on the torso
+  so the rear view reads well.
+* **True 3D orbit**: dragging the hero rotates the whole robot around Y (unbounded, with release
+  inertia) and tilts camera pitch ±0.5 rad via `u_orbit` inside `map()`. Head/body tracking and
+  the arm wave still work; while dragging, optics settle forward. Pointer capture keeps drags
+  alive outside the hero. Hints added: "Drag the robot to rotate" in the hero foot and a phone
+  hint "drag the robot to spin it, tap it to make it wave".
+
 ## 2026-12-16 — v1.5.0: white/black robot C-01, cool studio backdrop, mobile headspace, content trim
 
 * **Robot redesigned to match the user's reference sketch (white and black robot, big sphere

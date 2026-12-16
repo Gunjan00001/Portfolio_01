@@ -27,7 +27,8 @@ Fastest path for an agent: read `https://gunjan00001.github.io/Portfolio_01/llms
 
 ## What's inside the site
 
-* **Hero: C-01, an interactive 3D robot** drawn by a raw **WebGL + GLSL** fragment shader. White and black shell: big panelled sphere head with grooves, one large camera lens eye (glossy glass, glowing iris ring and pupil that track the pointer), round speaker port, antenna, armoured torso with a chest core, jointed arms with claw fingers and chunky legs with boots. Studio lighting with warm key, cool fill, ochre rim, soft shadows and ambient occlusion. It follows your cursor with its head, body and lens; click and the right arm waves, the accents flare and a pulse ring expands; a mono HUD shows live yaw and pitch. On phones it peeks up from a low band under the controls. Falls back to a soft CSS glow without WebGL.
+* **Hero: C-01, an interactive 3D robot** standing in a sunset studio room (hand drawn vector backdrop in `assets/room.svg`: windows, city skyline, desk, red chair, teal sofa, rug, plants). The robot is a raymarched signed distance field drawn by a raw **WebGL + GLSL** shader on a transparent canvas: white and black shell, big panelled sphere head, two matching camera lens eyes with sage irises and pupils that track the pointer, a small smile, antenna, armoured torso with chest panel and core, jointed arms with claw fingers and chunky legs with boots. It follows your cursor with its head, body and eyes; **drag it to orbit a full 360 degrees** (see the back, legs and head, with inertia) and **tap or click to make it nod and wave** its right arm. No flashy bloom bursts. On phones it stands in a band under the buttons. Falls back to a soft glow without WebGL.
+* **Smooth performance**: adaptive internal render resolution (starts at 0.62x, adjusts from measured frame time every 45 frames, minimum 0.36x), 60 march steps, 12 shadow steps, 4 AO taps, renders only while on screen, DPR independent. The old 2M pixel full resolution raymarch was the lag source.
 * **Motion with manners**: letter stagger, role text scramble, typewriter status line, a keyword ticker that leans into fast scrolls, magnetic email button, card tilt, a lagging cursor ring, scroll progress hairline, drifting ghost section numbers, and a scanner sweep over project covers on hover.
 * **Selected work**: five real projects with SVG covers, hover spec sheets (Problem, Approach, Stack) and a Details expander for outcomes. Every card title opens its own page. On touch screens the spec sheet is shown as a static block.
 * **Project pages** at `projects/*.html`: each explains the project in plain words, with the idea, numbered method, stack, honest results and related papers.
@@ -105,8 +106,10 @@ Before editing anything, read the project docs:
 * One `requestAnimationFrame` scheduler drives every JS animation and sleeps when nothing moves.
 * The WebGL shader only renders while the hero is on screen; hidden tabs cancel the loop.
 * CSS animations only touch `transform` and `opacity`.
-* Device pixel ratio is capped at 2 for CSS animation work and 1.25 for the hero raymarcher.
-* If WebGL is unavailable the hero falls back to a soft CSS glow instead of breaking.
+* The hero robot renders at a reduced, adaptive internal resolution (0.62x base, 0.36x floor,
+  0.8x ceiling; 60 march steps, 12 shadow steps, 4 AO taps) and is upscaled by the browser, so
+  it stays smooth on integrated GPUs and phones.
+* If WebGL is unavailable the hero falls back to a soft glow instead of breaking.
 * Hardening: strict CSP meta on every page (`script-src 'self'`, no third party origins), self
   hosted fonts, `rel="noopener noreferrer"` on every new tab link, no secrets in repo or history.
   Details and the full check log live in [`SECURITY.md`](SECURITY.md).
