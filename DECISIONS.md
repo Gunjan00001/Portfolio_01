@@ -2,6 +2,16 @@
 
 Running record of what was decided and why. Newest on top. Full history in `logs.md`.
 
+## 2026-12-17 — v1.10.0: more surface detail on the robot
+
+* Added small SDF details that read at hero size, all mirrored with `abs(x)` so both sides match:
+  two heather vent slots on the chest panel (under the core ring), two heather vent slots on the
+  back plate, heather shoulder badge rings with an ochre bolt at each centre (replacing the plain
+  shoulder bolts), clay knee pads with raised ochre bolts, heather ankle rings, clay toe caps on
+  the boots, a heather forehead sensor ring with a sage dot, and a heather collar at the antenna
+  base. Uses the existing heather / clay / ochre / sage materials, so no new shading code;
+  ~10 extra primitives in `map()`.
+
 ## 2026-12-17 — v1.9.0: colour accents on the robot; hero CTA links fixed
 
 * **Robot colours (user asked for more colour):** white shell and pearl joints stay; the accent

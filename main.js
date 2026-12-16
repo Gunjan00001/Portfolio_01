@@ -250,7 +250,16 @@
       heatherD = min(heatherD, sdTorusY(bq - vec3(0.0, 0.115, 0.0), vec2(0.082, 0.022))); // collar ring
       clayD = min(clayD, sdRoundBox(bq - vec3(0.0, -0.25, 0.0), vec3(0.125, 0.03, 0.075), 0.055)); // waist
       sageD = min(sageD, sdSphere(bq - vec3(0.0, -0.055, 0.182), 0.03));
-      ochD = min(ochD, sdSphere(vec3(abs(bq.x), bq.y, bq.z) - vec3(0.322, 0.052, 0.064), 0.019)); // shoulder bolts
+      // chest vent slots (heather) on the chest panel
+      heatherD = min(heatherD, sdCapsule(bq, vec3(-0.042, -0.128, 0.19), vec3(0.042, -0.128, 0.19), 0.0075));
+      heatherD = min(heatherD, sdCapsule(bq, vec3(-0.042, -0.144, 0.19), vec3(0.042, -0.144, 0.19), 0.0075));
+      // back vent slots (heather) on the back plate
+      heatherD = min(heatherD, sdCapsule(bq, vec3(-0.04, -0.036, -0.206), vec3(0.04, -0.036, -0.206), 0.0075));
+      heatherD = min(heatherD, sdCapsule(bq, vec3(-0.04, -0.056, -0.206), vec3(0.04, -0.056, -0.206), 0.0075));
+      // shoulder badge: heather ring with an ochre bolt at its centre (both sides)
+      vec3 bqm = vec3(abs(bq.x), bq.y, bq.z);
+      heatherD = min(heatherD, sdTorusZ(bqm - vec3(0.280, 0.028, 0.090), vec2(0.044, 0.009)));
+      ochD = min(ochD, sdSphere(bqm - vec3(0.280, 0.028, 0.092), 0.017));
 
       // arms (screen right arm waves on tap)
       float aS, aD;
@@ -272,7 +281,11 @@
       legD = min(legD, sdSphere(lg - vec3(0.165, -0.675, 0.005), 0.058));
       darkD = min(darkD, legD);
       clayD = min(clayD, sdRoundBox(lg - vec3(0.17, -0.852, 0.03), vec3(0.085, 0.012, 0.115), 0.048)); // soles
-      ochD = min(ochD, sdSphere(lg - vec3(0.155, -0.49, 0.084), 0.021)); // knee bolts
+      // knee pads (clay) with ochre bolts, ankle rings (heather), toe caps (clay)
+      clayD = min(clayD, sdRoundBox(lg - vec3(0.155, -0.49, 0.082), vec3(0.032, 0.028, 0.012), 0.022));
+      ochD = min(ochD, sdSphere(lg - vec3(0.155, -0.49, 0.114), 0.018));
+      heatherD = min(heatherD, sdTorusY(lg - vec3(0.165, -0.692, 0.005), vec2(0.052, 0.010)));
+      clayD = min(clayD, sdRoundBox(lg - vec3(0.17, -0.80, 0.168), vec3(0.058, 0.022, 0.018), 0.028));
 
       // ---------------- head group ----------------
       vec3 hq = q - vec3(0.0, 0.16, 0.0);
@@ -301,6 +314,11 @@
       vec3 tipA = vec3(0.03 + sway, 0.56, -0.01);
       darkD = min(darkD, sdCapsule(h, vec3(0.0, 0.385, 0.0), tipA, 0.014));
       ochD = min(ochD, sdSphere(h - tipA, 0.045));
+
+      // forehead sensor ring (heather) with a sage dot, antenna base collar (heather)
+      heatherD = min(heatherD, sdTorusZ(h - vec3(0.0, 0.332, 0.224), vec2(0.030, 0.0075)));
+      sageD = min(sageD, sdSphere(h - vec3(0.0, 0.332, 0.227), 0.013));
+      heatherD = min(heatherD, sdTorusY(h - vec3(0.0, 0.396, 0.0), vec2(0.026, 0.009)));
 
       // ---- two matching camera lens eyes (mirrored, forward facing) ----
       vec3 e = hm - vec3(0.160, 0.038, 0.358);

@@ -205,3 +205,9 @@ rewrite old entries. Format: `## YYYY-MM-DD HH:MM — <summary>` then Files / Wh
 - **Robot colours:** heather (violet) lens bezel rings + collar ring; clay (coral) ear rings, waist band, boot soles; ochre emissive antenna tip, ear/shoulder/knee bolts, chest core ring; sage emissive lens irises, pupils, chest light, smile; white shell + pearl joints + black glass kept. New shader ids 7 (heather vec3(0.44,0.37,0.56)) and 8 (clay vec3(0.60,0.26,0.18)), id 5 ochre glow restored (OCH * 1.45). Docs and llms hero notes synced.
 - **Verified:** 1180x760 screenshot shows white robot with violet eye bezels, coral ear rings/waist/soles, ochre bolts/antenna/chest ring and sage glowing eyes; no shader errors.
 - **Why:** user asked for more colours on the robot and reported the two hero CTA buttons not working.
+## 2026-12-17 — v1.10.0: robot surface details (vents, sensor, badges, knee pads, ankle rings, toe caps)
+
+- **Files:** `main.js`, all 6 HTML pages (`?v=1.10.0`), `COLORS.md`, `README.md`, `llms.txt`, `DECISIONS.md`, `logs.md`. Tag `1.10.0`.
+- **What:** added heather chest vent slots (two capsules under the core ring), heather back vent slots on the back plate, heather shoulder badge rings with ochre centre bolts (replacing the plain shoulder bolt dots), clay knee pads with raised ochre bolts, heather ankle rings, clay toe caps on the boots, heather forehead sensor ring with a sage dot, and a heather antenna base collar. All mirrored; reuses existing material ids 5/7/8/4.
+- **Verified:** local 1180x760 screenshot shows the new vents, shoulder badges, knee pads, ankle rings, toe caps and forehead sensor on the coloured white robot; shader compiles (noGl false), canvas 1456x950 crisp.
+- **Why:** user asked to add more details to the robot.
