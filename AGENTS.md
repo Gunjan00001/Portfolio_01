@@ -1,0 +1,58 @@
+# AGENTS.md — Portfolio rules (read this first)
+
+Single-page portfolio for **Gunjan** — Robotics · ML · AI · Forward-Deployed Engineer.
+No framework, no build step, no npm. Everything is `index.html` + `style.css` + `main.js`.
+
+## Hard rules
+
+1. **Log everything.** Every edit, content change, placeholder swap, color tweak, decision, or fix
+   MUST get an entry appended to `logs.md` (date, what changed, which files, why). Append-only —
+   never delete or rewrite old entries. If it isn't in `logs.md`, it didn't happen.
+2. **Stay dependency-free.** No frameworks, no bundlers, no npm. Two Google Fonts `<link>`s are the
+   only external requests. Icons/covers are inline SVG.
+3. **Stay 3 site files.** `index.html`, `style.css`, `main.js`. Don't split unless one exceeds
+   ~900 lines, and log the reason if you do.
+4. **Design tokens live in `style.css` `:root` and in `COLORS.md`.** Changing a color means changing
+   both, plus a `logs.md` entry. No raw hex values scattered outside `:root`.
+5. **Animation performance contract** (do not regress):
+   - CSS animations may only animate `transform` and `opacity` (no `width/height/top/left`).
+   - All JS motion runs through the single rAF scheduler (`wake()` / `tasks[]` in `main.js`).
+     Never add a second `requestAnimationFrame` loop or a `setInterval` for animation.
+   - Loop must stay asleep when idle (returns `false` when nothing is animating / hero offscreen).
+   - Pause on `document.hidden`; GL draws only while the hero is on screen.
+   - Listeners are `{ passive: true }`; pointer work is batched into the rAF loop; don't read
+     layout (`getBoundingClientRect`) inside per-frame loops.
+   - DPR capped at 2. Shader is raw GLSL, no three.js.
+   - Everything visible must respect `prefers-reduced-motion: reduce` (JS checks `reduce`; CSS
+     override at end of `style.css`).
+   - Keep the WebGL fallback: if context/shader fails, `hero.classList.add('no-gl')` + CSS glow.
+6. **Accessibility is non-negotiable.** Real semantic HTML, `aria-label` on split hero name,
+   `aria-expanded` on project toggles, `aria-live` toast, `:focus-visible` styles, skip link,
+   contrast of `--ink`/`--muted` on `--bg`.
+7. **Content placeholders are marked `<!-- TODO: resume -->` in `index.html`.** A single
+   find-all on that marker lists everything awaiting real resume data.
+8. **Uploading the resume → update workflow:** read resume → replace every `<!-- TODO: resume -->`
+   block (bio, stats, projects, skills, timeline, contact links, name/email) → keep structure and
+   class names → remove the TODO marker only once real data is in → append a `logs.md` entry
+   listing every changed fact. Do not invent facts the resume doesn't support.
+9. Don't paste marketing fluff ("passionate", "leveraging cutting-edge"). Voice: first-person,
+   plain, technical, short sentences.
+
+## File map
+
+| File | Purpose |
+|---|---|
+| `index.html` | All content + structure. |
+| `style.css` | Tokens, layout, CSS animations. |
+| `main.js` | rAF scheduler, WebGL hero shader, scramble, counters, tilt, magnetic button, cursor, timeline trace draw, nav/accent observer, copy-email, clock. |
+| `AGENTS.md` | These rules. |
+| `DECISIONS.md` | Chosen approach + what was deliberately skipped. |
+| `COLORS.md` | Palette tokens, role→hue mapping, usage rules. |
+| `logs.md` | Append-only change log. **Required on every edit.** |
+| `README.md` | Visitor-facing overview: features, tech, run/deploy, docs index. |
+
+## Verify before claiming done
+
+Open `index.html` directly (file://). Check: no console errors, hero shader + cursor bend, role
+scramble, letter stagger, counters once-only, project tilt + expand, timeline draws on scroll,
+copy email toast, rail active state + accent morph, 375 / 768 / 1440px, reduced-motion.

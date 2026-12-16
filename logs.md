@@ -1,0 +1,50 @@
+# logs.md — append-only change log
+
+Rule: every edit to this project appends an entry here (newest at the bottom). Never delete or
+rewrite old entries. Format: `## YYYY-MM-DD HH:MM — <summary>` then Files / What / Why.
+
+## 2026-12-16 — Project initialized: docs
+
+- **Files:** `AGENTS.md`, `DECISIONS.md`, `COLORS.md`, `logs.md` created.
+- **What:** Set project rules (3-file static site, dependency-free, animation performance
+  contract, mandatory logging), recorded design/stack decisions, defined palette tokens.
+- **Why:** User requested persistent rules/decisions/colors docs and that every change be logged.
+
+## 2026-12-16 — Site built (v1)
+
+- **Files:** `index.html`, `style.css`, `main.js` created.
+- **What:**
+  - `index.html`: hero (canvas + split name + scramble roles + CTAs), keyword ticker, About
+    (bio, doodle arrow, 3 count-up stats), Work (6 project cards with inline blueprint SVG
+    motifs, spec overlay, Details expander, chips, links), Bench (4 skill groups: Robotics /
+    Machine Learning / Applied AI / Forward-Deployed), Trace (timeline + SVG signal path drawn
+    on scroll), Contact (magnetic copy-email button, mailto link, socials), footer (clock +
+    status), toast, skip link, rail nav. All personal data placeholders marked
+    `<!-- TODO: resume -->`.
+  - `style.css`: design tokens in `:root` per `COLORS.md`, `@property --accent` + body
+    `data-accent` morphing, blueprint grid background, editorial serif/mono type scale,
+    reveal transitions, ticker marquee, hover spec overlay, grid-rows expander, timeline
+    styles, magnetic button, toast, rail (side → bottom pill at ≤900px), reduced-motion
+    block.
+  - `main.js`: single rAF scheduler (`wake`/`tasks[]`, sleeps when idle, pauses on hidden
+    tab); raw WebGL GLSL hero shader (3 additive traces pulled toward pointer, hotspot bloom,
+    scanline, DPR cap 2, renders only while hero visible, static single frame under reduced
+    motion, `no-gl` CSS fallback); hero name splitter; role text-scramble; scroll reveal
+    observer; count-up tweens (easeOutExpo); nav + accent observer; custom cursor (dot +
+    lerped ring, grows on interactive hover, fine pointers only); project tilt (targets in
+    events, smoothing in rAF); magnetic button; scroll-dirty fx (grid parallax, timeline
+    `strokeDashoffset`); project Details toggle with `aria-expanded`; copy email with
+    clipboard fallback + toast; local clock; `aria-disabled` placeholder-link guard.
+- **Why:** User asked to build the planned interactive portfolio.
+- **Verified:** Chrome via local server (see DECISIONS.md 2026-12-16 "Site built, verified,
+  published"). Zero console errors; 375px has no horizontal overflow; reduced-motion path OK.
+
+## 2026-12-16 — README + docs for repo visitors
+
+- **Files:** `README.md` created; `AGENTS.md` file map updated with README row; `DECISIONS.md`
+  updated with build/verify/hosting entry.
+- **What:** visitor-facing README covering features, tech table, run/deploy, content-update
+  marker, docs index, performance notes. README uses live URL
+  `https://gunjan00001.github.io/Portfolio_01/`.
+- **Why:** User asked for proper documentation and a README for anyone visiting the repo.
+
