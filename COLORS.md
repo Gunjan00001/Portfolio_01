@@ -11,34 +11,40 @@ All tokens are defined once in `style.css` → `:root`. Do not use raw hex outsi
 | `--bg2` | `#111513` | Raised panels (project cards, stats cells) |
 | `--ink` | `#e8e6df` | Primary text (warm paper white) |
 | `--muted` | `#8a938c` | Secondary text, labels, notes (sage grey) |
-| `--line` | `#1c221f` | Blueprint grid lines |
+| `--line` | `#1c221f` | Faint tint lines (stat grid, hover tints) |
 | `--line2` | `#2a322d` | Hairlines, borders, dashed rules |
+
+There is **no page background grid** (removed in v1.2.0). The background is flat `--bg`.
 
 ## Role accents (muted, no neon)
 
 | Role | Token | Hex | Contrast on `--bg` | Where |
 |---|---|---|---|---|
-| Robotics / Hero / Work / Ochre pages | `--ochre` | `#d4a15f` | ≈ 8.3 : 1 | Hero shader trace, name dot, Work section, P.03 & P.06 accents, nav default |
-| ML / About / Sage pages | `--sage` | `#9cbd9f` | ≈ 9.4 : 1 | About section, doodle arrow, typist line, P.01 & P.04 accents, ML bench group |
-| AI / Bench / Heather pages | `--heather` | `#b1a3c6` | ≈ 8.2 : 1 | Bench section accent, AI bench group, P.02 accent, third shader trace hint |
-| FDE / Trace / Contact / Clay pages | `--clay` | `#cd8a72` | ≈ 6.9 : 1 | Timeline trace, Contact accent, FDE bench group, P.05 accents |
+| Robotics / Hero / Work / Ochre pages | `--ochre` | `#d4a15f` | ≈ 8.3 : 1 | Hero instrument arm, name dot, Work section, P.03 & P.06 accents, nav default |
+| ML / About / Sage pages | `--sage` | `#9cbd9f` | ≈ 9.4 : 1 | About section, doodle arrow, typist line, P.01 & P.04 accents, ML bench group, hero network |
+| AI / Bench / Heather pages | `--heather` | `#b1a3c6` | ≈ 8.2 : 1 | Bench section accent, AI bench group, P.02 accent |
+| FDE / Contact / Clay pages | `--clay` | `#cd8a72` | ≈ 6.9 : 1 | Contact accent, FDE bench group, P.05 accents |
 
 Derived at runtime (never hardcoded as hex):
 - `--accent`: current section accent (JS sets `body[data-accent]`; animated via `@property`, initial value `#d4a15f`).
 - `--sec-accent`: local section accent from `[data-accent="…"]` (`ochre`, `sage`, `heather`, `clay`).
 - `--c`: per element accent set inline (`style="--c: var(--sage)"`).
 
-## Shader palette (GLSL, `main.js` → FRAG)
+## Hero instrument palette (GLSL, `main.js` → FRAG)
+
+Two GLSL constants only: `OCHRE = vec3(0.83, 0.63, 0.37)` and `SAGE = vec3(0.61, 0.74, 0.62)`.
 
 | Element | Colour | Notes |
 |---|---|---|
-| Trace 1 | `vec3(0.83, 0.63, 0.37)` ochre | k = 0.92 |
-| Trace 2 | `vec3(0.72, 0.42, 0.28)` sienna | k = 0.30 |
-| Trace 3 | `vec3(0.61, 0.74, 0.62)` sage | k = 0.26 |
-| Pointer bloom | `vec3(0.83, 0.64, 0.40)` × 0.10 | low intensity glow |
-| Scan sweep | `vec3(0.84, 0.70, 0.46)` × 0.04 | near invisible |
-| Click pulse rings | `vec3(0.84, 0.66, 0.40)` × 0.50 | expands and fades in 1.2 s |
-| Core line | `core * 0.90 + glow` | glow = `exp(-d*34)*0.24 + exp(-d*8)*0.06` |
+| Arm links, pedestal, joints, reach arcs, ticks | OCHRE | pedestal / links use widths 0.0075, 0.0058, 0.0030 |
+| Gripper fingers, end effector trail, reticle, policy network | SAGE | trail fades from 1.0 to 0.0 over 8 samples |
+| Click pulse rings | OCHRE | two rings, fade out over 1.2 s |
+| Conduit flow, network pulses | SAGE | additive strokes, `gl.blendFunc(ONE, ONE)` |
+
+Region fade (keeps copy readable, see AGENTS.md rule 5):
+- wide layout: `smoothstep(0.38, 0.50, q.x)` — instrument lives in the right half only.
+- portrait layout: `mix(1.0, 0.02, smoothstep(0.225, 0.30, q.y))` — instrument lives in the low band.
+- pixels with region < 0.015 return transparent (early out).
 
 Favicon stroke: `#d4a15f` (URL encoded `%23d4a15f`).
 

@@ -104,22 +104,6 @@ a, button { touch-action: manipulation; }
 }
 .skip:focus { top: 1rem; }
 
-/* ambient grid + layers ------------------------------------------ */
-.grid-bg {
-  position: fixed;
-  inset: -10% 0;
-  z-index: 0;
-  pointer-events: none;
-  background-image:
-    linear-gradient(var(--line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--line) 1px, transparent 1px);
-  background-size: 72px 72px;
-  -webkit-mask-image: radial-gradient(ellipse 85% 65% at 50% 28%, #000 25%, transparent 100%);
-  mask-image: radial-gradient(ellipse 85% 65% at 50% 28%, #000 25%, transparent 100%);
-  opacity: .8;
-  will-change: transform;
-}
-
 .hero, main, .foot, .rail { position: relative; z-index: 1; }
 
 /* scroll progress hairline */
@@ -256,8 +240,8 @@ a, button { touch-action: manipulation; }
 .hero.no-gl::before {
   content: "";
   position: absolute;
-  inset: 38% -10% 8% -10%;
-  background: radial-gradient(60% 70% at 55% 50%, color-mix(in srgb, var(--ochre) 22%, transparent), transparent 70%);
+  inset: 18% -10% 2% 38%;
+  background: radial-gradient(50% 55% at 55% 55%, color-mix(in srgb, var(--ochre) 20%, transparent), transparent 70%);
   filter: blur(30px);
   pointer-events: none;
 }
@@ -372,6 +356,7 @@ a, button { touch-action: manipulation; }
   pointer-events: none;
 }
 .hero-foot-line { position: relative; width: 72px; height: 1px; background: var(--line2); overflow: hidden; }
+.hero-foot .hero-hud { margin-left: auto; color: var(--sage); letter-spacing: .14em; }
 .hero-foot-line::after {
   content: "";
   position: absolute;
@@ -572,11 +557,7 @@ a, button { touch-action: manipulation; }
   place-items: center;
   border-bottom: 1px dashed var(--line2);
   background-color: var(--bg);
-  background-image:
-    linear-gradient(color-mix(in srgb, var(--c) 9%, transparent) 1px, transparent 1px),
-    linear-gradient(90deg, color-mix(in srgb, var(--c) 9%, transparent) 1px, transparent 1px);
-  background-size: 34px 34px;
-  background-position: center;
+  background-image: radial-gradient(120% 110% at 22% 12%, color-mix(in srgb, var(--c) 12%, transparent), transparent 58%);
 }
 .project-cover > svg {
   width: 80%;
@@ -735,57 +716,14 @@ a, button { touch-action: manipulation; }
 .leader { flex: 1; min-width: 1.25rem; border-bottom: 1px dotted var(--line2); transform: translateY(-.22em); }
 .note { font-size: 11px; color: var(--muted); text-align: right; letter-spacing: .02em; }
 
-/* ============ 05 · TRACE ============ */
-.timeline {
-  position: relative;
-  --tl-pad: clamp(2.75rem, 6vw, 5rem);
-  --tl-x: 1.25rem;
-  padding-left: var(--tl-pad);
-}
-.timeline-svg { position: absolute; left: 0; top: 0; width: 2.5rem; height: 100%; overflow: visible; }
-.trace-base { fill: none; stroke: var(--line2); stroke-width: 1.5; }
-.trace-progress {
-  fill: none;
-  stroke: var(--clay);
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
+/* human skills row spans the full bench width in two columns */
+.bench-soft { grid-column: 1 / -1; }
+.bench-list.cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(2rem, 5vw, 4.5rem); }
+@media (max-width: 700px) {
+  .bench-list.cols { grid-template-columns: 1fr; }
 }
 
-.events { display: grid; gap: clamp(2.25rem, 5vw, 3.75rem); }
-.event { position: relative; }
-.event::before, .event::after {
-  content: "";
-  position: absolute;
-  left: calc(var(--tl-x) - var(--tl-pad) - 5px);
-  top: .42rem;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  pointer-events: none;
-}
-.event::before { background: var(--bg); border: 1.5px solid var(--c); }
-.event::after { border: 1px solid var(--c); opacity: 0; }
-.event.in::after { animation: dot-ping 2.8s var(--ease) infinite; }
-@keyframes dot-ping {
-  0% { transform: scale(1); opacity: .7; }
-  70%, 100% { transform: scale(2.6); opacity: 0; }
-}
-
-.event-time { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--c); margin-bottom: .45rem; }
-.event-role {
-  font-family: var(--serif);
-  font-weight: 500;
-  font-size: clamp(1.5rem, 2.6vw, 2rem);
-  line-height: 1.1;
-  letter-spacing: -.01em;
-  margin-bottom: .3rem;
-}
-.event-org { font-size: 12px; letter-spacing: .08em; color: var(--muted); margin-bottom: .55rem; }
-.event-desc { font-size: 13.5px; line-height: 1.65; color: var(--muted); max-width: 56ch; }
-
-/* ============ 06 · CONTACT ============ */
+/* ============ 05 · CONTACT ============ */
 .contact { padding-bottom: clamp(4rem, 9vh, 6.5rem); }
 .contact .sec-label { margin-bottom: 1.4rem; }
 .contact-title {
@@ -1148,7 +1086,6 @@ a, button { touch-action: manipulation; }
   .reveal { opacity: 1 !important; transform: none !important; }
   .hero-name .letter { animation: none !important; opacity: 1; transform: none; }
   .doodle path { stroke-dashoffset: 0 !important; }
-  .trace-progress { stroke-dashoffset: 0 !important; }
   .ticker-track { animation: none !important; }
   .caret { animation: none !important; opacity: 1; }
   .cursor { display: none !important; }

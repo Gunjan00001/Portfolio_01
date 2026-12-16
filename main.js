@@ -122,6 +122,12 @@
   /* ------------------------------------------------------------
      Hero oscilloscope — raw WebGL + GLSL, renders only onscreen
      ------------------------------------------------------------ */
+  /* ------------------------------------------------------------
+     Hero instrument: raw WebGL + GLSL
+     A two link robot arm solves inverse kinematics toward the
+     pointer (or a slow idle patrol) while a small policy network
+     fires pulses along its edges. Renders only while onscreen.
+     ------------------------------------------------------------ */
   const VERT = `
     attribute vec2 a;
     void main() { gl_Position = vec4(a, 0.0, 1.0); }
@@ -130,87 +136,158 @@
   const FRAG = `
     precision highp float;
     uniform vec2 u_res;
-    uniform vec2 u_mouse;
     uniform float u_time;
-    uniform float u_mode;   // 0 = wide layout, 1 = portrait layout
-    uniform vec3  u_pulse;  // xy = click position (GL px), z = age in seconds (>= 2 = idle)
+    uniform float u_mode;     // 0 = wide layout, 1 = portrait layout
+    uniform vec2 u_target;    // reticle / IK target in uv space
+    uniform vec4 u_segs[6];   // arm segments: xy start, zw end
+    uniform vec2 u_joints[3]; // shoulder, elbow, wrist
+    uniform vec3 u_reach;     // xy shoulder origin, z max reach radius
+    uniform vec2 u_trail[8];  // end effector history, newest first
+    uniform vec3 u_pulse;     // xy click position, z age (>= 2 = idle)
+    uniform vec2 u_nodes[9];  // policy network: 3 + 4 + 2 nodes
 
-    float trace(float x, float t, float phase, float amp, float freq) {
-      float y = 0.0;
-      y += sin(x * freq + t * 1.10 + phase) * amp;
-      y += sin(x * freq * 2.17 - t * 0.72 + phase * 1.7) * amp * 0.32;
-      y += sin(x * freq * 0.47 + t * 0.36 + phase * 0.4) * amp * 0.68;
-      return y;
+    const vec3 OCHRE = vec3(0.83, 0.63, 0.37);
+    const vec3 SAGE  = vec3(0.61, 0.74, 0.62);
+
+    float segDist(vec2 p, vec2 a, vec2 b) {
+      vec2 pa = p - a;
+      vec2 ba = b - a;
+      float h = clamp(dot(pa, ba) / max(dot(ba, ba), 1e-6), 0.0, 1.0);
+      return length(pa - ba * h);
+    }
+
+    float stroke(float d, float w, float aa) {
+      return 1.0 - smoothstep(w - aa, w + aa, d);
     }
 
     void main() {
       vec2 uv = (gl_FragCoord.xy - 0.5 * u_res) / u_res.y;
-      vec2 m  = (u_mouse - 0.5 * u_res) / u_res.y;
-      vec2 q  = gl_FragCoord.xy / u_res;
-      float dx = uv.x - m.x;
-      float bend = exp(-dx * dx * 2.2);
+      vec2 q = gl_FragCoord.xy / u_res;
+      float aa = 1.5 / u_res.y;
+
+      // keep the copy column clear: wide layout draws right of 50%, portrait
+      // layout keeps the instrument in the low band under the controls
+      float region;
+      if (u_mode > 0.5) {
+        region = mix(1.0, 0.02, smoothstep(0.225, 0.30, q.y));
+      } else {
+        region = smoothstep(0.38, 0.50, q.x);
+      }
+      if (region < 0.015) {
+        gl_FragColor = vec4(0.0);
+        return;
+      }
 
       vec3 col = vec3(0.0);
 
-      for (int i = 0; i < 3; i++) {
-        float fi = float(i);
-        float amp = 0.040 + fi * 0.020;
-        float freq = 2.7 + fi * 1.5;
-        float baseY = -0.13 + fi * 0.095 - 0.20 * u_mode;
-        float x = uv.x * 1.4 + fi * 3.0;
+      // ---- reach envelope: dashed workspace arcs around the shoulder ----
+      vec2 rp = uv - u_reach.xy;
+      float rr = length(rp);
+      float rang = atan(rp.y, rp.x);
+      float dash = step(0.35, fract(rang * 9.0));
+      col += OCHRE * (
+        stroke(abs(rr - u_reach.z), 0.0015, aa) * 0.26 +
+        stroke(abs(rr - u_reach.z * 0.42), 0.0013, aa) * 0.12
+      ) * mix(dash, 1.0, 0.35);
+      float ticks = step(0.93, fract(rang * 7.0)) * step(abs(rr - u_reach.z * 1.05), 0.012);
+      col += OCHRE * ticks * 0.30;
 
-        float y = baseY + trace(x, u_time, fi * 2.1, amp, freq);
-        // the cursor pulls traces toward its height and adds local amplitude
-        y = mix(y, m.y, bend * 0.55);
-        y += trace(x * 1.9, u_time * 1.5, fi + 4.0, amp * 0.55, freq * 1.6) * bend * 0.85;
-
-        float d = abs(uv.y - y);
-        float core = smoothstep(0.010, 0.0, d);
-        float glow = exp(-d * 34.0) * 0.24 + exp(-d * 8.0) * 0.06;
-
-        // muted, earth toned traces: ochre, sienna, sage (no neon)
-        vec3 c;
-        float k;
-        if (i == 0)      { c = vec3(0.83, 0.63, 0.37); k = 0.92; }
-        else if (i == 1) { c = vec3(0.72, 0.42, 0.28); k = 0.30; }
-        else             { c = vec3(0.61, 0.74, 0.62); k = 0.26; }
-
-        col += c * (core * 0.90 + glow) * k;
+      // ---- arm, joints, trail: only near the reach circle ----
+      float onArm = step(length(uv - u_reach.xy), u_reach.z + 0.12);
+      if (onArm > 0.5) {
+        for (int i = 0; i < 6; i++) {
+          vec4 s = u_segs[i];
+          float d = segDist(uv, s.xy, s.zw);
+          float w = (i == 0) ? 0.0075 : (i < 3 ? 0.0058 : 0.0030);
+          float core = stroke(d, w, aa);
+          float glow = exp(-d * 70.0) * 0.15;
+          vec3 c = (i >= 4) ? SAGE : OCHRE;
+          col += c * (core * 0.95 + glow);
+          if (i == 1 || i == 2) {
+            // dashed conduit flowing along the links
+            vec2 ba = s.zw - s.xy;
+            float h = clamp(dot(uv - s.xy, ba) / max(dot(ba, ba), 1e-6), 0.0, 1.0);
+            float flow = step(0.5, fract(h * 13.0 - u_time * 1.1));
+            col += SAGE * stroke(d, 0.0012, aa) * flow * 0.55;
+          }
+        }
+        for (int i = 0; i < 3; i++) {
+          float dj = length(uv - u_joints[i]);
+          float ring = stroke(abs(dj - 0.0125), 0.0020, aa);
+          float dotc = smoothstep(0.0055, 0.0032, dj);
+          col += OCHRE * (ring * 0.9 + dotc * 0.85 + exp(-dj * 58.0) * 0.12);
+        }
+        for (int i = 0; i < 7; i++) {
+          float d = segDist(uv, u_trail[i], u_trail[i + 1]);
+          float fade = 1.0 - float(i) / 7.0;
+          col += SAGE * (stroke(d, 0.0019, aa) * 0.35 + exp(-d * 140.0) * 0.10) * fade;
+        }
+        for (int i = 1; i < 8; i++) {
+          float dt2 = length(uv - u_trail[i]);
+          col += SAGE * smoothstep(0.0045, 0.0020, dt2) * (1.0 - float(i) / 8.0) * 0.6;
+        }
       }
 
-      // cursor hotspot bloom
-      float md = length(uv - m);
-      col += vec3(0.83, 0.64, 0.40) * exp(-md * 16.0) * 0.10;
-
-      // slow scan sweep
-      float scanY = mix(0.56, -0.56, fract(u_time * 0.045));
-      float scan = exp(-abs(uv.y - scanY) * 160.0);
-      col += vec3(0.84, 0.70, 0.46) * scan * 0.04;
-
-      // text-safe zone: wide layout dims the copy column on the left; portrait
-      // layout keeps the wave in a low band beneath the controls
-      float safe;
-      if (u_mode > 0.5) {
-        safe = mix(1.0, 0.08, smoothstep(0.22, 0.40, q.y));
-      } else {
-        safe = mix(0.08, 1.0, smoothstep(0.34, 0.66, q.x));
+      // ---- target reticle ----
+      if (length(uv - u_target) < 0.075) {
+        vec2 td = uv - u_target;
+        float tdist = length(td);
+        float tDash = step(0.45, fract(atan(td.y, td.x) * 3.2));
+        float ret = stroke(abs(tdist - 0.026), 0.0016, aa) * tDash;
+        float ticksT = stroke(abs(td.x), 0.0012, aa) * step(0.032, abs(td.y)) * step(abs(td.y), 0.045)
+                     + stroke(abs(td.y), 0.0012, aa) * step(0.032, abs(td.x)) * step(abs(td.x), 0.045);
+        float center = smoothstep(0.0040, 0.0020, tdist);
+        col += SAGE * (ret * 0.85 + ticksT * 0.85 + center * 0.9);
+        col += SAGE * exp(-tdist * 55.0) * 0.07;
       }
-      col *= safe;
 
-      // click pulse — expanding rings answer the pointer
+      // ---- policy network (wide layout only, top right) ----
+      if (u_mode < 0.5 && uv.y > 0.03 && uv.y < 0.47 &&
+          uv.x > u_nodes[0].x - 0.03 && uv.x < u_nodes[8].x + 0.03) {
+        for (int i = 0; i < 3; i++) {
+          for (int j = 0; j < 4; j++) {
+            vec2 a = u_nodes[i];
+            vec2 b = u_nodes[3 + j];
+            float d = segDist(uv, a, b);
+            float h = clamp(dot(uv - a, b - a) / max(dot(b - a, b - a), 1e-6), 0.0, 1.0);
+            float ph = fract(u_time * (0.20 + 0.045 * float(j)) + float(i) * 0.29 + float(j) * 0.21);
+            float pulse = exp(-pow((h - ph) * 10.0, 2.0));
+            col += SAGE * (stroke(d, 0.0011, aa) * 0.20 + exp(-d * 190.0) * pulse * 0.55);
+          }
+        }
+        for (int i = 0; i < 4; i++) {
+          for (int j = 0; j < 2; j++) {
+            vec2 a = u_nodes[3 + i];
+            vec2 b = u_nodes[7 + j];
+            float d = segDist(uv, a, b);
+            float h = clamp(dot(uv - a, b - a) / max(dot(b - a, b - a), 1e-6), 0.0, 1.0);
+            float ph = fract(u_time * (0.24 + 0.05 * float(j)) + float(i) * 0.31 + float(j) * 0.18);
+            float pulse = exp(-pow((h - ph) * 10.0, 2.0));
+            col += SAGE * (stroke(d, 0.0011, aa) * 0.20 + exp(-d * 190.0) * pulse * 0.55);
+          }
+        }
+        for (int i = 0; i < 9; i++) {
+          float d = length(uv - u_nodes[i]);
+          float tw = 0.5 + 0.5 * sin(u_time * 1.3 + float(i) * 1.9);
+          col += SAGE * (
+            stroke(abs(d - 0.0085), 0.0016, aa) * (0.35 + 0.30 * tw) +
+            smoothstep(0.0080, 0.0030, d) * 0.55
+          );
+        }
+      }
+
+      // ---- click pulse rings ----
       float age = u_pulse.z;
-      if (age < 1.2) {
-        vec2 p = (u_pulse.xy - 0.5 * u_res) / u_res.y;
-        float pd = length(uv - p);
+      if (age < 1.2 && length(uv - u_pulse.xy) < age * 0.4 + 0.03) {
+        float pd = length(uv - u_pulse.xy);
         float fadeOut = 1.0 - age / 1.2;
-        float ring1 = smoothstep(0.024, 0.0, abs(pd - age * 0.62)) * fadeOut;
-        float ring2 = smoothstep(0.012, 0.0, abs(pd - age * 0.30)) * fadeOut * 0.45;
-        col += vec3(0.84, 0.66, 0.40) * (ring1 + ring2) * 0.50;
+        float ring1 = stroke(abs(pd - age * 0.34), 0.0030, aa) * fadeOut;
+        float ring2 = stroke(abs(pd - age * 0.18), 0.0020, aa) * fadeOut * 0.5;
+        col += OCHRE * (ring1 + ring2) * 0.75;
+        col += OCHRE * exp(-pd * 26.0) * fadeOut * 0.22;
       }
 
-      // fade toward the bottom edge so the canvas meets the ticker cleanly
-      col *= (u_mode > 0.5) ? 1.0 : mix(0.35, 1.0, smoothstep(-0.5, -0.15, uv.y));
-
+      col *= region;
       col = clamp(col, 0.0, 1.0);
       float a = clamp(max(col.r, max(col.g, col.b)), 0.0, 1.0);
       gl_FragColor = vec4(col, a);
@@ -243,12 +320,12 @@
     };
 
     const vs = compile(gl.VERTEX_SHADER, VERT);
-    const fs = compile(gl.FRAGMENT_SHADER, FRAG);
-    if (!vs || !fs) return null;
+    const fsSrc = compile(gl.FRAGMENT_SHADER, FRAG);
+    if (!vs || !fsSrc) return null;
 
     const prog = gl.createProgram();
     gl.attachShader(prog, vs);
-    gl.attachShader(prog, fs);
+    gl.attachShader(prog, fsSrc);
     gl.linkProgram(prog);
     if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return null;
     gl.useProgram(prog);
@@ -260,36 +337,105 @@
     gl.enableVertexAttribArray(loc);
     gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
 
-    const uRes = gl.getUniformLocation(prog, 'u_res');
-    const uMouse = gl.getUniformLocation(prog, 'u_mouse');
-    const uTime = gl.getUniformLocation(prog, 'u_time');
-    const uMode = gl.getUniformLocation(prog, 'u_mode');
-    const uPulse = gl.getUniformLocation(prog, 'u_pulse');
+    const uRes    = gl.getUniformLocation(prog, 'u_res');
+    const uTime   = gl.getUniformLocation(prog, 'u_time');
+    const uMode   = gl.getUniformLocation(prog, 'u_mode');
+    const uTarget = gl.getUniformLocation(prog, 'u_target');
+    const uSegs   = gl.getUniformLocation(prog, 'u_segs[0]');
+    const uJoints = gl.getUniformLocation(prog, 'u_joints[0]');
+    const uReach  = gl.getUniformLocation(prog, 'u_reach');
+    const uTrail  = gl.getUniformLocation(prog, 'u_trail[0]');
+    const uPulse  = gl.getUniformLocation(prog, 'u_pulse');
+    const uNodes  = gl.getUniformLocation(prog, 'u_nodes[0]');
+    if ([uRes, uTime, uMode, uTarget, uSegs, uJoints, uReach, uTrail, uPulse, uNodes].some(v => v === null)) return null;
 
     gl.disable(gl.DEPTH_TEST);
     gl.enable(gl.BLEND);
-    gl.blendFunc(gl.ONE, gl.ONE); // additive glow on transparent canvas
+    gl.blendFunc(gl.ONE, gl.ONE); // additive strokes on a transparent canvas
     gl.clearColor(0, 0, 0, 0);
 
+    const segs = new Float32Array(24);
+    const joints = new Float32Array(6);
+    const trail = new Float32Array(16);
+    const nodes = new Float32Array(18);
+
     let dpr = 1;
-    const m = { x: 0, y: 0 };   // smoothed pointer, CSS px, top-left origin
-    let target = null;          // pointer position or null
+    let pw = 1, ph = 1;
+    let aspect = 1;
+    let compact = false;
+    let L1 = 0.21, L2 = 0.18, grip = 0.05, padH = 0.028;
+    let baseX = 0, baseY = 0, reachR = 0.4;
+    const shoulder = { x: 0, y: 0 };
+    const target = { x: 0, y: 0 };
+    let ptr = null; // pointer in CSS px relative to the canvas, or null
     let lastT = 0;
-    let click = { x: 0, y: 0, t0: null, active: false };
+    let click = { x: 0, y: 0, t0: null, active: true, on: false };
+    const trailPts = [];
+    let trailClock = 0;
+
+    function clampTarget(x, y) {
+      if (compact) {
+        x = Math.min(baseX - 0.02, Math.max(-aspect * 0.46, x));
+        y = Math.min(-0.30, Math.max(-0.425, y));
+      }
+      return { x, y };
+    }
+
+    function defaultTarget(t) {
+      if (compact) {
+        return clampTarget(baseX - 0.115 + Math.sin(t * 0.55) * 0.075, -0.36 + Math.sin(t * 0.8 + 1.0) * 0.035);
+      }
+      return clampTarget(
+        shoulder.x - L1 * 1.05 + Math.cos(t * 0.45) * 0.11,
+        shoulder.y + L1 * 0.72 + Math.sin(t * 0.63) * 0.10
+      );
+    }
+
+    function layout() {
+      const w = canvas.clientWidth || 1;
+      const h = canvas.clientHeight || 1;
+      aspect = w / h;
+      compact = aspect < 1.0;
+      if (compact) {
+        L1 = 0.09; L2 = 0.075; grip = 0.026; padH = 0.014;
+        baseX = aspect * 0.5 - 0.075; baseY = -0.452;
+      } else {
+        L1 = 0.21; L2 = 0.18; grip = 0.05; padH = 0.028;
+        baseX = aspect * 0.5 - 0.16; baseY = -0.375;
+      }
+      shoulder.x = baseX;
+      shoulder.y = baseY + padH;
+      reachR = L1 + L2;
+
+      // policy network nodes: 3 + 4 + 2, top right on wide layouts
+      const x0 = aspect * 0.5 - 0.56;
+      const x1 = aspect * 0.5 - 0.34;
+      const x2 = aspect * 0.5 - 0.12;
+      const pts = [];
+      for (let i = 0; i < 3; i++) pts.push([x0, 0.265 + (i - 1) * 0.115]);
+      for (let j = 0; j < 4; j++) pts.push([x1, 0.265 + (j - 1.5) * 0.082]);
+      for (let k = 0; k < 2; k++) pts.push([x2, 0.265 + (k - 0.5) * 0.13]);
+      for (let i = 0; i < 9; i++) { nodes[i * 2] = pts[i][0]; nodes[i * 2 + 1] = pts[i][1]; }
+
+      if (!ptr) {
+        const d = defaultTarget(0);
+        target.x = d.x;
+        target.y = d.y;
+      }
+    }
 
     function resize() {
       const w = canvas.clientWidth || 1;
       const h = canvas.clientHeight || 1;
       dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const pw = Math.round(w * dpr);
-      const ph = Math.round(h * dpr);
+      pw = Math.round(w * dpr);
+      ph = Math.round(h * dpr);
       if (canvas.width !== pw || canvas.height !== ph) {
         canvas.width = pw;
         canvas.height = ph;
       }
       gl.viewport(0, 0, pw, ph);
-      gl.uniform1f(uMode, (w / h) < 1 ? 1 : 0); // portrait layout hangs the wave low
-      if (!target) { m.x = w * 0.68; m.y = h * 0.42; }
+      layout();
     }
 
     function draw(t) {
@@ -298,29 +444,99 @@
       const dt = lastT ? Math.min(t - lastT, 0.05) : 0.016;
       lastT = t;
 
-      // pointer target, or a slow drifting anchor when the pointer is away
-      const txp = target ? target.x : w * (0.66 + Math.sin(t * 0.27) * 0.07);
-      const typ = target ? target.y : h * (0.44 + Math.sin(t * 0.21 + 1.3) * 0.06);
-      const k = 1 - Math.exp(-dt * 4.5);
-      m.x += (txp - m.x) * k;
-      m.y += (typ - m.y) * k;
+      // goal: pointer position mapped to uv, or the slow idle patrol
+      let goal;
+      if (ptr) {
+        goal = clampTarget((ptr.x - w / 2) / h, (h / 2 - ptr.y) / h);
+      } else {
+        goal = defaultTarget(t);
+      }
+      const k = 1 - Math.exp(-dt * 6.5);
+      target.x += (goal.x - target.x) * k;
+      target.y += (goal.y - target.y) * k;
 
-      gl.clear(gl.COLOR_BUFFER_BIT);
-      gl.uniform2f(uRes, canvas.width, canvas.height);
-      gl.uniform2f(uMouse, m.x * dpr, canvas.height - m.y * dpr); // GL y origin = bottom
+      // two link inverse kinematics, elbow up, clamped to the reachable annulus
+      const dx = target.x - shoulder.x;
+      const dy = target.y - shoulder.y;
+      const raw = Math.hypot(dx, dy) || 1e-4;
+      const cl = Math.min(L1 + L2 - 1e-3, Math.max(Math.abs(L1 - L2) + 1e-3, raw));
+      const baseAng = Math.atan2(dy, dx);
+      const cosA = (L1 * L1 + cl * cl - L2 * L2) / (2 * L1 * cl);
+      const bend = Math.acos(Math.max(-1, Math.min(1, cosA)));
+      const e1 = { x: shoulder.x + Math.cos(baseAng - bend) * L1, y: shoulder.y + Math.sin(baseAng - bend) * L1 };
+      const e2 = { x: shoulder.x + Math.cos(baseAng + bend) * L1, y: shoulder.y + Math.sin(baseAng + bend) * L1 };
+      const elbow = e1.y >= e2.y ? e1 : e2;
+      const wrist = { x: shoulder.x + Math.cos(baseAng) * cl, y: shoulder.y + Math.sin(baseAng) * cl };
+      let fx = wrist.x - elbow.x;
+      let fy = wrist.y - elbow.y;
+      const fl = Math.hypot(fx, fy) || 1e-4;
+      fx /= fl; fy /= fl;
+      const tip = { x: wrist.x + fx * grip, y: wrist.y + fy * grip };
+      const open = 0.24 + 0.30 * (0.5 + 0.5 * Math.sin(t * 1.8));
+      const fa = Math.atan2(fy, fx);
+      const f1 = { x: tip.x + Math.cos(fa + open) * grip * 0.95, y: tip.y + Math.sin(fa + open) * grip * 0.95 };
+      const f2 = { x: tip.x + Math.cos(fa - open) * grip * 0.95, y: tip.y + Math.sin(fa - open) * grip * 0.95 };
 
-      let age = 9; // idle: shader ignores ages >= 1.2
-      if (click.active) {
+      const pts = [
+        [baseX, baseY, shoulder.x, shoulder.y],
+        [shoulder.x, shoulder.y, elbow.x, elbow.y],
+        [elbow.x, elbow.y, wrist.x, wrist.y],
+        [wrist.x, wrist.y, tip.x, tip.y],
+        [tip.x, tip.y, f1.x, f1.y],
+        [tip.x, tip.y, f2.x, f2.y]
+      ];
+      for (let i = 0; i < 6; i++) {
+        const s = pts[i];
+        segs[i * 4] = s[0]; segs[i * 4 + 1] = s[1]; segs[i * 4 + 2] = s[2]; segs[i * 4 + 3] = s[3];
+      }
+      joints[0] = shoulder.x; joints[1] = shoulder.y;
+      joints[2] = elbow.x;    joints[3] = elbow.y;
+      joints[4] = wrist.x;    joints[5] = wrist.y;
+
+      // end effector trail (newest first)
+      trailClock += dt;
+      const head = trailPts[0];
+      if (!head || Math.hypot(tip.x - head.x, tip.y - head.y) > 0.012 || trailClock > 0.18) {
+        trailPts.unshift({ x: tip.x, y: tip.y });
+        if (trailPts.length > 8) trailPts.pop();
+        trailClock = 0;
+      }
+      for (let i = 0; i < 8; i++) {
+        const p = trailPts[i] || trailPts[trailPts.length - 1] || tip;
+        trail[i * 2] = p.x; trail[i * 2 + 1] = p.y;
+      }
+
+      // click pulse age (idle >= 2 s, shader ignores >= 1.2)
+      let age = 9;
+      if (click.on) {
         if (click.t0 === null) click.t0 = t;
         age = t - click.t0;
-        if (age > 1.2) click.active = false;
+        if (age > 1.2) { click.on = false; }
       }
-      const cx = click.active ? click.x : 0;
-      const cy = click.active ? click.y : 0;
-      gl.uniform3f(uPulse, cx * dpr, canvas.height - cy * dpr, age);
+      const cx = click.on ? click.x : 0;
+      const cy = click.on ? click.y : 0;
 
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.uniform2f(uRes, pw, ph);
       gl.uniform1f(uTime, t);
+      gl.uniform1f(uMode, compact ? 1 : 0);
+      gl.uniform2f(uTarget, target.x, target.y);
+      gl.uniform4fv(uSegs, segs);
+      gl.uniform2fv(uJoints, joints);
+      gl.uniform3f(uReach, shoulder.x, shoulder.y, reachR);
+      gl.uniform2fv(uTrail, trail);
+      gl.uniform3f(uPulse, cx, cy, age);
+      gl.uniform2fv(uNodes, nodes);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+
+      // joint angles for the mono HUD readout
+      const a1 = Math.atan2(elbow.y - shoulder.y, elbow.x - shoulder.x);
+      const a2 = Math.atan2(wrist.y - elbow.y, wrist.x - elbow.x);
+      let q1 = a1 * 180 / Math.PI;
+      let q2 = (a2 - a1) * 180 / Math.PI;
+      if (q1 < 0) q1 += 360;
+      if (q2 < 0) q2 += 360;
+      return { q1: Math.round(q1) % 360, q2: Math.round(q2) % 360 };
     }
 
     resize();
@@ -328,8 +544,8 @@
     return {
       resize,
       draw,
-      setPointer(x, y) { target = (x === null) ? null : { x, y }; },
-      pulse(x, y) { click = { x, y, t0: null, active: true }; }
+      setPointer(x, y) { ptr = (x === null) ? null : { x, y }; },
+      pulse(x, y) { click = { x, y, t0: null, active: true, on: true }; }
     };
   }
 
@@ -342,6 +558,12 @@
       canvas.remove();
       return;
     }
+
+    const hud = $('#heroHud');
+    const pad3 = n => String(n).padStart(3, '0');
+    const writeHud = a => {
+      if (hud && a) hud.textContent = '2 LINK IK · q1 ' + pad3(a.q1) + '° · q2 ' + pad3(a.q2) + '°';
+    };
 
     const heroNameEl = $('.hero-name', hero);
     const par = { x: 0, y: 0, tx: 0, ty: 0, moving: false };
@@ -366,9 +588,14 @@
     };
     const onDown = e => {
       const r = canvas.getBoundingClientRect();
-      const x = e.clientX - r.left, y = e.clientY - r.top;
+      const x = e.clientX - r.left;
+      const y = e.clientY - r.top;
       scope.setPointer(x, y);
-      if (!reduce) { scope.pulse(x, y); parallax(e); }
+      if (!reduce) {
+        const w = r.width || 1, h = r.height || 1;
+        scope.pulse((x - w / 2) / h, (h / 2 - y) / h);
+        parallax(e);
+      }
     };
     const onUp = e => { if (e.pointerType && e.pointerType !== 'mouse') onLeave(); };
 
@@ -382,7 +609,7 @@
 
     if (reduce) {
       // one static frame; redraw only when resized
-      const drawStatic = () => { scope.resize(); scope.draw(0); };
+      const drawStatic = () => { scope.resize(); writeHud(scope.draw(0)); };
       drawStatic();
       tasks.push(() => {
         if (!resizeDirty) return false;
@@ -416,10 +643,12 @@
       }, { threshold: 0 }).observe(hero);
     }
 
+    let hudAt = 0;
     tasks.push((dt, t) => {
       if (resizeDirty) { resizeDirty = false; scope.resize(); }
       if (!visible) return false;
-      scope.draw(t);
+      const ang = scope.draw(t);
+      if (t - hudAt > 0.1) { hudAt = t; writeHud(ang); }
       return true;
     });
     wake();
@@ -491,7 +720,7 @@
      ------------------------------------------------------------ */
   function initNav() {
     const links = $$('.rail a');
-    const sections = ['top', 'about', 'work', 'bench', 'trace', 'contact']
+    const sections = ['top', 'about', 'work', 'bench', 'contact']
       .map(id => document.getElementById(id))
       .filter(Boolean);
     let current = '';
@@ -688,12 +917,9 @@
   }
 
   /* ------------------------------------------------------------
-     Scroll-linked effects — grid parallax + timeline trace draw
+     Scroll-linked effects: progress hairline + ghost number drift
      ------------------------------------------------------------ */
-  const grid = $('.grid-bg');
   const progressEl = $('.progress');
-  const timeline = $('.timeline');
-  const traceProgress = $('#traceProgress');
   const secHeads = $$('.sec-head');
   const ticker = $('.ticker');
   let scrollDirty = true;
@@ -704,18 +930,9 @@
     const sy = window.scrollY || document.documentElement.scrollTop || 0;
     const vh = window.innerHeight || 0;
 
-    if (grid) {
-      const y = reduce ? 0 : -sy * 0.04;
-      grid.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0)`;
-    }
     if (progressEl) {
       const max = Math.max(1, document.documentElement.scrollHeight - vh);
       progressEl.style.transform = `scaleX(${clamp(sy / max, 0, 1).toFixed(4)})`;
-    }
-    if (timeline && traceProgress) {
-      const r = timeline.getBoundingClientRect();
-      const p = reduce ? 1 : clamp((vh * 0.78 - r.top) / (r.height * 0.92), 0, 1);
-      traceProgress.style.strokeDashoffset = String(1 - p);
     }
     for (let i = 0; i < secHeads.length; i++) {
       const el = secHeads[i];
@@ -926,5 +1143,5 @@
   initCopy();
   initClock();
   initPlaceholders();
-  wake(); // pick up initial scrollDirty (grid parallax + trace)
+  wake(); // pick up initial scrollDirty (progress hairline + ghost numbers)
 })();

@@ -34,9 +34,10 @@ No framework, no build step, no npm. Everything is `index.html` + `style.css` + 
 7. **Content placeholders are marked `<!-- TODO: resume -->` in `index.html`.** A single
    find-all on that marker lists everything awaiting real resume data.
 8. **Uploading the resume → update workflow:** read resume → replace every `<!-- TODO: resume -->`
-   block (bio, stats, projects, skills, timeline, contact links, name/email) → keep structure and
-   class names → remove the TODO marker only once real data is in → append a `logs.md` entry
-   listing every changed fact. Do not invent facts the resume doesn't support.
+   block (bio, stats, hard skills, human skills, contact links, name/email) → keep structure and
+   class names → remove the TODO marker only once real data is in → sync `llms.txt`,
+   `llms-full.txt` and the JSON-LD blocks → append a `logs.md` entry listing every changed fact.
+   Do not invent facts the resume doesn't support.
 9. Don't paste marketing fluff ("passionate", "leveraging cutting-edge"). Voice: first-person,
    plain, technical, short sentences.
 10. **Version tags are `major.minor.bugs`** — no `v` prefix (e.g. `1.0.0`).
@@ -58,6 +59,13 @@ No framework, no build step, no npm. Everything is `index.html` + `style.css` + 
     `.bench-list`), "Results / status" facts, "Reading" paper links with real URLs, and
     next/back navigation. Every fact must trace to the project's repo README; never invent
     numbers. Template: `projects/asr-one-bit.html`.
+14. **Agent friendly (keep in sync).** AI recruiter and search agents must be able to read the
+    whole profile without JavaScript. When content changes, update: the JSON-LD block in each
+    page (`index.html`: Person + ProfilePage + ItemList graph; project pages:
+    `SoftwareSourceCode`), `llms.txt`, `llms-full.txt`, `sitemap.xml` (add a `<url>` for any new
+    page) and `robots.txt` (must stay open: never block crawlers). Keep the canonical URL
+    `https://gunjan00001.github.io/Portfolio_01/...` accurate on every page. All visible facts
+    must exist as real HTML text (no text baked into images, no JS only content).
 
 ## File map
 
@@ -66,18 +74,23 @@ No framework, no build step, no npm. Everything is `index.html` + `style.css` + 
 | `index.html` | Main page content + structure. |
 | `projects/*.html` | One deep dive page per project (plain words, method, stack, results, papers). |
 | `style.css` | Tokens, layout, CSS animations. |
-| `main.js` | rAF scheduler, WebGL hero shader, scramble, counters, tilt, magnetic button, cursor, timeline trace draw, nav/accent observer, copy-email, clock. |
+| `main.js` | rAF scheduler, WebGL GLSL hero instrument (2 link IK robot arm + policy network), scramble, typewriter, counters, tilt, magnetic button, cursor, ticker skew, nav/accent observer, copy-email, clock. |
 | `AGENTS.md` | These rules. |
 | `DECISIONS.md` | Chosen approach + what was deliberately skipped. |
 | `COLORS.md` | Palette tokens, role→hue mapping, usage rules. |
 | `logs.md` | Append-only change log. **Required on every edit.** |
 | `README.md` | Visitor-facing overview: features, tech, run/deploy, docs index. |
+| `robots.txt` | Open to all crawlers + AI agents; points to the sitemap. |
+| `sitemap.xml` | All 7 page URLs. |
+| `llms.txt` · `llms-full.txt` | Compact + full plain text of the profile and projects for AI agents. |
 
 ## Verify before claiming done
 
-Open `index.html` directly (file://). Check: no console errors, hero shader + cursor bend, role
-scramble, letter stagger, counters once-only, project tilt + expand, timeline draws on scroll,
-copy email toast, rail active state + accent morph, reduced-motion.
+Open `index.html` directly (file://). Check: no console errors, hero instrument (robot arm IK
+follows the pointer, joints and gripper move, policy network pulses, HUD angles change, click
+pulse rings), role scramble, letter stagger, counters once-only, project tilt + expand, copy
+email toast, rail active state + accent morph (5 sections), no page background grid,
+reduced-motion. Also validate the JSON-LD blocks parse and `llms-full.txt` names every project.
 
 Responsive matrix (no horizontal overflow, no clipped text, comfortable tap targets):
 320x568 · 375x812 · 768x1024 · 1024x768 · 1440x900 · 1920x1080 · 844x390 (short landscape).

@@ -2,6 +2,30 @@
 
 Running record of what was decided and why. Newest on top. Full history in `logs.md`.
 
+## 2026-12-16 — v1.2.0: robot arm hero, no grid, no timeline, human skills, agent friendly
+
+* **Removed the background grid**: `.grid-bg` element, CSS and JS parallax are gone (looked
+  generic). Project cover grid pattern replaced with a soft radial tint. Flat `--bg` background.
+* **New hero: the sine wave is replaced by a robotics instrument.** JS solves two link inverse
+  kinematics (elbow up, clamped to the reach annulus) toward the pointer or a slow idle patrol;
+  uniforms carry 6 segments, 3 joints, reach radius, an 8 point end effector trail and 9 network
+  nodes. GLSL draws the arm, joints, flowing conduit dashes, gripper, trail, target reticle,
+  dashed reach arcs with ticks, a 3-4-2 policy network firing pulses (wide layout only) and
+  click pulse rings. Region fade keeps the copy column clear; portrait layout shrinks the arm
+  into the low band and hides the network. A mono HUD in the hero foot shows live joint angles.
+  Still raw WebGL GLSL, still renders only while onscreen, still one static frame under
+  reduced motion, CSS glow fallback kept.
+* **Removed Signal history / timeline**: section, rail link, CSS, JS scroll draw and observer
+  entry removed; Contact is now section 05. Reason: user said the timeline content was wrong.
+* **Bench**: added `n8n automation` row (Forward Deployed) and a full width `05 Human skills`
+  group: accountability, responsibility, taking ownership, public speaking, technical
+  communication, mentoring, collaboration, customer empathy, adaptability, time management.
+* **Agent friendly**: JSON-LD on every page (`ProfilePage` + `Person` + `WebSite` + `ItemList`
+  on index; `SoftwareSourceCode` on project pages), canonical URLs, author and robots meta,
+  `robots.txt` explicitly allowing AI crawlers, `sitemap.xml`, `llms.txt` and `llms-full.txt`
+  (complete readable site text). All facts remain real HTML text. `llms.txt` intentionally
+  omits the still unverified placeholder stats so agents never repeat them as fact.
+
 ## 2026-12-16 — v1.1.1: responsive pass (phone, tablet, desktop)
 
 * Fluid type: hero name min 3.6rem (3.45rem at ≤360px) so 320px phones never clip; section and

@@ -1,0 +1,347 @@
+# Gunjan · full profile and project write ups (plain text for agents)
+
+Source: https://gunjan00001.github.io/Portfolio_01/
+Last updated: 2026-12-16
+Language: en
+
+This file contains the complete readable content of the portfolio: profile, skills (technical and human), and every project page in plain language.
+
+===============================================================================
+1. PROFILE
+===============================================================================
+
+Name: Gunjan (also appears as Gunjan Pal)
+Roles: Robotics Engineer · Machine Learning Engineer · Applied AI Engineer · Forward Deployed Engineer
+Status: open to work
+
+Contact
+- Email: gunjanp520@gmail.com
+- GitHub: https://github.com/Gunjan00001
+- LinkedIn: https://www.linkedin.com/in/gunjan-pal-796093284/
+- X: https://x.com/Gunjanpaljii
+
+Hero line
+"Robotics / Machine Learning / AI / Forward Deployed"
+"I build systems that leave the screen: robot arms that move precisely, models that hold up in production, and AI tools that ship where the work actually happens."
+
+About (bench notes)
+"I work where software meets the physical world. That means I'm equally at home tuning a controller on real hardware, debugging a training run, and sitting with an operator to figure out why the tool nobody uses doesn't fit their day.
+
+My path runs through four lanes: robotics, machine learning, applied AI and forward deployed engineering. The overlap is the point: systems that are built, shipped, and actually used."
+
+Currently working on (rotating notes on the site)
+- robot control loops and manipulation
+- 1 bit speech recognition
+- 3D scene change detection
+- XR privacy proofs of concept
+- forward deployed AI systems
+
+===============================================================================
+2. SKILLS
+===============================================================================
+
+Robotics
+- ROS 2 / MoveIt: planning and manipulation
+- Kinematics and dynamics: Pinocchio, IK, state estimation
+- SLAM and localisation: mapping, sensor fusion
+- Simulation: Gazebo, Isaac Sim, MuJoCo
+- C++ and embedded: real time, microcontrollers
+- Control theory: PID, MPC, closed loop
+
+Machine Learning
+- PyTorch and JAX: training, fine tuning
+- Computer vision: detection, segmentation
+- Low bit and quantization: 2 bit, ternary, QAT
+- Speech and streaming ASR: CTC decoding, WER evals
+- CUDA and performance: TensorRT, profiling
+- Data pipelines: labelling, eval sets
+
+Applied AI
+- LLM agents: tool use, orchestration
+- RAG: hybrid retrieval, citations
+- Evals: golden sets, refusal paths
+- Fine tuning: LoRA, distillation
+- Vector search: pgvector, embeddings
+- Inference serving: vLLM, batching, caching
+
+Forward Deployed
+- Discovery to deployment: scoping, onsite delivery
+- Containers: Docker, Kubernetes
+- Infrastructure: cloud, on prem, air gapped
+- Observability: metrics, tracing, alerts
+- Customer engineering: runbooks, handover, training
+- n8n automation: workflow orchestration, integrations
+- Languages: Rust, C#, Python (APIs, XR, systems, scripting)
+
+Human skills
+- Accountability: owns the outcome, not just the task
+- Responsibility: steps up when something breaks
+- Taking ownership: drives work past the job description
+- Public speaking: clear talks, demos and presentations
+- Technical communication: explains hard ideas in simple words
+- Mentoring: helps teammates learn faster
+- Collaboration: works smoothly across teams
+- Customer empathy: listens first, then builds
+- Adaptability: stays calm when requirements change
+- Time management: ships on schedule, flags risks early
+
+===============================================================================
+3. PROJECTS
+===============================================================================
+
+-------------------------------------------------------------------------------
+P.01 One Bit Wav2Vec2 Conformer ASR
+URL: https://gunjan00001.github.io/Portfolio_01/projects/asr-one-bit.html
+Repo: https://github.com/Gunjan00001/ASR_1bit
+Tags: Machine Learning, Speech
+
+In plain words: a speech recognition model is usually huge. This project asks how small it can get when most of its numbers are only allowed to take a few fixed values, and what that costs in accuracy.
+
+What this project is
+Speech recognition models turn audio into text. Wav2Vec2 Conformer is a strong open model for that job. In its normal form it stores about 2.37 GB of weights, the learned numbers it needs to make predictions. That is far too much to drop onto a small device.
+This project checks what happens when those weights are squeezed to very low bit widths. Instead of letting every weight be any decimal number, they are rounded into a tiny set of levels, such as 2 bit codes or almost binary {-1, +1} values, then packed tightly into storage.
+The goal was never to claim a speed record. It was to measure the trade between size and accuracy carefully, keep every run reproducible, and leave an honest model card behind.
+
+How it works
+1. Start from a working baseline: reproduce the FP32 model on the standard test clean split: 1.93% word error rate (WER) at 2.37 GB. Every later result is compared against this single point.
+2. Pack the weights below one byte: weights are quantised to 2 bit and near binary schemes and stored in packed buffers. The runtime unpacks them back to FP32 before the matrix multiply, which keeps the math simple and easy to audit.
+3. Run ablations across the network: separate runs cover FFN blocks, attention blocks, per channel scaling and decoding options, so the cost of each choice is visible.
+4. Freeze three operating points: the FP32 reference, an accuracy winner and a compression winner. Rejected ideas are listed with their numbers too, not hidden.
+
+Stack
+- PyTorch: training, packing, evaluation
+- Wav2Vec2 Conformer: the base speech model
+- 2 bit and near binary packing: tiny weight buffers
+- CTC decoder: turning output into text, incrementally
+- AudioWorklet + WebSocket: browser streaming demo
+- Cluster PBS scripts: long GPU runs for ablations and evals
+
+Results
+- Baseline: 1.93% WER on test clean with 2.37 GB of FP32 weights.
+- Accuracy winner: 2 bit FFN at 2.58% WER and 1.13 GB (about 52% smaller).
+- Compression winner: 2.74% WER and below 1 GB (989 MB), about 58% smaller.
+- Honest caveat: packed inference is roughly 20x slower than FP32, because weights are unpacked at run time. No speedup is claimed anywhere.
+- Streaming demo: a browser page records the microphone, streams PCM over a WebSocket and decodes with the real packed model using a bounded context stateful session. A bidirectional model can only be approximated this way, and the README says so.
+
+Research this builds on
+- wav2vec 2.0: A Framework for Self Supervised Learning of Speech Representations. Baevski et al., NeurIPS 2020. arXiv:2006.11477. https://arxiv.org/abs/2006.11477
+- Conformer: Convolution augmented Transformer for Speech Recognition. Gulati et al., Interspeech 2020. arXiv:2005.08100. https://arxiv.org/abs/2005.08100
+- Connectionist Temporal Classification: Labelling Unsegmented Sequence Data with Recurrent Neural Networks. Graves et al., ICML 2006. https://www.cs.toronto.edu/~graves/icml_2006.pdf
+- A Survey of Quantization Methods for Efficient Neural Network Inference. Gholami et al., 2021. arXiv:2103.13630. https://arxiv.org/abs/2103.13630
+- Ternary Weight Networks. Li et al., 2016. arXiv:1605.04711. https://arxiv.org/abs/1605.04711
+
+-------------------------------------------------------------------------------
+P.02 One Bit Qwen ASR
+URL: https://gunjan00001.github.io/Portfolio_01/projects/asr-one-bit-qwen.html
+Repo: https://github.com/Gunjan00001/ASR-1-bit-qwen-R2T2-approach
+Tags: Machine Learning, Speech
+
+In plain words: can a modern speech model work well when every weight is pushed to just two values, plus one and minus one? This project builds the plan and the test gates to find out, one careful stage at a time.
+
+What this project is
+Streaming speech recognition means text appears while you are still talking. The strongest systems are large and heavy. R2T2 is a public quality bar for streaming models; this project uses it only as a target to aim at, not as code to copy.
+The experiment starts from Qwen3 ASR models (0.6B and 1.7B parameters) and pushes their weights toward near binary values: mostly {-1, +1}, with a ternary fallback when needed.
+Low bit training breaks easily if it is rushed, so the work is split into stages. You may only move to the next stage when the current gate passes with recorded numbers. Stage 0 has passed; Stage 1 is next.
+
+How it works
+1. Reproduce the fp16 baselines: run the Qwen3 ASR fp16 models on a T4 GPU and record streaming quality at a 320 ms chunk size. These numbers become the anchors every later stage is measured against.
+2. Lock the targets: freeze the anchors at 2.24 WER on the clean split and 4.61 on the other split. Set the goal at an absolute +1.5 WER over the fp16 anchor, so success is defined before training starts.
+3. Stage 1, BitLinear and QAT: swap linear layers for BitLinear style layers and train with quantization aware training, so the model adapts to having only a couple of weight values instead of being rounded after the fact.
+4. Keep every gate in the repo: configs, eval reports and environment notes are saved under artifacts and docs, so a failed idea is as visible as a passing one.
+
+Stack
+- Python 3.12 + uv: pinned dev environment
+- Qwen3 ASR 0.6B / 1.7B: base models (Apache 2.0)
+- Qwen3 ForcedAligner: alignment helper
+- PyTorch + BitLinear / QAT: near binary weight training
+- vLLM: serving the streaming fp16 baselines
+- Eval gates: fixed anchors and pass / fail rules
+
+Where it stands today
+- Stage 0 passed (version 0.2.0): fp16 baselines reproduced on a T4 GPU.
+- Anchors locked: streaming at 320 ms gives 2.24 WER on clean and 4.61 on other. Target is +1.5 absolute.
+- Next: Stage 1, BitLinear and QAT on the 0.6B model.
+- No R2T2 weights or code are used. R2T2 is a benchmark bar only.
+- Scope: English only, research use, no model distribution.
+
+Research this builds on
+- Qwen3 Technical Report. Qwen Team, 2025. arXiv:2505.09388. https://arxiv.org/abs/2505.09388
+- The Era of 1 bit LLMs: All Large Language Models are in 1.58 Bits. Ma et al., 2024. arXiv:2402.17764. https://arxiv.org/abs/2402.17764
+- BitNet: Scaling 1 bit Transformers for Large Language Models. Wang et al., 2023. arXiv:2310.11453. https://arxiv.org/abs/2310.11453
+- Qwen3 ASR 0.6B model card. https://huggingface.co/Qwen/Qwen3-ASR-0.6B
+- Qwen3 ForcedAligner 0.6B model card. https://huggingface.co/Qwen/Qwen3-ForcedAligner-0.6B
+
+-------------------------------------------------------------------------------
+P.03 Schlüsselbild
+URL: https://gunjan00001.github.io/Portfolio_01/projects/schluesselbild.html
+Repo: https://github.com/Gunjan00001/Schl-sselbild
+Tags: XR, Cryptography, Vision
+
+In plain words: a secret printed on paper normally means anyone walking by can read it. Here the page is encrypted noise, and only someone wearing a Quest 3 headset sees the real message float on top of it.
+
+What this project is
+Schlüsselbild is German for key picture. The project is a privacy demo built for the Meta Quest 3 headset.
+A secret is encrypted, then printed on an ordinary looking page as a set of QR codes. To a passerby, or to a normal phone camera, those codes reveal only random ciphertext.
+An authorised viewer puts on the headset and points the passthrough camera at the page. The app reads every QR code, decrypts the secret on the device, and draws it as text floating in the room above the page. It is a college proof of concept, not a security product, and the repo says that clearly.
+
+How it works
+1. Encode, lock the secret: type a secret on an in world keypad. The app encrypts it and splits the result into segmented QR code pages that can be viewed and exported as a PNG.
+2. Show the encrypted page: the printed page looks harmless. Scanning a single QR code with an ordinary phone gives nothing useful, because the data is ciphertext and one page is only a fragment.
+3. Scan with passthrough: on Quest 3 the app watches the forward facing passthrough camera. It decodes every QR code it can see and waits until the full set for the page has been collected.
+4. Decrypt and overlay: the app decrypts the message and draws it as a spatial panel on top of the physical page. Five screens cover the flow: Home, Create, Scan, Decoded and Settings.
+
+Stack
+- Unity + C#: Quest 3 application
+- Meta Quest 3 passthrough: live camera view of the page
+- ZXing: QR code decoding
+- AES 256 GCM: authenticated encryption
+- EditMode test suite: 111 tests against the Python oracle
+- Python reference (Kitsune): original build, kept as test oracle
+
+Status
+- Feature complete MVP at version 0.7.0, building a Quest 3 APK.
+- 111 of 111 EditMode tests pass and are byte compatible with the Python reference oracle in both directions.
+- Flows implemented: encode, scan, decode and settings, with accessibility options.
+- Still to confirm on real hardware: passthrough scanning and controller clicks.
+- Proof of concept only, not a hardened product.
+
+References
+- Recommendation for Block Cipher Modes of Operation: Galois Counter Mode (GCM) and GMAC. NIST SP 800 38D, 2007. https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-38d.pdf
+- ISO/IEC 18004: QR Code bar code symbology specification. ISO, 2015. https://www.iso.org/standard/62021.html
+- ZXing: open source barcode scanning library. https://github.com/zxing/zxing
+
+-------------------------------------------------------------------------------
+P.04 3D Scene Change Detection
+URL: https://gunjan00001.github.io/Portfolio_01/projects/scene-change-3d.html
+Repo: https://github.com/Gunjan00001/Humanoid
+Tags: Computer Vision, 3D
+
+In plain words: film a room with your phone, change something in it, film it again. This system builds one 3D model of the room and tells you what moved, what appeared and what left.
+
+What this project is
+The project lives in a repo named Humanoid, but its frozen release does one clear job: comparing two phone videos of the same small indoor space.
+From the two clips it builds a shared 3D reconstruction. Objects are matched across both views, and a vision language model gives those objects names in plain English.
+The output is a list of changes: moved, added or removed. Each one carries a label, a short natural language sentence and a 3D location you can inspect in a viewer. One command runs the whole pipeline; on a cluster it even submits and polls its own GPU job.
+
+How it works
+1. Reconstruct the space: VGGT 1B turns each phone clip into 3D geometry and camera information. Both clips end up in one shared coordinate frame.
+2. Match objects across time: DINOv2 large features describe each object region. Comparing features across the two captures shows which objects stayed put, which moved, and which are new or gone.
+3. Name the changes: Qwen3 VL looks at the matched objects and labels them, then a template turns each change into a short sentence. SAM 2 masks are available but off by default.
+4. Show and grade honestly: a 3D viewer shows each change at its location. The docs keep both wins and losses, including an external benchmark where the pipeline scores zero.
+
+Stack
+- Python: pipeline and tooling
+- VGGT 1B: 3D reconstruction from video
+- DINOv2 large: object matching features
+- Qwen3 VL 32B Instruct: naming objects, 8B fallback
+- SAM 2: optional masks, off by default
+- 3D viewer: seeing each change in place
+
+Results (frozen v1.0.0)
+- Development scenes: finds 10 of 14 true changes across six scenes (71.4% recall), with 4 extras.
+- Held out pair: finds 2 of 5 changes on a pair never seen during development.
+- External benchmark: 0.0000 obj/sc AP on SceneDiff. 13 of 20 validation pairs could not be processed, and the rest had no true positives.
+- Why: even perfect ground truth masks scored only 0.1147 through the adapter, so the adapter is not the cause. The pipeline is built for small tabletop scenes.
+- Open about limits: the repo docs publish all of these numbers on purpose.
+
+Research this builds on
+- VGGT: Visual Geometry Grounded Transformer. Wang et al., CVPR 2025. arXiv:2503.11651. https://arxiv.org/abs/2503.11651
+- DINOv2: Learning Robust Visual Features without Supervision. Oquab et al., 2023. arXiv:2304.07193. https://arxiv.org/abs/2304.07193
+- SAM 2: Segment Anything in Images and Videos. Ravi et al., 2024. arXiv:2408.00714. https://arxiv.org/abs/2408.00714
+- Qwen3 VL 32B Instruct model card. https://huggingface.co/Qwen/Qwen3-VL-32B-Instruct
+
+-------------------------------------------------------------------------------
+P.05 Mini OS Kernel Simulator
+URL: https://gunjan00001.github.io/Portfolio_01/projects/mini-os-kernel.html
+Repo: https://github.com/Gunjan00001/Mini-OS-Kernel-Simulator
+Tags: Systems, Rust
+
+In plain words: a small operating system kernel that lives in your terminal. You can watch processes get scheduled, memory get paged and deadlocks get resolved, one simulated tick at a time.
+
+What this project is
+Operating systems are full of ideas that are hard to see: how the CPU picks which program runs next, how memory pages are handed out, how two processes avoid stepping on each other, and how a deadlock is detected.
+This simulator turns those ideas into a deterministic, tick based model written in Rust. Nothing depends on wall clock time, so the same input always produces the same run, and every scheduling choice can be inspected.
+You drive it from a colourised terminal menu. Simulated processes are plain data structures advanced by ticks. Real OS threads appear in one place only, the synchronization demos, where showing genuine concurrency is the whole lesson.
+
+How it works
+1. Model processes and ticks: each process has a state, a burst time, a priority and memory needs. One tick moves the simulation forward and the scheduler decides who runs next.
+2. Run scheduling algorithms: pick SRTF or compare algorithms side by side with per process coloured Gantt charts, waiting times and turnaround times.
+3. Manage memory: allocate memory in blocks or pages, inspect the memory map and watch paging decisions happen step by step, with usage bars and page tables.
+4. Synchronise, message, detect deadlocks: try true thread synchronization, pass IPC messages between processes, and run Banker's algorithm to see deadlock avoidance decisions explained in plain terms.
+
+Stack
+- Rust + Cargo: the simulator binary
+- Terminal UI (ANSI colour): menus, tables, Gantt charts
+- Discrete event simulation: deterministic tick engine
+- OS threads (std): only for the concurrency demos
+- CI + Dockerfile: tests and reproducible runs
+- Capture script: screenshots from real transcripts
+
+Features
+- Covers process management, CPU scheduling (including SRTF and algorithm comparison), memory and paging, synchronization, IPC and deadlock detection.
+- Deterministic: same input, same transcript, every time.
+- Colour switches off automatically when output is piped or when NO_COLOR is set.
+- Every PNG in the repo is rendered from a real terminal transcript by a committed capture script.
+- Educational simulator, not a bootable operating system. Simulated processes never touch real hardware.
+
+Further reading
+- Operating Systems: Three Easy Pieces. Arpaci Dusseau and Arpaci Dusseau, free book. https://pages.cs.wisc.edu/~remzi/OSTEP/
+- The Little Book of Semaphores. Allen B. Downey, free book. https://greenteapress.com/wp/semaphores/
+- Linux kernel scheduler documentation. https://docs.kernel.org/scheduler/index.html
+
+-------------------------------------------------------------------------------
+P.06 This Portfolio
+URL: https://gunjan00001.github.io/Portfolio_01/projects/portfolio.html
+Repo: https://github.com/Gunjan00001/Portfolio_01
+Tags: Web, Graphics
+
+In plain words: this website. No framework, no build step: a few hand written files and a small GPU program that draws the interactive instrument at the top.
+
+What this project is
+Most portfolios are assembled from a template. This one is written by hand: index.html, style.css and main.js. There is nothing to install and nothing to compile.
+The hero is a live instrument drawn by a raw WebGL fragment shader on the GPU. A two link robot arm solves inverse kinematics toward your pointer (or follows a slow idle patrol): shoulder, elbow and wrist joints are solved every frame, a gripper opens and closes at the tip, the end effector leaves a fading trail, and the reach envelope is drawn as dashed workspace arcs. Above it, a small policy network (3, 4, 2 nodes) fires glowing pulses along its edges. Clicking sends out pulse rings, and the mono HUD shows the live joint angles q1 and q2. On phones the instrument drops into a low band under the controls, with the network hidden.
+All JavaScript motion runs through one shared requestAnimationFrame scheduler. When nothing is animating, or the tab is hidden, the loop sleeps, so the page stays quiet on battery.
+
+How it works
+1. Draw with the GPU: a full screen quad runs one fragment shader. Arm segments, joints, the target reticle, the reach arcs, the network edges and the click rings are all signed distance shapes in GLSL. The shader only renders while the hero is on screen.
+2. Keep motion cheap: CSS only animates transform and opacity. Pointer smoothing, card tilt, magnetic buttons, cursor ring, the typewriter line, ticker skew and the scroll progress hairline all ease inside the same loop.
+3. Make the text win: a region fade in the shader clears the copy column on wide screens and keeps the instrument in the low band on portrait screens, so animation never fights readability.
+4. Respect the reader: when the system asks for reduced motion, animations switch off and the shader draws one still frame. Touch devices get a static project spec block instead of hover overlays.
+
+Stack
+- HTML + CSS + vanilla JS: hand written site files
+- WebGL + GLSL: hero instrument shader
+- requestAnimationFrame scheduler: one loop for all JS motion
+- IntersectionObserver: reveals, counters, visibility pauses
+- Fraunces + IBM Plex Mono: display serif and lab notebook mono
+- GitHub Pages: free static hosting
+
+Highlights
+- Zero dependencies and no build step. Two font links are the only external requests.
+- One animation loop that sleeps when idle and cancels itself on hidden tabs.
+- Fallback ready: if WebGL fails, the hero becomes a soft CSS glow instead of breaking.
+- Open process: every edit is recorded in logs.md, and the repo carries its own rules, decisions and colour docs.
+- Every project has its own page with a plain language breakdown, stack, method and reading list.
+- Agent friendly: JSON-LD structured data, robots.txt open to AI crawlers, sitemap.xml, llms.txt and this full text file.
+
+References
+- WebGL Specification. Khronos Group. https://www.khronos.org/webgl/
+- Window.requestAnimationFrame. MDN Web Docs. https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame
+- Media Queries Level 5: prefers reduced motion. W3C. https://www.w3.org/TR/mediaqueries-5/#prefers-reduced-motion
+
+===============================================================================
+4. SITE MAP
+===============================================================================
+- https://gunjan00001.github.io/Portfolio_01/ (home)
+- https://gunjan00001.github.io/Portfolio_01/projects/asr-one-bit.html
+- https://gunjan00001.github.io/Portfolio_01/projects/asr-one-bit-qwen.html
+- https://gunjan00001.github.io/Portfolio_01/projects/schluesselbild.html
+- https://gunjan00001.github.io/Portfolio_01/projects/scene-change-3d.html
+- https://gunjan00001.github.io/Portfolio_01/projects/mini-os-kernel.html
+- https://gunjan00001.github.io/Portfolio_01/projects/portfolio.html
+- https://gunjan00001.github.io/Portfolio_01/llms.txt
+- https://gunjan00001.github.io/Portfolio_01/llms-full.txt
+- https://gunjan00001.github.io/Portfolio_01/sitemap.xml
+- https://github.com/Gunjan00001/Portfolio_01 (source)
+
+Contact for roles, collaborations or questions: gunjanp520@gmail.com
