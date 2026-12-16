@@ -230,7 +230,7 @@
       oq.yz = rot(u_orbit.y) * oq.yz;
       q = oq + vec3(0.0, 0.05, 0.0);
 
-      float shellD = 1e5, darkD = 1e5, glassD = 1e5, sageD = 1e5, mouthD = 1e5;
+      float shellD = 1e5, darkD = 1e5, glassD = 1e5, sageD = 1e5, ochD = 1e5, mouthD = 1e5, heatherD = 1e5, clayD = 1e5;
 
       // ---------------- body group (slight turn toward the pointer) ----------------
       vec3 bq = q - vec3(0.0, -0.25, 0.0);
@@ -244,13 +244,13 @@
 
       float tDark = sdRoundBox(bq - vec3(0.0, -0.06, 0.128), vec3(0.075, 0.05, 0.02), 0.04);
       tDark = min(tDark, sdRoundBox(bq - vec3(0.0, -0.05, -0.148), vec3(0.08, 0.06, 0.02), 0.04)); // back plate
-      tDark = min(tDark, sdTorusZ(bq - vec3(0.0, -0.055, 0.188), vec2(0.052, 0.011))); // chest core ring
       tDark = min(tDark, sdCapsule(bq, vec3(0.0, 0.06, 0.0), vec3(0.0, 0.17, 0.0), 0.082));
-      tDark = min(tDark, sdTorusY(bq - vec3(0.0, 0.115, 0.0), vec2(0.082, 0.022)));
-      tDark = min(tDark, sdRoundBox(bq - vec3(0.0, -0.25, 0.0), vec3(0.125, 0.03, 0.075), 0.055));
       darkD = min(darkD, tDark);
+      ochD = min(ochD, sdTorusZ(bq - vec3(0.0, -0.055, 0.188), vec2(0.052, 0.011))); // chest core ring
+      heatherD = min(heatherD, sdTorusY(bq - vec3(0.0, 0.115, 0.0), vec2(0.082, 0.022))); // collar ring
+      clayD = min(clayD, sdRoundBox(bq - vec3(0.0, -0.25, 0.0), vec3(0.125, 0.03, 0.075), 0.055)); // waist
       sageD = min(sageD, sdSphere(bq - vec3(0.0, -0.055, 0.182), 0.03));
-      darkD = min(darkD, sdSphere(vec3(abs(bq.x), bq.y, bq.z) - vec3(0.322, 0.052, 0.064), 0.019)); // shoulder bolts
+      ochD = min(ochD, sdSphere(vec3(abs(bq.x), bq.y, bq.z) - vec3(0.322, 0.052, 0.064), 0.019)); // shoulder bolts
 
       // arms (screen right arm waves on tap)
       float aS, aD;
@@ -270,9 +270,9 @@
       float legD = sdSphere(lg - vec3(0.155, -0.285, 0.0), 0.085);
       legD = min(legD, sdSphere(lg - vec3(0.155, -0.49, 0.005), 0.078));
       legD = min(legD, sdSphere(lg - vec3(0.165, -0.675, 0.005), 0.058));
-      legD = min(legD, sdRoundBox(lg - vec3(0.17, -0.852, 0.03), vec3(0.085, 0.012, 0.115), 0.048));
       darkD = min(darkD, legD);
-      darkD = min(darkD, sdSphere(lg - vec3(0.155, -0.49, 0.084), 0.021));
+      clayD = min(clayD, sdRoundBox(lg - vec3(0.17, -0.852, 0.03), vec3(0.085, 0.012, 0.115), 0.048)); // soles
+      ochD = min(ochD, sdSphere(lg - vec3(0.155, -0.49, 0.084), 0.021)); // knee bolts
 
       // ---------------- head group ----------------
       vec3 hq = q - vec3(0.0, 0.16, 0.0);
@@ -293,20 +293,20 @@
       float ear = sdCylX(hm - vec3(0.392, -0.02, -0.02), 0.105, 0.045);
       head = smin(head, ear, 0.025);
       shellD = min(shellD, head);
-      darkD = min(darkD, sdTorusX(hm - vec3(0.438, -0.02, -0.02), vec2(0.105, 0.018)));
-      darkD = min(darkD, sdSphere(hm - vec3(0.432, -0.02, -0.02), 0.032));
+      clayD = min(clayD, sdTorusX(hm - vec3(0.438, -0.02, -0.02), vec2(0.105, 0.018))); // ear rings
+      ochD = min(ochD, sdSphere(hm - vec3(0.432, -0.02, -0.02), 0.032)); // ear bolts
 
       // antenna, centred on top
       float sway = sin(t * 1.6) * 0.03 + u_look.x * 0.03;
       vec3 tipA = vec3(0.03 + sway, 0.56, -0.01);
       darkD = min(darkD, sdCapsule(h, vec3(0.0, 0.385, 0.0), tipA, 0.014));
-      darkD = min(darkD, sdSphere(h - tipA, 0.045));
+      ochD = min(ochD, sdSphere(h - tipA, 0.045));
 
       // ---- two matching camera lens eyes (mirrored, forward facing) ----
       vec3 e = hm - vec3(0.160, 0.038, 0.358);
       e.xz = rot(-0.22) * e.xz;
       darkD = min(darkD, sdCylZ(e - vec3(0.0, 0.0, 0.014), 0.134, 0.045));
-      darkD = min(darkD, sdTorusZ(e - vec3(0.0, 0.0, 0.058), vec2(0.132, 0.018)));
+      heatherD = min(heatherD, sdTorusZ(e - vec3(0.0, 0.0, 0.058), vec2(0.132, 0.018))); // bezel rings
       glassD = min(glassD, sdSphere(e - vec3(0.0, 0.0, 0.02), 0.106));
       float sgnx = h.x < 0.0 ? 1.0 : -1.0;
       vec2 lk = vec2(u_look.x * sgnx, u_look.y);
@@ -324,7 +324,10 @@
       if (darkD < res.x) res = vec2(darkD, 2.0);
       if (glassD < res.x) res = vec2(glassD, 3.0);
       if (sageD < res.x) res = vec2(sageD, 4.0);
+      if (ochD < res.x) res = vec2(ochD, 5.0);
       if (mouthD < res.x) res = vec2(mouthD, 6.0);
+      if (heatherD < res.x) res = vec2(heatherD, 7.0);
+      if (clayD < res.x) res = vec2(clayD, 8.0);
       return res;
     }
 
@@ -409,7 +412,9 @@
 
       if (id > 3.5 && id < 4.5) {
         col = SAGE * 2.1;
-      } else if (id > 5.5) {
+      } else if (id > 4.5 && id < 5.5) {
+        col = OCH * 1.45;
+      } else if (id > 5.5 && id < 6.5) {
         col = SAGE * 0.80;
       } else {
         vec3 L1 = normalize(vec3(0.52, 0.80, 0.58));
@@ -419,10 +424,15 @@
         vec3 fillCol = vec3(0.50, 0.60, 0.56) * 0.58;
         vec3 rimCol  = vec3(0.82, 0.56, 0.32) * 1.10;
 
-        vec3 albedo = id < 1.5 ? vec3(0.86, 0.855, 0.835) : (id < 2.5 ? vec3(0.66, 0.685, 0.72) : vec3(0.004, 0.005, 0.005));
-        float specPow = id < 1.5 ? 36.0 : (id < 2.5 ? 52.0 : 120.0);
-        float specAmt = id < 1.5 ? 0.22 : (id < 2.5 ? 0.50 : 1.5);
-        float envAmt  = id < 1.5 ? 0.22 : (id < 2.5 ? 0.42 : 1.6);
+        vec3 albedo;
+        if (id < 1.5) albedo = vec3(0.86, 0.855, 0.835);          // white shell
+        else if (id < 2.5) albedo = vec3(0.66, 0.685, 0.72);      // pearl joints
+        else if (id < 3.5) albedo = vec3(0.004, 0.005, 0.005);    // glass
+        else if (id < 7.5) albedo = vec3(0.44, 0.37, 0.56);       // heather
+        else albedo = vec3(0.60, 0.26, 0.18);                     // clay
+        float specPow = id < 1.5 ? 36.0 : (id < 2.5 ? 52.0 : (id < 3.5 ? 120.0 : (id < 7.5 ? 46.0 : 44.0)));
+        float specAmt = id < 1.5 ? 0.22 : (id < 2.5 ? 0.50 : (id < 3.5 ? 1.5 : (id < 7.5 ? 0.45 : 0.40)));
+        float envAmt  = id < 1.5 ? 0.22 : (id < 2.5 ? 0.42 : (id < 3.5 ? 1.6 : (id < 7.5 ? 0.48 : 0.42)));
 
         float occ = calcAO(p, n);
         float sh = softShadow(p + n * 0.004, L1, 0.03, 2.6, 7.0);
@@ -679,7 +689,7 @@
 
     const heroNameEl = $('.hero-name', hero);
     const par = { x: 0, y: 0, tx: 0, ty: 0, moving: false };
-    const orbit = { yaw: 0, pitch: 0, vyaw: 0, dragging: false, moved: 0, lastX: 0, lastY: 0 };
+    const orbit = { yaw: 0, pitch: 0, vyaw: 0, dragging: false, pressing: false, pid: -1, moved: 0, lastX: 0, lastY: 0 };
 
     const parallax = e => {
       if (!heroNameEl || reduce) return;
@@ -690,46 +700,68 @@
       wake();
     };
 
+    // Press, move past a small threshold, then drag to orbit. No pointer capture before the
+    // threshold, so clicks on links and buttons inside the hero stay native.
     const onDown = e => {
       if (e.pointerType === 'mouse' && e.button !== 0) return;
       scope.setPointer(e.clientX, e.clientY);
-      orbit.dragging = true;
+      orbit.pressing = true;
+      orbit.pid = e.pointerId;
+      orbit.dragging = false;
       orbit.moved = 0;
       orbit.vyaw = 0;
       orbit.lastX = e.clientX;
       orbit.lastY = e.clientY;
-      try { hero.setPointerCapture(e.pointerId); } catch (err) { /* no capture available */ }
-      scope.setDragging(true);
       parallax(e);
     };
     const onMove = e => {
       scope.setPointer(e.clientX, e.clientY);
-      if (orbit.dragging) {
+      if (orbit.pressing && e.pointerId === orbit.pid) {
         const dx = e.clientX - orbit.lastX;
         const dy = e.clientY - orbit.lastY;
         orbit.lastX = e.clientX;
         orbit.lastY = e.clientY;
-        orbit.yaw += dx * 0.0095;
-        orbit.pitch = Math.max(-0.5, Math.min(0.5, orbit.pitch + dy * 0.006));
-        orbit.vyaw = dx * 0.55;
         orbit.moved += Math.abs(dx) + Math.abs(dy);
-        scope.setOrbit(orbit.yaw, orbit.pitch);
+        if (!orbit.dragging && orbit.moved > 6) {
+          orbit.dragging = true;
+          scope.setDragging(true);
+          try { hero.setPointerCapture(e.pointerId); } catch (err) { /* no capture available */ }
+        }
+        if (orbit.dragging) {
+          orbit.yaw += dx * 0.0095;
+          orbit.pitch = Math.max(-0.5, Math.min(0.5, orbit.pitch + dy * 0.006));
+          orbit.vyaw = dx * 0.55;
+          scope.setOrbit(orbit.yaw, orbit.pitch);
+        }
       }
       parallax(e);
     };
-    const onUp = e => {
-      if (!orbit.dragging) return;
+    const endPress = (e, cancelled) => {
+      if (!orbit.pressing) return;
+      const wasDragging = orbit.dragging;
+      const pid = orbit.pid;
+      orbit.pressing = false;
       orbit.dragging = false;
-      scope.setDragging(false);
-      if (orbit.moved < 8) {
+      orbit.pid = -1;
+      if (wasDragging) {
+        scope.setDragging(false);
+        try {
+          if (hero.hasPointerCapture && hero.hasPointerCapture(pid)) hero.releasePointerCapture(pid);
+        } catch (err) { /* ignore */ }
+      } else if (!cancelled) {
         if (!reduce) scope.pulse();
-      } else if (e.pointerType === 'mouse') {
-        orbit.vyaw = orbit.vyaw || 0;
       }
-      if (e.pointerType && e.pointerType !== 'mouse') onLeave();
+      if (e && e.pointerType && e.pointerType !== 'mouse') onLeave();
+    };
+    const onUp = e => {
+      if (orbit.pressing && e.pointerId === orbit.pid) endPress(e, false);
+    };
+    const onCancel = e => {
+      if (orbit.pressing && e.pointerId === orbit.pid) endPress(e, true);
     };
     const onLeave = () => {
       if (orbit.dragging) return;
+      if (orbit.pressing) { orbit.pressing = false; orbit.pid = -1; }
       scope.setPointer(null);
       if (heroNameEl && !reduce) { par.tx = 0; par.ty = 0; par.moving = true; wake(); }
     };
@@ -738,7 +770,7 @@
     addEventListener('pointermove', onMove, passive);
     document.documentElement.addEventListener('pointerleave', onLeave, passive);
     addEventListener('pointerup', onUp, passive);
-    addEventListener('pointercancel', onUp, passive);
+    addEventListener('pointercancel', onCancel, passive);
 
     let resizeDirty = false;
     addEventListener('resize', () => { resizeDirty = true; wake(); }, passive);

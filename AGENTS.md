@@ -109,7 +109,8 @@ No framework, no build step, no npm. Everything is `index.html` + `style.css` + 
 ## Verify before claiming done
 
 Open `index.html` directly (file://). Check: no console errors (ignore injected browser extension noise), hero
-robot C-01 (raymarched 3D all white robot with pearl grey joints and sage glowing lens eyes,
+robot C-01 (raymarched 3D all white robot with pearl grey joints and muted colour accents:
+heather bezels, clay ear rings/waist/soles, ochre bolts/antenna/core ring, sage glowing lens eyes,
 on a transparent canvas over the sunset room
 backdrop; head, body and both lens eyes follow the pointer; HUD yaw/pitch changes; drag orbits
 360 degrees including the back; tap or click makes it nod and wave, with no pulse ring or

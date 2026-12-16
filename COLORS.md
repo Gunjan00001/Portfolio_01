@@ -20,30 +20,33 @@ There is **no page background grid** (removed in v1.2.0). The background is flat
 
 | Role | Token | Hex | Contrast on `--bg` | Where |
 |---|---|---|---|---|
-| Robotics / Hero / Work / Ochre pages | `--ochre` | `#d4a15f` | ≈ 8.3 : 1 | Name dot, Work section, P.03 accents, nav default |
-| ML / About / Sage pages | `--sage` | `#9cbd9f` | ≈ 9.4 : 1 | Hero robot lens irises, pupils, chest light and smile, About section, doodle arrow, typist line, P.01 & P.04 accents, ML bench group |
-| AI / Bench / Heather pages | `--heather` | `#b1a3c6` | ≈ 8.2 : 1 | Bench section accent, AI bench group, P.02 accent |
-| FDE / Contact / Clay pages | `--clay` | `#cd8a72` | ≈ 6.9 : 1 | Contact accent, FDE bench group, P.05 accents |
+| Robotics / Hero / Work / Ochre pages | `--ochre` | `#d4a15f` | ≈ 8.3 : 1 | Hero robot antenna tip, ear/shoulder/knee bolts and chest core ring (emissive), name dot, Work section, P.03 accents, nav default |
+| ML / About / Sage pages | `--sage` | `#9cbd9f` | ≈ 9.4 : 1 | Hero robot lens irises, pupils, chest light and smile (emissive), About section, doodle arrow, typist line, P.01 & P.04 accents, ML bench group |
+| AI / Bench / Heather pages | `--heather` | `#b1a3c6` | ≈ 8.2 : 1 | Hero robot lens bezel rings and collar ring, Bench section accent, AI bench group, P.02 accent |
+| FDE / Contact / Clay pages | `--clay` | `#cd8a72` | ≈ 6.9 : 1 | Hero robot ear rings, waist band and boot soles, Contact accent, FDE bench group, P.05 accents |
 
 Derived at runtime (never hardcoded as hex):
 - `--accent`: current section accent (JS sets `body[data-accent]`; animated via `@property`, initial value `#d4a15f`).
 - `--sec-accent`: local section accent from `[data-accent="…"]` (`ochre`, `sage`, `heather`, `clay`).
 - `--c`: per element accent set inline (`style="--c: var(--sage)"`).
 
-## Hero robot palette (GLSL, `main.js` → FRAG, linear light space, all white robot with pearl joints)
+## Hero robot palette (GLSL, `main.js` → FRAG, linear light space, white robot with pearl joints and colour accents)
 
 The canvas is **transparent**: pixels that miss the robot output `vec4(0.0)` and show the CSS
 backdrop (`assets/room.svg` under the `.hero::before` scrim). There is no shader background.
 
-Constant: `SAGE = vec3(0.33, 0.52, 0.36)` (linear sage). There are no ochre parts on the robot.
+Constants: `OCH = vec3(0.66, 0.36, 0.12)` (linear ochre), `SAGE = vec3(0.33, 0.52, 0.36)` (linear sage). Heather and clay albedos are linear conversions of their CSS tokens.
 
 | Material (id) | Albedo (linear) | Look |
 |---|---|---|
 | Shell, id 1: head, ears, torso, shoulder pads, arms, claw fingers, legs, boots | `vec3(0.86, 0.855, 0.835)` bright warm white | matte ceramic, spec power 36, spec amount 0.22, env 0.22 |
-| Pearl, id 2: lens housings and bezels, neck, pelvis, chest and back panels, chest core ring, hip / knee / ankle / elbow / wrist / palm joints, boot soles, antenna stem and tip, ear / shoulder / knee bolts | `vec3(0.66, 0.685, 0.72)` cool pearl grey | semi gloss, spec power 52, spec amount 0.50, env 0.42 |
+| Pearl, id 2: lens housings, neck, chest and back panels, hip / knee / ankle / elbow / wrist / palm joints, antenna stem | `vec3(0.66, 0.685, 0.72)` cool pearl grey | semi gloss, spec power 52, spec amount 0.50, env 0.42 |
 | Glass, id 3: two camera lens domes | `vec3(0.004, 0.005, 0.005)` | high gloss, spec power 120, spec amount 1.5, env 1.6 |
 | Glow sage, id 4: lens iris rings, pupils, chest light | `SAGE * 2.1` | emissive |
+| Glow ochre, id 5: antenna tip, ear bolts, shoulder bolts, knee bolts, chest core ring | `OCH * 1.45` | emissive |
 | Soft sage, id 6: centered smile | `SAGE * 0.80` | emissive |
+| Heather, id 7: lens bezel rings, collar ring | `vec3(0.44, 0.37, 0.56)` | satin, spec power 46, spec 0.45, env 0.48 |
+| Clay, id 8: ear rings, waist band, boot soles | `vec3(0.60, 0.26, 0.18)` | satin, spec power 44, spec 0.40, env 0.42 |
 
 There is no click flare and no pulse ring (removed in v1.6.0). A tap only nods the head and waves
 the right arm (`u_wave`).

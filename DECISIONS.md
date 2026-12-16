@@ -2,6 +2,22 @@
 
 Running record of what was decided and why. Newest on top. Full history in `logs.md`.
 
+## 2026-12-17 — v1.9.0: colour accents on the robot; hero CTA links fixed
+
+* **Robot colours (user asked for more colour):** white shell and pearl joints stay; the accent
+  palette from `COLORS.md` now paints the details: heather (violet) lens bezel rings and collar
+  ring; clay (coral) ear rings, waist band and boot soles; ochre glow on antenna tip, ear,
+  shoulder and knee bolts and the chest core ring; sage glow on lens irises, pupils, chest light
+  and smile; black glass lenses. New shader ids 7 (heather) and 8 (clay) with satin shading,
+  id 5 ochre glow restored.
+* **"Get in touch" and "See the work" buttons fixed:** v1.6.0 moved drag-rotate to start on
+  `pointerdown` and called `hero.setPointerCapture()` immediately. Pointer capture retargets the
+  pointerup to the hero, so the native click fired on the hero instead of the anchor and the
+  links never activated. Drag now starts only after 6 px of movement (capture is called at that
+  moment); a press that never crosses the threshold is a normal click (native link navigation
+  works) plus the robot wave. Added `pointercancel` handling and cancel press state on window
+  leave.
+
 ## 2026-12-17 — v1.8.0: all white robot
 
 * **User asked for a fully white robot.** Repainted the whole body: shell id 1 is now bright warm
