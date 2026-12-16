@@ -2,6 +2,21 @@
 
 Running record of what was decided and why. Newest on top. Full history in `logs.md`.
 
+## 2026-12-17 — v1.11.0: second detail pass on the robot
+
+* **Head:** pearl brow ridges over both lenses, two heather cheek vent slots per side, and a
+  rear hatch (pearl cylinder cap, heather rim ring, clay centre dot) visible when orbiting.
+* **Torso:** heather collar trim band across the upper chest, two small ochre studs on the clay
+  waist band, a pearl back module with three tiny status LEDs (ochre, sage, clay); back vents
+  moved lower to stay visible below the module.
+* **Arms:** heather bands around the upper arm and forearm (armSD gained an `out float he`), so
+  they rotate with the arm and move during the wave.
+* **Legs:** heather thigh bands, clay heel guards, ochre boot side bolts alongside the existing
+  knee pads, ankle rings, toe caps and soles.
+* All mirrored via existing `abs(x)` groups; reuses the existing materials (pearl id 2, heather
+  id 7, clay id 8, ochre id 5, sage id 4). Verified front and rotated-back screenshots: details
+  read clearly, canvas stays 1456x950, no shader errors.
+
 ## 2026-12-17 — v1.10.0: more surface detail on the robot
 
 * Added small SDF details that read at hero size, all mirrored with `abs(x)` so both sides match:

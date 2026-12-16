@@ -211,3 +211,9 @@ rewrite old entries. Format: `## YYYY-MM-DD HH:MM — <summary>` then Files / Wh
 - **What:** added heather chest vent slots (two capsules under the core ring), heather back vent slots on the back plate, heather shoulder badge rings with ochre centre bolts (replacing the plain shoulder bolt dots), clay knee pads with raised ochre bolts, heather ankle rings, clay toe caps on the boots, heather forehead sensor ring with a sage dot, and a heather antenna base collar. All mirrored; reuses existing material ids 5/7/8/4.
 - **Verified:** local 1180x760 screenshot shows the new vents, shoulder badges, knee pads, ankle rings, toe caps and forehead sensor on the coloured white robot; shader compiles (noGl false), canvas 1456x950 crisp.
 - **Why:** user asked to add more details to the robot.
+## 2026-12-17 — v1.11.0: second robot detail pass (brows, cheek vents, back module LEDs, arm/thigh bands, heel guards, rear hatch)
+
+- **Files:** `main.js`, all 6 HTML pages (`?v=1.11.0`), `COLORS.md`, `README.md`, `llms.txt`, `DECISIONS.md`, `logs.md`. Tag `1.11.0`.
+- **What:** added pearl brow ridges over both lenses; two heather cheek vent slots per side; rear head hatch (pearl cylinder, heather rim ring, clay dot); heather collar trim band on the upper chest; ochre studs on the waist band; pearl back module with three tiny LEDs (ochre, sage, clay) and back vents moved below it; heather upper arm and forearm bands inside `armSD` (rotate and wave with the arm); heather thigh bands; clay heel guards; ochre boot side bolts.
+- **Verified:** 1180x760 screenshots front and rotated back (~150° via dispatched drag): new brows, cheek vents, collar trim, arm/thigh bands, waist studs, heel guards, back module LEDs and side bolts all visible; canvas 1456x950; no shader errors.
+- **Why:** user asked for more details on the robot.
