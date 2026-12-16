@@ -23,7 +23,7 @@ GitHub, LinkedIn, X, arXiv, Hugging Face, NIST, ISO and other references. No inb
 
 ## Controls in place
 
-* **Content Security Policy** (meta tag on all 7 pages, enforced in browsers):
+* **Content Security Policy** (meta tag on all 6 pages, enforced in browsers):
   `default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:;
   font-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests`
   `'unsafe-inline'` for styles is required by inline `style` attributes and the `<noscript>`
@@ -32,7 +32,7 @@ GitHub, LinkedIn, X, arXiv, Hugging Face, NIST, ISO and other references. No inb
 * **Zero third party runtime requests**: Fraunces and IBM Plex Mono (latin subsets) are self
   hosted as woff2 in `assets/fonts/`; no CDN, no analytics, no remote scripts. This also removes
   Google Fonts from the privacy boundary.
-* **External links**: every `target="_blank"` link carries `rel="noopener noreferrer"` (38 links).
+* **External links**: every `target="_blank"` link carries `rel="noopener noreferrer"` (33 links).
 * **No dangerous sinks**: `main.js` contains no `eval`, `new Function`, `innerHTML`, `outerHTML`,
   `insertAdjacentHTML`, `document.write`, `fetch`, `XMLHttpRequest`, `localStorage`,
   `sessionStorage`, `document.cookie` or `window.open`. Dynamic text is written with
@@ -56,8 +56,8 @@ GitHub, LinkedIn, X, arXiv, Hugging Face, NIST, ISO and other references. No inb
 | JS sink scan (`eval`, `innerHTML`, `document.write`, `fetch`, XHR, storage, cookies, `window.open`) | None found |
 | Inline event handler scan in all HTML | None found |
 | Insecure `http://` href or src scan | None found |
-| `target="_blank"` without `noopener noreferrer` | None (all 38 links hardened) |
-| CSP present on every page | Yes (7 of 7), tested in Chrome with zero site violations |
+| `target="_blank"` without `noopener noreferrer` | None (all 33 links hardened) |
+| CSP present on every page | Yes (6 of 6), tested in Chrome with zero site violations |
 | Third party requests at runtime | Zero (font files served from `assets/fonts/`) |
 | Live headers `curl -sI https://gunjan00001.github.io/Portfolio_01/` | `Strict-Transport-Security: max-age=31556952`, `Content-Type: text/html; charset=utf-8`; HTTP to HTTPS 301 |
 | TLS verification (`curl` ssl_verify_result) | 0 (valid), scheme https |

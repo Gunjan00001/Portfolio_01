@@ -14,6 +14,7 @@ Name: Gunjan (also appears as Gunjan Pal)
 Education: third year engineering student, B.Tech, 6th semester
 Focus areas: Robotics · Machine Learning · Applied AI · Forward Deployed Engineering
 Experience: student projects only so far; no industry experience yet. Everything listed here is open source or academic/personal work.
+Portfolio site hero: C-01, a raymarched white and black 3D robot (raw WebGL GLSL shader) that follows the cursor with its head and camera eye, blinks, and waves on click.
 Status: open to internships (internships or early career roles in robotics, ML, applied AI or forward deployed engineering)
 
 Contact
@@ -25,8 +26,7 @@ Contact
 Leadership and clubs
 - Head of CICR (Creative and Innovation Cell in Robotics), the robotics club
 - Management Head of the Dronotics Club, the drones club
-- Student Council
-- JYC (JP Youth Club, Jaypee Youth Club), the management club of the college
+- Jaypee Youth Club, the management club of the college
 
 Hero line
 "Robotics / Machine Learning / AI / Forward Deployed"
@@ -39,7 +39,7 @@ My path runs through four lanes: robotics, machine learning, applied AI and forw
 
 Numbers shown on the site
 - Focus areas: 4 (robotics, ML, AI, FDE)
-- Public projects: 6 (five open source repos plus this portfolio)
+- Public projects: 5 (open source repos on GitHub)
 - Year of study: 3rd year, B.Tech, 6th semester
 
 Currently working on (rotating notes on the site)
@@ -98,13 +98,12 @@ Human skills
 - Adaptability: stays calm when requirements change
 - Time management: ships on schedule, flags risks early
 - Leadership: heads CICR and the Dronotics Club team
-- Event management: plans and runs events with Student Council and JYC
+- Event management: plans and runs events with Jaypee Youth Club
 
 Leadership and clubs
 - Head of CICR (Creative and Innovation Cell in Robotics), the robotics club
 - Management Head of the Dronotics Club, the drones club
-- Student Council
-- JYC (JP Youth Club, Jaypee Youth Club), the management club of the college
+- Jaypee Youth Club, the management club of the college
 
 ===============================================================================
 3. WHY YOU SHOULD HIRE ME
@@ -127,8 +126,7 @@ Accountability and responsibility are habits, not badges. I step up when somethi
 Leadership and clubs
 - Head of CICR: Creative and Innovation Cell in Robotics
 - Management Head, Dronotics Club: the drones club
-- Student Council: student leadership
-- JYC, JP Youth Club: Jaypee Youth Club, the college management club
+- Jaypee Youth Club: the college management club
 
 ===============================================================================
 4. PROJECTS
@@ -334,46 +332,6 @@ Further reading
 - The Little Book of Semaphores. Allen B. Downey, free book. https://greenteapress.com/wp/semaphores/
 - Linux kernel scheduler documentation. https://docs.kernel.org/scheduler/index.html
 
--------------------------------------------------------------------------------
-P.06 This Portfolio
-URL: https://gunjan00001.github.io/Portfolio_01/projects/portfolio.html
-Repo: https://github.com/Gunjan00001/Portfolio_01
-Tags: Web, Graphics
-
-In plain words: this website. No framework, no build step: a few hand written files and a small GPU program that renders the friendly robot at the top, which follows your cursor, blinks, and nods when you click.
-
-What this project is
-Most portfolios are assembled from a template. This one is written by hand: index.html, style.css and main.js. There is nothing to install and nothing to compile.
-The hero is a live 3D robot called C-01, drawn by a raw WebGL fragment shader on the GPU. One shader raymarches a signed distance field: a rounded head, a glossy visor, blinking emissive eyes that track your pointer, an antenna, a chest core, studio lights, soft shadows and ambient occlusion. Clicking makes it nod and sends an expanding ring; a small mono HUD shows the live yaw and pitch. On phones the robot peeks up from a low band under the controls.
-All JavaScript motion runs through one shared requestAnimationFrame scheduler. When nothing is animating, or the tab is hidden, the loop sleeps, so the page stays quiet on battery.
-
-How it works
-1. Draw with the GPU: a full screen quad runs one fragment raymarcher. The robot, its visor, eyes and accents are all signed distance shapes in GLSL, lit with a soft shadow and ambient occlusion. A bounding sphere early out keeps the cost low, and the shader only renders while the hero is on screen.
-2. Keep motion cheap: CSS only animates transform and opacity. Optics tracking and smoothing, card tilt, magnetic buttons, cursor ring, the typewriter line, ticker skew and the scroll progress hairline all ease inside the same loop.
-3. Make the text win: the robot sits in the right half on wide screens and peeks up from a low band on portrait screens, so animation never fights readability.
-4. Respect the reader: when the system asks for reduced motion, animations switch off and the shader draws one still frame. Touch devices get a static project spec block instead of hover overlays.
-
-Stack
-- HTML + CSS + vanilla JS: hand written site files
-- WebGL + GLSL: hero robot raymarcher
-- requestAnimationFrame scheduler: one loop for all JS motion
-- IntersectionObserver: reveals, counters, visibility pauses
-- Fraunces + IBM Plex Mono: display serif and lab notebook mono
-- GitHub Pages: free static hosting
-
-Highlights
-- Zero dependencies and no build step. Fonts are self hosted; zero third party requests at runtime.
-- One animation loop that sleeps when idle and cancels itself on hidden tabs.
-- Fallback ready: if WebGL fails, the hero becomes a soft CSS glow instead of breaking.
-- Open process: every edit is recorded in logs.md, and the repo carries its own rules, decisions and colour docs.
-- Every project has its own page with a plain language breakdown, stack, method and reading list.
-- Agent friendly: JSON-LD structured data, robots.txt open to AI crawlers, sitemap.xml, llms.txt and this full text file.
-
-References
-- WebGL Specification. Khronos Group. https://www.khronos.org/webgl/
-- Window.requestAnimationFrame. MDN Web Docs. https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame
-- Media Queries Level 5: prefers reduced motion. W3C. https://www.w3.org/TR/mediaqueries-5/#prefers-reduced-motion
-
 ===============================================================================
 5. SITE MAP
 ===============================================================================
@@ -383,7 +341,6 @@ References
 - https://gunjan00001.github.io/Portfolio_01/projects/schluesselbild.html
 - https://gunjan00001.github.io/Portfolio_01/projects/scene-change-3d.html
 - https://gunjan00001.github.io/Portfolio_01/projects/mini-os-kernel.html
-- https://gunjan00001.github.io/Portfolio_01/projects/portfolio.html
 - https://gunjan00001.github.io/Portfolio_01/llms.txt
 - https://gunjan00001.github.io/Portfolio_01/llms-full.txt
 - https://gunjan00001.github.io/Portfolio_01/sitemap.xml

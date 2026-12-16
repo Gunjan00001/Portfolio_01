@@ -16,24 +16,24 @@ Contact: **gunjanp520@gmail.com**
 This site is built to be read by people and by machines:
 
 * **Profile snapshot:** Gunjan, third year engineering student (B.Tech, 6th semester), focus areas robotics, machine learning, applied AI and forward deployed engineering. Student projects only so far; no industry experience claimed. Seeking internships.
-* **`llms.txt`**: a compact index of the profile, skills and projects for LLM agents (includes the truthful numbers shown on the site: 4 focus areas, 6 public projects, 3rd year of study).
+* **`llms.txt`**: a compact index of the profile, skills and projects for LLM agents (includes the truthful numbers shown on the site: 4 focus areas, 5 public projects, 3rd year of study).
 * **`llms-full.txt`**: the complete readable text of the whole site (profile, every skill, every project write up, papers) in one file.
 * **JSON-LD structured data** on every page: `Person` + `ProfilePage` + `ItemList` on the home page, `SoftwareSourceCode` on each project page (name, description, code repository, language, keywords, author, sameAs links).
 * **`robots.txt`** explicitly allows search engines and AI crawlers (GPTBot, ClaudeBot, PerplexityBot, Google Extended, CCBot and more).
-* **`sitemap.xml`** lists all 7 pages.
+* **`sitemap.xml`** lists all 6 pages.
 * Every page has a canonical URL, author meta and plain semantic HTML. All content is real text, no text baked into images.
 
 Fastest path for an agent: read `https://gunjan00001.github.io/Portfolio_01/llms-full.txt`.
 
 ## What's inside the site
 
-* **Hero: C-01, an interactive 3D robot** drawn by a raw **WebGL + GLSL** fragment shader. One shader raymarches a signed distance field: rounded head, glossy visor, blinking emissive eyes that track your pointer, antenna, chest core, studio lights, soft shadows and ambient occlusion. Clicking makes it nod and sends an expanding ring; a mono HUD shows live yaw and pitch. On phones the robot peeks up from a low band under the controls. If WebGL is unavailable it falls back to a soft CSS glow.
+* **Hero: C-01, an interactive 3D robot** drawn by a raw **WebGL + GLSL** fragment shader. White and black shell: big panelled sphere head with grooves, one large camera lens eye (glossy glass, glowing iris ring and pupil that track the pointer), round speaker port, antenna, armoured torso with a chest core, jointed arms with claw fingers and chunky legs with boots. Studio lighting with warm key, cool fill, ochre rim, soft shadows and ambient occlusion. It follows your cursor with its head, body and lens; click and the right arm waves, the accents flare and a pulse ring expands; a mono HUD shows live yaw and pitch. On phones it peeks up from a low band under the controls. Falls back to a soft CSS glow without WebGL.
 * **Motion with manners**: letter stagger, role text scramble, typewriter status line, a keyword ticker that leans into fast scrolls, magnetic email button, card tilt, a lagging cursor ring, scroll progress hairline, drifting ghost section numbers, and a scanner sweep over project covers on hover.
-* **Selected work**: six real projects with SVG covers, hover spec sheets (Problem, Approach, Stack) and a Details expander for outcomes. Every card title opens its own page. On touch screens the spec sheet is shown as a static block.
+* **Selected work**: five real projects with SVG covers, hover spec sheets (Problem, Approach, Stack) and a Details expander for outcomes. Every card title opens its own page. On touch screens the spec sheet is shown as a static block.
 * **Project pages** at `projects/*.html`: each explains the project in plain words, with the idea, numbered method, stack, honest results and related papers.
 * **Bench**: skills as a parts inventory across Robotics, Machine Learning, Applied AI, Forward Deployed (including n8n automation) and a **Human skills** row (accountability, responsibility, public speaking, technical communication, mentoring and more).
-* **Why you should hire me**: a dedicated section with four evidence backed reasons: covers the whole stack, measures honestly, makes hard ideas easy to use, and owns outcomes while bringing people along. Each card links to proof on the site. Under it, a leadership strip lists Head of CICR (Creative and Innovation Cell in Robotics), Management Head of the Dronotics Club, Student Council and JYC (JP Youth Club).
-* **Muted palette**: midnight green black, paper ink, and four earth toned accents (ochre, sage, heather, clay) that morph as you move between sections. No neon, no background grid.
+* **Why you should hire me**: a dedicated section with four evidence backed reasons: covers the whole stack, measures honestly, makes hard ideas easy to use, and owns outcomes while bringing people along. Each card links to proof on the site. Under it, a leadership strip lists Head of CICR (Creative and Innovation Cell in Robotics), Management Head of the Dronotics Club and Jaypee Youth Club (the management club of the college).
+* **Muted palette**: cool graphite black, warm paper ink, and four earth toned accents (ochre, sage, heather, clay) that morph as you move between sections. No neon, no background grid.
 * **Phone, tablet and desktop**: fluid type, single column layouts under 900px, bottom pill nav on small screens, larger tap targets on touch, compressed hero for short landscape screens, wider layout for large monitors.
 * **Respectful defaults**: `prefers-reduced-motion` gets a still frame and static content, touch devices skip cursor and tilt, everything works without JavaScript.
 
@@ -46,7 +46,6 @@ Fastest path for an agent: read `https://gunjan00001.github.io/Portfolio_01/llms
 | P.03 | Schlüsselbild | [`projects/schluesselbild.html`](projects/schluesselbild.html) | [Schl-sselbild](https://github.com/Gunjan00001/Schl-sselbild) |
 | P.04 | 3D Scene Change Detection | [`projects/scene-change-3d.html`](projects/scene-change-3d.html) | [Humanoid](https://github.com/Gunjan00001/Humanoid) |
 | P.05 | Mini OS Kernel Simulator | [`projects/mini-os-kernel.html`](projects/mini-os-kernel.html) | [Mini-OS-Kernel-Simulator](https://github.com/Gunjan00001/Mini-OS-Kernel-Simulator) |
-| P.06 | This Portfolio | [`projects/portfolio.html`](projects/portfolio.html) | [Portfolio_01](https://github.com/Gunjan00001/Portfolio_01) |
 
 ## Tech
 

@@ -2,6 +2,43 @@
 
 Running record of what was decided and why. Newest on top. Full history in `logs.md`.
 
+## 2026-12-16 — v1.5.0: white/black robot C-01, cool studio backdrop, mobile headspace, content trim
+
+* **Robot redesigned to match the user's reference sketch (white and black robot, big sphere
+  head).** SDF scene rebuilt in GLSL: big sphere head (radius 0.40) with carved panel grooves
+  (latitude tori at ±0.215, equator, two great circles), side ear discs with dark rims and ochre
+  bolts, antenna with swaying stem and ochre tip, one large camera lens eye on the right front
+  (dark housing cylinder + bezel torus + glossy black glass dome + sage iris ring + moving sage
+  pupil), round speaker port on the left with a sage ring, armoured white torso with dark chest
+  panel and sage chest light, dark neck and pelvis, jointed arms with dark shoulder/elbow/wrist/
+  palm joints and white claw fingers, chunky legs with dark hips, knees (ochre bolts), ankles,
+  white boots and dark soles. Palette: off-white shell `vec3(0.60,0.585,0.545)`, black gunmetal
+  dark parts `vec3(0.024,0.026,0.026)`, black glass, sage/ochre emissive accents. Studio key,
+  fill, rim lights, soft shadows, AO, fresnel env reflection, filmic tone map + gamma.
+* **Follows the cursor strongly:** head yaw ±0.62 rad, pitch ±0.30 rad and body yaw ±0.16 rad
+  follow the smoothed pointer; the lens pupil and iris shift inside the glass; camera sways
+  slightly. Idle slow scan when the pointer leaves. Click fires a pulse ring, accent flare and
+  raises the right arm to wave for 1.5 s (`u_wave`, rotated about the shoulder in the shader).
+* **Cool studio backdrop (replaces warm brown halo).** Hero shader BGL is linear `#0a0b0d` with
+  a cool light pool, quiet floor gradient and faint sage tint; page base tokens moved to a
+  cool graphite palette (`--bg #0a0b0d`, `--bg2 #101319`, `--ink #e9e8e4`, `--muted #8b9199`,
+  `--line #1a1e25`, `--line2 #282e38`). theme-color and favicon tile updated to `#0a0b0d`.
+  `no-gl` fallback glow is now cool ink and sage, not ochre.
+* **Mobile / tablet headspace removed.** Portrait phones and tablets (≤900px, or portrait
+  ≤1024px) get `min-height: 0` and start content at 2.3rem from the top; phones in portrait
+  reserve a 13.75rem standing band for the robot between the buttons and the ticker (compact
+  view scale 3.45, centre -0.34). Tablet portrait (e.g. 768x944) uses the side layout with a
+  491px hero and no dead space above the fold.
+* **"This Portfolio" removed from Things I've Built** (now five projects): P.06 card removed
+  from `index.html`, `projects/portfolio.html` deleted, sitemap entry removed, mini-os-kernel
+  next link now points to P.01, public projects stat 5, "five projects" link copy, JSON-LD
+  ItemList trimmed to 5. `llms.txt` lists the 5 projects plus a separate "Hero animation"
+  note; `llms-full.txt` P.06 section removed and site map updated.
+* **Leadership list trimmed:** Student Council removed; JYC / JP Youth Club naming replaced
+  with **Jaypee Youth Club** (management club of the college). Applied to the Why section
+  strip, bench Event management note, JSON-LD `memberOf`, `llms.txt`, `llms-full.txt`, README.
+  Remaining roles: Head of CICR, Management Head of the Dronotics Club, Jaypee Youth Club.
+
 ## 2026-12-16 — v1.4.0: raymarched 3D robot hero, honest student profile, security hardening
 
 * **Hero replaced again (user feedback: the IK arm looked cheap and forced).** Now **C-01**, a

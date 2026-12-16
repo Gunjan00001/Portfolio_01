@@ -1,6 +1,6 @@
 # Gunjan
 
-> Third year engineering student (B.Tech, 6th semester) working across robotics, machine learning, applied AI and forward deployed engineering. Builds public projects: low bit speech recognition, an XR privacy demo, 3D scene change detection, a Rust kernel simulator, and a hand written portfolio with a raymarched robot hero.
+> Third year engineering student (B.Tech, 6th semester) working across robotics, machine learning, applied AI and forward deployed engineering. Builds public projects: low bit speech recognition, an XR privacy demo, 3D scene change detection, and a Rust kernel simulator. Runs a hand written portfolio whose hero is C-01, a raymarched white and black robot that follows the cursor, with studio lighting and a wave on click.
 
 Site: https://gunjan00001.github.io/Portfolio_01/
 Language: en
@@ -27,12 +27,12 @@ I'm a third year engineering student who doesn't stop at a demo. I find out what
 - I measure honestly: my write ups publish the numbers that hurt (packed inference about 20x slower than FP32; 0.0000 on an external 3D scene change benchmark).
 - I make hard ideas easy to use: every project is explained in plain words, in talks and in demos.
 - I own outcomes and bring people along: accountability, responsibility, mentoring, customer empathy and public speaking.
-- I lead teams: Head of CICR (Creative and Innovation Cell in Robotics), Management Head of the Dronotics Club, with Student Council and JYC (JP Youth Club, the Jaypee Youth Club management club) experience.
+- I lead teams: Head of CICR (Creative and Innovation Cell in Robotics), Management Head of the Dronotics Club, and part of Jaypee Youth Club (the college management club).
 
 ## Numbers shown on the site
 
 - Focus areas: 4 (robotics, ML, AI, FDE)
-- Public projects: 6 (five open source repos plus this portfolio)
+- Public projects: 5 (open source repos on GitHub)
 - Year of study: 3rd year, B.Tech, 6th semester
 
 ## Projects
@@ -42,7 +42,10 @@ I'm a third year engineering student who doesn't stop at a demo. I find out what
 - [Schlüsselbild](https://gunjan00001.github.io/Portfolio_01/projects/schluesselbild.html): Encrypted pages that only reveal their secret through a Meta Quest 3 passthrough AR overlay. AES 256 GCM ciphertext printed as segmented QR codes; Unity and C# MVP, 111 EditMode tests. Code: https://github.com/Gunjan00001/Schl-sselbild
 - [3D Scene Change Detection](https://gunjan00001.github.io/Portfolio_01/projects/scene-change-3d.html): Two phone clips of one room go in; a labelled 3D list of what moved, appeared or vanished comes out. VGGT 1B, DINOv2 large, Qwen3 VL 32B. Code: https://github.com/Gunjan00001/Humanoid
 - [Mini OS Kernel Simulator](https://gunjan00001.github.io/Portfolio_01/projects/mini-os-kernel.html): A miniature OS kernel simulator in Rust: process management, CPU scheduling, memory and paging, synchronization, IPC, deadlock handling, driven from a colourised terminal UI. Code: https://github.com/Gunjan00001/Mini-OS-Kernel-Simulator
-- [This Portfolio](https://gunjan00001.github.io/Portfolio_01/projects/portfolio.html): Hand written HTML, CSS and vanilla JS with a raw WebGL GLSL hero: C-01, a raymarched 3D robot with tracking optics, blinking eyes, click nod and studio lighting. Zero dependencies. Code: https://github.com/Gunjan00001/Portfolio_01
+
+## Hero animation
+
+The home page hero is C-01, an interactive raymarched 3D robot drawn by a raw WebGL GLSL fragment shader: white and black shell, big panelled sphere head, one large camera lens eye with a glowing iris and pupil that track the pointer, a round speaker port, antenna, armoured torso and jointed arms and legs. Click it and the right arm waves, the accents flare, and a pulse ring expands. Code for the site: https://github.com/Gunjan00001/Portfolio_01
 
 ## Skills
 
@@ -64,8 +67,7 @@ Accountability, responsibility, taking ownership, public speaking, technical com
 ### Leadership and clubs
 - Head of CICR (Creative and Innovation Cell in Robotics), the robotics club
 - Management Head of the Dronotics Club, the drones club
-- Student Council
-- JYC (JP Youth Club, Jaypee Youth Club), the management club of the college
+- Jaypee Youth Club, the management club of the college
 
 ## Full text
 

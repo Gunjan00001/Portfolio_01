@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Gunjan · Robotics · ML · AI · Engineering Student</title>
   <meta name="description" content="Portfolio of Gunjan, third year engineering student: robotics, machine learning, applied AI and forward deployed engineering. Projects, how they work, and the research behind them.">
-  <meta name="theme-color" content="#0b0d0c">
+  <meta name="theme-color" content="#0a0b0d">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="author" content="Gunjan">
@@ -19,7 +19,7 @@
   <meta property="og:title" content="Gunjan · Robotics · ML · AI · Engineering Student">
   <meta property="og:description" content="Third year engineering student building robot arms, speech and vision models, and applied AI systems. Open to internships.">
   <meta property="og:type" content="website">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b0d0c'/%3E%3Cpath d='M6 36C18 36 20 22 30 26S44 44 58 28' fill='none' stroke='%23d4a15f' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230a0b0d'/%3E%3Cpath d='M6 36C18 36 20 22 30 26S44 44 58 28' fill='none' stroke='%23d4a15f' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
   <noscript><style>.reveal { opacity: 1 !important; transform: none !important; }</style></noscript>
   <script type="application/ld+json">
@@ -75,12 +75,6 @@
               "position": 5,
               "url": "https://gunjan00001.github.io/Portfolio_01/projects/mini-os-kernel.html",
               "name": "Mini OS Kernel Simulator"
-            },
-            {
-              "@type": "ListItem",
-              "position": 6,
-              "url": "https://gunjan00001.github.io/Portfolio_01/projects/portfolio.html",
-              "name": "This Portfolio"
             }
           ]
         }
@@ -164,13 +158,8 @@
         },
         {
           "@type": "Organization",
-          "name": "Student Council",
-          "description": "Student leadership"
-        },
-        {
-          "@type": "Organization",
-          "name": "JYC (JP Youth Club)",
-          "description": "Jaypee Youth Club, the college management club"
+          "name": "Jaypee Youth Club",
+          "description": "Management club of the college"
         }
       ]
     }
@@ -287,7 +276,7 @@
             </div>
             <div class="stat reveal" style="--c: var(--sage); --d:.12s">
               <dt class="mono">Public projects</dt>
-              <dd><span class="count" data-to="6" data-pad="2">00</span></dd>
+              <dd><span class="count" data-to="5" data-pad="2">00</span></dd>
               <p class="mono">open source on GitHub</p>
             </div>
             <div class="stat reveal" style="--c: var(--heather); --d:.19s">
@@ -526,52 +515,6 @@
             </article>
           </div>
 
-          <!-- P.06 -->
-          <div class="project-cell reveal" style="--d:.08s">
-            <article class="project" data-tilt style="--c: var(--ochre)">
-              <div class="project-cover">
-                <span class="project-index mono">P.06</span>
-                <svg viewBox="0 0 400 250" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M40 150 H360" opacity=".45"/>
-                  <path d="M40 150 L74 150 L88 118 L104 172 L120 96 L136 150 L180 150 L192 132 L204 150 L236 150 L250 128 L262 150 L300 150 L314 140 L326 150 H360"/>
-                  <circle cx="120" cy="96" r="10" opacity=".45"/>
-                  <circle cx="96" cy="176" r="3" fill="currentColor"/>
-                  <circle cx="262" cy="128" r="3" fill="currentColor"/>
-                  <rect x="120" y="186" width="30" height="24" rx="3"/>
-                  <rect x="170" y="194" width="26" height="32" rx="4"/>
-                  <rect x="210" y="188" width="28" height="30" rx="3"/>
-                  <circle cx="135" cy="210" r="2.5" fill="currentColor"/>
-                  <circle cx="183" cy="230" r="2.5" fill="currentColor"/>
-                  <circle cx="224" cy="220" r="2.5" fill="currentColor"/>
-                </svg>
-                <div class="project-spec">
-                  <dl>
-                    <div><dt class="mono">Problem</dt><dd>A portfolio that does not look templated, without janky scroll, heavy frameworks or a build step.</dd></div>
-                    <div><dt class="mono">Approach</dt><dd>Three hand written site files: HTML, CSS and vanilla JS. The hero is a raymarched 3D robot drawn by a raw WebGL fragment shader; every animation runs through one requestAnimationFrame scheduler that sleeps when idle.</dd></div>
-                    <div><dt class="mono">Stack</dt><dd class="mono">HTML · CSS · JavaScript · WebGL / GLSL</dd></div>
-                  </dl>
-                </div>
-              </div>
-              <div class="project-body">
-                <p class="project-tag mono">Web · Graphics</p>
-                <h3 class="project-title"><a href="projects/portfolio.html">This Portfolio</a></h3>
-                <p class="project-sum">The site you're reading: a hand written raymarched robot, no framework, no build step.</p>
-                <button class="project-toggle mono" type="button" aria-expanded="false">Details <span aria-hidden="true">+</span></button>
-              </div>
-              <div class="project-more">
-                <div>
-                  <div class="more-pad">
-                    <p class="more-outcome">Zero dependencies and no build step. The shader only renders while the hero is on screen, the rAF loop stops on hidden tabs, and the whole thing degrades cleanly under prefers reduced motion. Every project gets its own written breakdown, and the repo carries its own rules, colour tokens, decision log and change log.</p>
-                    <ul class="chips mono">
-                      <li>WebGL</li><li>GLSL</li><li>Vanilla JS</li><li>CSS</li><li>Zero dependencies</li>
-                    </ul>
-                    <p class="more-links mono"><a href="projects/portfolio.html">Full breakdown →</a><a href="https://github.com/Gunjan00001/Portfolio_01" target="_blank" rel="noopener noreferrer">GitHub ↗</a></p>
-                  </div>
-                </div>
-              </div>
-            </article>
-          </div>
-
         </div>
       </div>
     </section>
@@ -650,7 +593,7 @@
               <li><span class="skill">Adaptability</span><i class="leader" aria-hidden="true"></i><span class="note">stays calm when requirements change</span></li>
               <li><span class="skill">Time management</span><i class="leader" aria-hidden="true"></i><span class="note">ships on schedule, flags risk early</span></li>
               <li><span class="skill">Leadership</span><i class="leader" aria-hidden="true"></i><span class="note">heads CICR and the Dronotics Club team</span></li>
-              <li><span class="skill">Event management</span><i class="leader" aria-hidden="true"></i><span class="note">plans and runs events with Student Council and JYC</span></li>
+              <li><span class="skill">Event management</span><i class="leader" aria-hidden="true"></i><span class="note">plans and runs events with Jaypee Youth Club</span></li>
             </ul>
           </div>
         </div>
@@ -672,7 +615,7 @@
             <p class="why-num mono">01</p>
             <h3 class="why-title">I cover the whole stack</h3>
             <p class="why-text">Hardware, models and deployment are one bench for me. I learn end to end: tuning a controller on real hardware, quantizing a speech model, sitting with the people who will use the tool to make it fit their day.</p>
-            <p class="why-link mono"><a href="#work">See the range in six projects →</a></p>
+            <p class="why-link mono"><a href="#work">See the range in five projects →</a></p>
           </article>
           <article class="why-card" style="--c: var(--sage)">
             <p class="why-num mono">02</p>
@@ -699,8 +642,7 @@
           <ul class="role-list">
             <li style="--c: var(--ochre)"><i class="role-dot" aria-hidden="true"></i><span class="role-name">Head of CICR</span><span class="role-note mono">Creative and Innovation Cell in Robotics</span></li>
             <li style="--c: var(--sage)"><i class="role-dot" aria-hidden="true"></i><span class="role-name">Management Head, Dronotics Club</span><span class="role-note mono">the drones club</span></li>
-            <li style="--c: var(--heather)"><i class="role-dot" aria-hidden="true"></i><span class="role-name">Student Council</span><span class="role-note mono">student leadership</span></li>
-            <li style="--c: var(--clay)"><i class="role-dot" aria-hidden="true"></i><span class="role-name">JYC · JP Youth Club</span><span class="role-note mono">Jaypee Youth Club, the college management club</span></li>
+            <li style="--c: var(--clay)"><i class="role-dot" aria-hidden="true"></i><span class="role-name">Jaypee Youth Club</span><span class="role-note mono">management club of the college</span></li>
           </ul>
         </div>
       </div>

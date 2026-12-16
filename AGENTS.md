@@ -106,11 +106,13 @@ No framework, no build step, no npm. Everything is `index.html` + `style.css` + 
 ## Verify before claiming done
 
 Open `index.html` directly (file://). Check: no console errors (ignore injected browser extension noise), hero
-robot C-01 (raymarched 3D, head tracks the pointer, eyes blink, HUD yaw/pitch changes, click
-nods and shows a pulse ring), role scramble, letter stagger, counters once-only, project tilt +
-expand, copy email toast, rail active state + accent morph (6 sections), no page background
-grid, reduced-motion, self hosted fonts load. Validate the JSON-LD blocks parse, `llms-full.txt`
-names every project, CSP causes no site violations, and re-run the checks in SECURITY.md.
+robot C-01 (raymarched 3D white and black robot, head, body and lens follow the pointer, HUD
+yaw/pitch changes, click waves the right arm, flares accents and shows a pulse ring), role
+scramble, letter stagger, counters once-only (04, 05, 03), project tilt + expand, copy email
+toast, rail active state + accent morph (6 sections), no page background grid, reduced-motion,
+self hosted fonts load, hero starts at the top on phones and tablets with no dead space.
+Validate the JSON-LD blocks parse, `llms-full.txt` names every project, CSP causes no site
+violations, and re-run the checks in SECURITY.md.
 
 Responsive matrix (no horizontal overflow, no clipped text, comfortable tap targets):
 320x568 · 375x812 · 768x1024 · 1024x768 · 1440x900 · 1920x1080 · 844x390 (short landscape).
