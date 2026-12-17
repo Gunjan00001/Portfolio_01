@@ -226,7 +226,7 @@
     vec2 map(vec3 p) {
       float t = u_time;
       vec3 q = p;
-      q.y -= 0.010 * sin(t * 1.1);
+      q.y -= 0.012 * sin(t * 1.1);
 
       // user orbit: full yaw, clamped pitch (around the robot centre)
       vec3 oq = q - vec3(0.0, 0.05, 0.0);
@@ -238,7 +238,7 @@
 
       // ---------------- body group (slight turn toward the pointer) ----------------
       vec3 bq = q - vec3(0.0, -0.25, 0.0);
-      bq.xz = rot(-u_look.x * 0.24) * bq.xz;
+      bq.xz = rot(-u_look.x * 0.24 + 0.018 * sin(t * 0.9)) * bq.xz;
       bq += vec3(0.0, -0.25, 0.0);
 
       float tShell = sdRoundBox(bq - vec3(0.0, -0.055, 0.0), vec3(0.145, 0.092, 0.085), 0.10);
@@ -273,12 +273,13 @@
       heatherD = min(heatherD, sdTorusZ(bqm - vec3(0.280, 0.028, 0.090), vec2(0.044, 0.009)));
       ochD = min(ochD, sdSphere(bqm - vec3(0.280, 0.028, 0.092), 0.017));
 
-      // arms (screen right arm waves on tap)
+      // arms: gentle idle sway (both breathe), screen right arm waves on tap
+      float idleArm = 0.030 * sin(t * 1.25);
       float aS, aD, aH;
-      armSD(bq, 0.0, aS, aD, aH);
+      armSD(bq, idleArm, aS, aD, aH);
       shellD = min(shellD, aS); darkD = min(darkD, aD); heatherD = min(heatherD, aH);
       vec3 lq = bq; lq.x = -lq.x;
-      armSD(lq, u_wave, aS, aD, aH);
+      armSD(lq, u_wave + idleArm, aS, aD, aH);
       shellD = min(shellD, aS); darkD = min(darkD, aD); heatherD = min(heatherD, aH);
 
       // ---------------- legs (mirrored, stand still in robot space) ----------------
@@ -298,8 +299,9 @@
       ochD = min(ochD, sdSphere(lg - vec3(0.155, -0.49, 0.114), 0.018));
       heatherD = min(heatherD, sdTorusY(lg - vec3(0.165, -0.692, 0.005), vec2(0.052, 0.010)));
       clayD = min(clayD, sdRoundBox(lg - vec3(0.17, -0.80, 0.168), vec3(0.058, 0.022, 0.018), 0.028));
-      // thigh band (heather), heel guard (clay), boot side bolt (ochre)
+      // thigh band (heather), hip ring (heather), heel guard (clay), boot side bolt (ochre)
       heatherD = min(heatherD, sdTorusY(lg - vec3(0.150, -0.36, 0.0), vec2(0.071, 0.010)));
+      heatherD = min(heatherD, sdTorusY(lg - vec3(0.155, -0.318, 0.0), vec2(0.079, 0.009)));
       clayD = min(clayD, sdRoundBox(lg - vec3(0.17, -0.81, -0.132), vec3(0.058, 0.032, 0.012), 0.024));
       ochD = min(ochD, sdSphere(lg - vec3(0.303, -0.795, 0.075), 0.019));
 
@@ -310,6 +312,7 @@
       pitch += -0.12 * sin(min(u_click, 1.2) * 9.0) * exp(-u_click * 3.5);
       hq.xz = rot(yaw) * hq.xz;
       hq.yz = rot(pitch) * hq.yz;
+      hq.xy = rot(u_look.x * 0.10) * hq.xy; // curious head tilt toward the pointer
       vec3 h = hq + vec3(0.0, 0.16, 0.0) - vec3(0.0, 0.54, 0.0);
 
       float head = length(h) - 0.40;
@@ -453,9 +456,9 @@
       vec3 col;
 
       if (id > 3.5 && id < 4.5) {
-        col = SAGE * 2.1;
+        col = SAGE * (2.08 + 0.12 * sin(u_time * 1.6));
       } else if (id > 4.5 && id < 5.5) {
-        col = OCH * 1.45;
+        col = OCH * (1.40 + 0.20 * sin(u_time * 2.0));
       } else if (id > 5.5 && id < 6.5) {
         col = SAGE * 0.80;
       } else {

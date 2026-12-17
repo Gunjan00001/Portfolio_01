@@ -1,0 +1,240 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1320" width="1600" height="1320" role="img" aria-labelledby="title desc">
+  <title id="title">Gunjan Portfolio — system flow and architecture</title>
+  <desc id="desc">Flow diagram: visitors and AI agents reach GitHub Pages, static HTML/CSS/JS runs in the browser with a single rAF scheduler and a raymarched WebGL robot, and a release pipeline with security and agent layers keeps everything in sync.</desc>
+  <defs>
+    <style>
+      text { font-family: "IBM Plex Mono", ui-monospace, Consolas, monospace; fill: #e9e8e4; }
+      .t  { font-size: 13px; }
+      .s  { font-size: 11px; fill: #9aa1ab; }
+      .h  { font-size: 15px; font-weight: 700; letter-spacing: .3px; }
+      .ht { font-size: 22px; font-weight: 700; letter-spacing: .5px; }
+      .box { fill: #101319; stroke: #282e38; stroke-width: 1.5; rx: 8; }
+      .chip { fill: #0c0f14; stroke: #282e38; stroke-width: 1; rx: 4; }
+      .flow { stroke: #8b9199; stroke-width: 2; fill: none; marker-end: url(#arr); }
+      .flow-o { stroke: #d4a15f; stroke-width: 2; fill: none; marker-end: url(#arr-o); }
+      .flow-s { stroke: #9cbd9f; stroke-width: 2; fill: none; marker-end: url(#arr-s); }
+      .flow-h { stroke: #b1a3c6; stroke-width: 2; fill: none; marker-end: url(#arr-h); }
+      .dash { stroke-dasharray: 6 5; }
+    </style>
+    <marker id="arr" markerWidth="9" markerHeight="9" refX="7" refY="3.2" orient="auto">
+      <path d="M0,0 L7,3.2 L0,6.4 Z" fill="#8b9199"/>
+    </marker>
+    <marker id="arr-o" markerWidth="9" markerHeight="9" refX="7" refY="3.2" orient="auto">
+      <path d="M0,0 L7,3.2 L0,6.4 Z" fill="#d4a15f"/>
+    </marker>
+    <marker id="arr-s" markerWidth="9" markerHeight="9" refX="7" refY="3.2" orient="auto">
+      <path d="M0,0 L7,3.2 L0,6.4 Z" fill="#9cbd9f"/>
+    </marker>
+    <marker id="arr-h" markerWidth="9" markerHeight="9" refX="7" refY="3.2" orient="auto">
+      <path d="M0,0 L7,3.2 L0,6.4 Z" fill="#b1a3c6"/>
+    </marker>
+  </defs>
+
+  <!-- backdrop -->
+  <rect width="1600" height="1320" fill="#0a0b0d"/>
+  <rect x="24" y="24" width="1552" height="1272" rx="14" fill="none" stroke="#1a1e25" stroke-width="1.5"/>
+
+  <!-- header -->
+  <text x="52" y="64" class="ht">GUNJAN PORTFOLIO · SYSTEM FLOW &amp; ARCHITECTURE</text>
+  <text x="52" y="88" class="s">static site on GitHub Pages · zero build step · zero third party runtime requests · docs/FLOW.md + docs/ARCHITECTURE.md</text>
+  <rect x="1370" y="44" width="180" height="30" rx="15" fill="#101319" stroke="#d4a15f" stroke-width="1.5"/>
+  <text x="1460" y="64" text-anchor="middle" class="t" style="fill:#d4a15f">v1.12.0 · main</text>
+
+  <!-- ============ ROW 1: clients -> github pages ============ -->
+  <rect x="40" y="112" width="330" height="190" class="box"/>
+  <rect x="40" y="112" width="6" height="190" rx="3" fill="#d4a15f"/>
+  <text x="64" y="140" class="h">Visitors &amp; agents</text>
+  <rect x="62" y="154" width="286" height="34" class="chip"/><text x="76" y="176" class="t">People on phone / tablet / desktop</text>
+  <rect x="62" y="196" width="286" height="34" class="chip"/><text x="76" y="218" class="t">AI recruiter agents (llms.txt, JSON-LD)</text>
+  <rect x="62" y="238" width="286" height="34" class="chip"/><text x="76" y="260" class="t">Search &amp; AI crawlers (robots, sitemap)</text>
+
+  <path d="M370,205 L418,205" class="flow"/>
+  <text x="394" y="196" text-anchor="middle" class="s">HTTPS</text>
+
+  <rect x="422" y="112" width="760" height="190" class="box"/>
+  <rect x="422" y="112" width="6" height="190" rx="3" fill="#9cbd9f"/>
+  <text x="448" y="140" class="h">GitHub Pages · static CDN (HTTPS + HSTS, main / root)</text>
+  <g class="t">
+    <rect x="448" y="154" width="210" height="34" class="chip"/><text x="460" y="176">index.html</text>
+    <rect x="668" y="154" width="220" height="34" class="chip"/><text x="680" y="176">projects/*.html (5 project pages)</text>
+    <rect x="898" y="154" width="258" height="34" class="chip"/><text x="910" y="176">style.css + assets/room.svg</text>
+    <rect x="448" y="196" width="220" height="34" class="chip"/><text x="460" y="218">main.js (rAF + GLSL hero)</text>
+    <rect x="678" y="196" width="238" height="34" class="chip"/><text x="690" y="218">assets/fonts/*.woff2 (self hosted)</text>
+    <rect x="926" y="196" width="230" height="34" class="chip"/><text x="938" y="218">robots / sitemap / llms / security</text>
+    <rect x="448" y="238" width="738" height="34" class="chip"/><text x="460" y="260">docs/ (architecture, flow, audit) · README · AGENTS · DECISIONS · COLORS · SECURITY · logs</text>
+  </g>
+
+  <path d="M1182,205 L1226,205" class="flow-h"/>
+
+  <!-- release pipeline -->
+  <rect x="1230" y="112" width="330" height="190" class="box"/>
+  <rect x="1230" y="112" width="6" height="190" rx="3" fill="#b1a3c6"/>
+  <text x="1254" y="140" class="h">Release &amp; maintenance</text>
+  <text x="1254" y="166" class="t">1  Edit content or code</text>
+  <text x="1254" y="188" class="t">2  Append entry to logs.md</text>
+  <text x="1254" y="210" class="t">3  Sync docs / llms / JSON-LD, bump ?v=</text>
+  <text x="1254" y="232" class="t">4  node --check + audit checks</text>
+  <text x="1254" y="254" class="t">5  commit · tag major.minor.bugs · push</text>
+  <text x="1254" y="276" class="t">6  Pages builds → verify live → done</text>
+  <path d="M1395,292 L1395,330" class="flow-h dash"/>
+
+  <!-- ============ ROW 2: browser runtime ============ -->
+  <rect x="40" y="326" width="1520" height="392" rx="10" fill="#0c0f14" stroke="#1a1e25" stroke-width="1.5"/>
+  <text x="64" y="352" class="s">BROWSER RUNTIME · static files, no server code, no cookies, no analytics</text>
+
+  <!-- CSS layer -->
+  <rect x="64" y="368" width="300" height="326" class="box"/>
+  <rect x="64" y="368" width="6" height="326" rx="3" fill="#9cbd9f"/>
+  <text x="86" y="394" class="h">HTML + CSS layer</text>
+  <text x="86" y="418" class="t">· semantic DOM, skip link, aria</text>
+  <text x="86" y="440" class="t">· CSP + referrer meta</text>
+  <text x="86" y="462" class="t">· self hosted fonts (@font-face)</text>
+  <text x="86" y="484" class="t">· CSS tokens: bg, ink, 4 accents</text>
+  <text x="86" y="506" class="t">· accent morph per section (@property)</text>
+  <text x="86" y="528" class="t">· room.svg backdrop + ::before scrim</text>
+  <text x="86" y="550" class="t">· compositor-only transitions</text>
+  <text x="86" y="572" class="t">· breakpoints 900 / 640 / 520 / 360</text>
+  <text x="86" y="594" class="t">· portrait hero trims dead space</text>
+  <text x="86" y="616" class="t">· prefers-reduced-motion gating</text>
+  <text x="86" y="638" class="t">· footer / contact / project pages</text>
+  <rect x="82" y="654" width="264" height="26" class="chip"/><text x="94" y="671" class="s">?v=1.12.0 cache busting on css + js</text>
+
+  <path d="M364,530 L392,530" class="flow"/>
+
+  <!-- JS scheduler -->
+  <rect x="396" y="368" width="430" height="326" class="box"/>
+  <rect x="396" y="368" width="6" height="326" rx="3" fill="#d4a15f"/>
+  <text x="418" y="394" class="h">main.js · boot + one rAF scheduler</text>
+  <rect x="416" y="408" width="390" height="44" class="chip"/>
+  <text x="428" y="426" class="t" style="fill:#d4a15f">wake() → frame(dt) → tasks[] → sleep when idle</text>
+  <text x="428" y="442" class="s">visibilitychange cancels the loop on hidden tabs</text>
+  <g class="t">
+    <text x="418" y="476">Tasks: cursor ring · tilt · magnet · counters</text>
+    <text x="418" y="498">       hero optics + orbit + inertia + HUD</text>
+    <text x="418" y="520">       ticker skew · progress · ghost numbers</text>
+    <text x="418" y="542">       typewriter line (pauses offscreen)</text>
+    <text x="418" y="564">Observers: reveal · counters · nav + accent</text>
+    <text x="418" y="586">           hero visibility (GL render gate)</text>
+    <text x="418" y="608">Events: pointermove (window) · drag &gt; 6px</text>
+    <text x="418" y="630">        tap &lt; 6px → wave + nod · anchors native</text>
+    <text x="418" y="652">        clipboard copy → toast · live clock</text>
+    <text x="418" y="674">Scramble roles · hero name letters · reveal</text>
+  </g>
+
+  <path d="M826,520 L870,520" class="flow-o"/>
+  <text x="848" y="510" text-anchor="middle" class="s">uniforms</text>
+
+  <!-- WebGL hero -->
+  <rect x="874" y="368" width="420" height="326" class="box"/>
+  <rect x="874" y="368" width="6" height="326" rx="3" fill="#d4a15f"/>
+  <text x="896" y="394" class="h">Hero C-01 · raw WebGL + GLSL robot</text>
+  <text x="896" y="418" class="t">u_look (pointer) · u_orbit (drag) · u_click</text>
+  <text x="896" y="440" class="t">u_wave (tap) · u_time · u_view (layout)</text>
+  <rect x="894" y="452" width="384" height="30" class="chip"/><text x="906" y="472" class="t">map(p): SDF — head + panel grooves, 2 lens eyes,</text>
+  <text x="906" y="496" class="t">torso, vent slots, back module, arms + claw,</text>
+  <text x="906" y="518" class="t">legs + boots, accents (white / pearl / heather /</text>
+  <text x="906" y="540" class="t">clay / ochre / sage), details; all mirrored</text>
+  <text x="896" y="572" class="t">raymarch 64 → normal → shadow 8 + AO 3</text>
+  <text x="896" y="594" class="t">key + fill + rim lights → filmic tone map → gamma</text>
+  <text x="896" y="616" class="t">premultiplied alpha → transparent canvas over</text>
+  <text x="896" y="638" class="t">CSS room.svg + scrim (no shader background)</text>
+  <text x="896" y="662" class="s">native baseline pixels (≤1.5 DPR, budget) · adaptive</text>
+  <text x="896" y="678" class="s">0.82×–1.12× · then 32 fps throttle · renders only onscreen</text>
+
+  <!-- interaction map -->
+  <rect x="1318" y="368" width="226" height="326" class="box"/>
+  <rect x="1318" y="368" width="6" height="326" rx="3" fill="#cd8a72"/>
+  <text x="1338" y="394" class="h">Interaction map</text>
+  <text x="1338" y="420" class="t">pointer → look:</text>
+  <text x="1338" y="440" class="s">head yaw / pitch / roll, body yaw,</text>
+  <text x="1338" y="456" class="s">pupils + iris rings, camera sway</text>
+  <text x="1338" y="482" class="t">drag &gt; 6 px → orbit:</text>
+  <text x="1338" y="502" class="s">full 360° yaw + pitch ±0.5,</text>
+  <text x="1338" y="518" class="s">inertia on release, capture</text>
+  <text x="1338" y="544" class="t">tap / click → nod + wave</text>
+  <text x="1338" y="564" class="s">right arm raised 1.5 s</text>
+  <text x="1338" y="590" class="t">links / buttons:</text>
+  <text x="1338" y="610" class="s">no capture under threshold →</text>
+  <text x="1338" y="626" class="s">native navigation works</text>
+  <text x="1338" y="652" class="t">scroll:</text>
+  <text x="1338" y="672" class="s">progress, ticker skew, numbers</text>
+
+  <path d="M916,694 L916,730" class="flow-o"/>
+  <text x="926" y="716" class="s">composited over backdrop</text>
+
+  <!-- ============ ROW 3: content journey ============ -->
+  <rect x="40" y="734" width="1520" height="186" class="box"/>
+  <rect x="40" y="734" width="6" height="186" rx="3" fill="#d4a15f"/>
+  <text x="64" y="760" class="h">Page flow · index.html (single page, section rail on desktop / pill on mobile)</text>
+  <g class="t">
+    <rect x="64" y="776" width="160" height="54" class="chip"/><text x="76" y="798">01 Signal</text><text x="76" y="816" class="s">hero C-01 + CTAs</text>
+    <path d="M226,803 L242,803" class="flow"/>
+    <rect x="246" y="776" width="170" height="54" class="chip"/><text x="258" y="798">Ticker strip</text><text x="258" y="816" class="s">marquee, skews on scroll</text>
+    <path d="M418,803 L434,803" class="flow"/>
+    <rect x="438" y="776" width="180" height="54" class="chip"/><text x="450" y="798">02 Bench notes</text><text x="450" y="816" class="s">bio · typist · stats 04/05/03</text>
+    <path d="M620,803 L636,803" class="flow"/>
+    <rect x="640" y="776" width="190" height="54" class="chip"/><text x="652" y="798">03 Things I've built</text><text x="652" y="816" class="s">5 cards → project pages</text>
+    <path d="M832,803 L848,803" class="flow"/>
+    <rect x="852" y="776" width="190" height="54" class="chip"/><text x="864" y="798">04 Bench</text><text x="864" y="816" class="s">hard skills + human skills</text>
+    <path d="M1044,803 L1060,803" class="flow"/>
+    <rect x="1064" y="776" width="180" height="54" class="chip"/><text x="1076" y="798">05 Why hire me</text><text x="1076" y="816" class="s">4 cards + leadership</text>
+    <path d="M1246,803 L1262,803" class="flow"/>
+    <rect x="1266" y="776" width="270" height="54" class="chip"/><text x="1278" y="798">06 Contact + footer</text><text x="1278" y="816" class="s">magnetic copy email · toast · clock</text>
+  </g>
+  <g class="t">
+    <rect x="64" y="846" width="760" height="54" class="chip"/>
+    <text x="78" y="868">Project page (x5):  plain-words lede → The idea → How it works (steps) → Stack →</text>
+    <text x="78" y="886">Results / status → Reading (real papers) → next / all projects · CSP + JSON-LD + shared css/js</text>
+    <rect x="840" y="846" width="696" height="54" class="chip"/>
+    <text x="854" y="868">Project card: hover spec sheet (Problem / Approach / Stack) · Details + expands outcome,</text>
+    <text x="854" y="886">chips, repo link · on touch / narrow screens the spec sheet is a static block · title → page</text>
+  </g>
+
+  <!-- ============ ROW 4: agent + security ============ -->
+  <rect x="40" y="940" width="750" height="332" class="box"/>
+  <rect x="40" y="940" width="6" height="332" rx="3" fill="#9cbd9f"/>
+  <text x="64" y="968" class="h">Agent &amp; SEO layer · readable without JavaScript</text>
+  <g class="t">
+    <text x="64" y="996">JSON-LD</text>
+    <text x="170" y="996" class="s">index: ProfilePage + WebSite + Person (knowsAbout, memberOf, sameAs, seeks) + ItemList (5)</text>
+    <text x="170" y="1014" class="s">projects: SoftwareSourceCode (repo, language, keywords, author)</text>
+    <text x="64" y="1040">Meta</text>
+    <text x="170" y="1040" class="s">title, description, canonical, OG, author, robots, CSP, referrer, theme-color, favicon</text>
+    <text x="64" y="1066">robots.txt</text>
+    <text x="170" y="1066" class="s">all crawlers allowed; explicit allows for GPTBot, ClaudeBot, PerplexityBot, CCBot…</text>
+    <text x="64" y="1092">sitemap.xml</text>
+    <text x="170" y="1092" class="s">6 URLs · lastmod · referenced from robots.txt</text>
+    <text x="64" y="1118">llms.txt</text>
+    <text x="170" y="1118" class="s">compact profile, status "open to product-driven work", skills, 5 projects, hero note</text>
+    <text x="64" y="1144">llms-full.txt</text>
+    <text x="170" y="1144" class="s">complete readable profile + every skill + Why + all 5 project write-ups + papers</text>
+    <text x="64" y="1170">Sync rule</text>
+    <text x="170" y="1170" class="s">AGENTS rule 14: content change → update JSON-LD, llms files, sitemap, robots</text>
+    <text x="64" y="1200" class="s">All facts are real HTML text (no text in images, no JS-only content); numbers: 4 focus areas,</text>
+    <text x="64" y="1218" class="s">5 public projects, 3rd year B.Tech (6th semester); no invented experience.</text>
+    <text x="64" y="1246" class="s">Resume link is the one remaining placeholder (aria-disabled) until the PDF is added.</text>
+  </g>
+
+  <rect x="812" y="940" width="748" height="332" class="box"/>
+  <rect x="812" y="940" width="6" height="332" rx="3" fill="#b1a3c6"/>
+  <text x="836" y="968" class="h">Security &amp; quality gates · documented in SECURITY.md + docs/</text>
+  <g class="t">
+    <rect x="836" y="982" width="340" height="30" class="chip"/><text x="848" y="1002">CSP meta: default-src 'none'; script-src 'self'</text>
+    <rect x="1186" y="982" width="350" height="30" class="chip"/><text x="1198" y="1002">referrer: strict-origin-when-cross-origin</text>
+    <rect x="836" y="1020" width="340" height="30" class="chip"/><text x="848" y="1040">zero third party requests (fonts self hosted)</text>
+    <rect x="1186" y="1020" width="350" height="30" class="chip"/><text x="1198" y="1040">33 target=_blank links: noopener noreferrer</text>
+    <rect x="836" y="1058" width="340" height="30" class="chip"/><text x="848" y="1078">no eval / innerHTML / fetch / cookies / storage</text>
+    <rect x="1186" y="1058" width="350" height="30" class="chip"/><text x="1198" y="1078">HTTPS + HSTS + HTTP→HTTPS 301 (Pages)</text>
+    <rect x="836" y="1096" width="340" height="30" class="chip"/><text x="848" y="1116">secret scan clean (tree + git history)</text>
+    <rect x="1186" y="1096" width="350" height="30" class="chip"/><text x="1198" y="1116">security.txt (RFC 9116) + SECURITY.md</text>
+    <rect x="836" y="1134" width="340" height="30" class="chip"/><text x="848" y="1154">no inline on* handlers · no http:// links</text>
+    <rect x="1186" y="1134" width="350" height="30" class="chip"/><text x="1198" y="1154">.nojekyll · canonical URLs · valid JSON-LD</text>
+    <rect x="836" y="1172" width="340" height="30" class="chip"/><text x="848" y="1192">docs append-only logs.md · tags major.minor.bugs</text>
+    <rect x="1186" y="1172" width="350" height="30" class="chip"/><text x="1198" y="1192">responsive matrix 320 → 1920 · reduced motion</text>
+    <text x="836" y="1234" class="s">Quality gate before every tag: node --check main.js · JSON-LD parse on all 6 pages · dash scan ·</text>
+    <text x="836" y="1252" class="s">secret + sink scan · overflow audit (6 pages × 6 widths) · live HTTP 200 check on Pages.</text>
+  </g>
+
+  <!-- footer note -->
+  <text x="1528" y="1288" text-anchor="end" class="s">See docs/ARCHITECTURE.md for the written architecture and docs/AUDIT-2026-12-18.md for the production readiness report.</text>
+</svg>

@@ -22,7 +22,7 @@ There is **no page background grid** (removed in v1.2.0). The background is flat
 |---|---|---|---|---|
 | Robotics / Hero / Work / Ochre pages | `--ochre` | `#d4a15f` | ≈ 8.3 : 1 | Hero robot antenna tip, ear / shoulder / knee bolts, boot side bolts, waist studs, chest core ring and back module LED (emissive), name dot, Work section, P.03 accents, nav default |
 | ML / About / Sage pages | `--sage` | `#9cbd9f` | ≈ 9.4 : 1 | Hero robot lens irises, pupils, chest light, forehead sensor dot, back module LED and smile (emissive), About section, doodle arrow, typist line, P.01 & P.04 accents, ML bench group |
-| AI / Bench / Heather pages | `--heather` | `#b1a3c6` | ≈ 8.2 : 1 | Hero robot lens bezel rings, collar ring, collar trim, chest and back vent slots, cheek vents, shoulder badge rings, forehead sensor ring, antenna base collar, arm bands, thigh bands, ankle rings and back hatch rim, Bench section accent, AI bench group, P.02 accent |
+| AI / Bench / Heather pages | `--heather` | `#b1a3c6` | ≈ 8.2 : 1 | Hero robot lens bezel rings, collar ring, collar trim, chest and back vent slots, cheek vents, shoulder badge rings, forehead sensor ring, antenna base collar, arm bands, thigh bands, hip rings, ankle rings and back hatch rim, Bench section accent, AI bench group, P.02 accent |
 | FDE / Contact / Clay pages | `--clay` | `#cd8a72` | ≈ 6.9 : 1 | Hero robot ear rings, waist band, boot soles, knee pads, toe caps, heel guards and back hatch dot, Contact accent, FDE bench group, P.05 accents |
 
 Derived at runtime (never hardcoded as hex):
@@ -45,7 +45,7 @@ Constants: `OCH = vec3(0.66, 0.36, 0.12)` (linear ochre), `SAGE = vec3(0.33, 0.5
 | Glow sage, id 4: lens iris rings, pupils, chest light, forehead sensor dot, back module LED | `SAGE * 2.1` | emissive |
 | Glow ochre, id 5: antenna tip, ear bolts, shoulder badge bolts, knee pad bolts, boot side bolts, waist studs, chest core ring, back module LED | `OCH * 1.45` | emissive |
 | Soft sage, id 6: centered smile | `SAGE * 0.80` | emissive |
-| Heather, id 7: lens bezel rings, collar ring, collar trim, chest and back vent slots, cheek vents, shoulder badge rings, forehead sensor ring, antenna base collar, arm bands, thigh bands, ankle rings, back hatch rim | `vec3(0.44, 0.37, 0.56)` | satin, spec power 46, spec 0.45, env 0.48 |
+| Heather, id 7: lens bezel rings, collar ring, collar trim, chest and back vent slots, cheek vents, shoulder badge rings, forehead sensor ring, antenna base collar, arm bands, thigh bands, hip rings, ankle rings, back hatch rim | `vec3(0.44, 0.37, 0.56)` | satin, spec power 46, spec 0.45, env 0.48 |
 | Clay, id 8: ear rings, waist band, boot soles, knee pads, toe caps, heel guards, back hatch dot | `vec3(0.60, 0.26, 0.18)` | satin, spec power 44, spec 0.40, env 0.42 |
 
 There is no click flare and no pulse ring (removed in v1.6.0). A tap only nods the head and waves

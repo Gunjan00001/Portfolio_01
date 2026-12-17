@@ -93,13 +93,15 @@ Before editing anything, read the project docs:
 | Doc | What it covers |
 |---|---|
 | [`AGENTS.md`](AGENTS.md) | Rules for contributors and agents: no neon, no dashes in visible copy, animation performance contract, project page structure, agent friendly rule, security baseline, logging rule |
+| [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Detailed architecture: file map, CSS layers, JS scheduler and tasks, hero shader pipeline, performance, accessibility, agent layer, release runbook, troubleshooting |
+| [`docs/FLOW.md`](docs/FLOW.md) + [`docs/flow.svg`](docs/flow.svg) | Flow diagram of the whole system (visitors, agents, CDN, browser runtime, WebGL hero, security, release pipeline) with Mermaid source |
+| [`docs/AUDIT-2026-12-18.md`](docs/AUDIT-2026-12-18.md) | Production readiness audit: every check run, results and non-blocking follow-ups |
 | [`SECURITY.md`](SECURITY.md) | Threat model, hardening controls, checks run and residual risks |
-| [`COLORS.md`](COLORS.md) | Palette tokens, accent roles, contrast numbers, hero shader colours |
+| [`COLORS.md`](COLORS.md) | Palette tokens, accent roles, contrast numbers, hero robot materials and scrim |
 | [`DECISIONS.md`](DECISIONS.md) | Why the stack, look and animation engine are what they are |
 | [`logs.md`](logs.md) | Append only record of every change made to this project |
-| [`SECURITY.md`](SECURITY.md) | Threat model, hardening controls and the security checks run on this site |
 
-**Every change gets an entry in `logs.md`.** Tags follow `major.minor.bugs` (e.g. `1.2.0`).
+**Every change gets an entry in `logs.md`.** Tags follow `major.minor.bugs` (e.g. `1.12.0`).
 
 ## Performance notes
 

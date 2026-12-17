@@ -2,6 +2,28 @@
 
 Running record of what was decided and why. Newest on top. Full history in `logs.md`.
 
+## 2026-12-18 — v1.12.0: production audit, detailed docs + flow diagram, robot life pass
+
+* **Production readiness audit** run across all six pages and the live site, written up in
+  `docs/AUDIT-2026-12-18.md`. One gap found and fixed: the five project pages lacked
+  `og:title` and `og:description` (added from each page's `<title>` and description). Everything
+  else passed: metadata, JSON-LD on 6/6, CSP 6/6, 36/36 responsive overflow checks clean,
+  interactions verified (CTA anchors, Details toggle, copy toast, hero tracking), zero third
+  party requests, no secrets or sinks, docs links resolve.
+* **Documentation:** new `docs/ARCHITECTURE.md` (detailed reference: repo map, CSS layers and
+  breakpoints, JS scheduler/task table, hero shader pipeline with uniforms, materials, quality
+  policy, interactions, accessibility, agent layer, security, QA + release runbook,
+  troubleshooting) and `docs/FLOW.md` + `docs/flow.svg` (full system flow diagram: visitors and
+  agents → GitHub Pages → browser runtime with CSS layer, rAF scheduler, WebGL robot pipeline,
+  interaction map → page/project journey → agent + security layers → release pipeline, plus a
+  Mermaid source mirror). README docs table refreshed (removed a duplicated SECURITY row, added
+  the new docs), AGENTS file map updated.
+* **Robot life pass:** added a curious head roll toward the pointer (`hq.xy = rot(look.x*0.10)`),
+  gentle idle sway of the torso and both arms (arm angles get `0.03*sin(1.25 t)` in `armSD`,
+  combined with the tap wave on the right arm), slightly deeper breathing bob, heather hip
+  rings, and soft time pulsing on the sage and ochre emissive accents.
+* **Release:** version query `?v=1.12.0` on `style.css` / `main.js` links across all six pages.
+
 ## 2026-12-17 — v1.11.0: second detail pass on the robot
 
 * **Head:** pearl brow ridges over both lenses, two heather cheek vent slots per side, and a

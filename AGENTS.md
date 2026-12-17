@@ -105,6 +105,9 @@ No framework, no build step, no npm. Everything is `index.html` + `style.css` + 
 | `llms.txt` · `llms-full.txt` | Compact + full plain text of the profile and projects for AI agents. |
 | `SECURITY.md` | Threat model, controls, checks run and residual risks. |
 | `.well-known/security.txt` | RFC 9116 disclosure contact (bump `Expires` yearly). |
+| `docs/ARCHITECTURE.md` | Detailed architecture reference for maintainers. |
+| `docs/FLOW.md` · `docs/flow.svg` | System flow diagram (rendered SVG + Mermaid source + explanations). |
+| `docs/AUDIT-2026-12-18.md` | Production readiness audit report. |
 
 ## Verify before claiming done
 
