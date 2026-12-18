@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CICR Inventory Hub · Gunjan</title>
+  <meta name="description" content="Full stack inventory and hardware allocation platform for the Creative and Innovation Cell in Robotics vault: live stock, reservations, approvals, Redis caching and queues, built with Vite, Express, Supabase and Redis.">
+  <meta name="theme-color" content="#0a0b0d">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="author" content="Gunjan">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://gunjan00001.github.io/Portfolio_01/projects/cicr-inventory.html">
+  <meta property="og:url" content="https://gunjan00001.github.io/Portfolio_01/projects/cicr-inventory.html">
+  <meta property="og:site_name" content="Gunjan">
+  <meta property="og:title" content="CICR Inventory Hub · Gunjan">
+  <meta property="og:description" content="Full stack inventory and hardware allocation platform for the Creative and Innovation Cell in Robotics vault: live stock, reservations, approvals, Redis caching and queues, built with Vite, Express, Supabase and Redis.">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="CICR Inventory Hub · Gunjan">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230a0b0d'/%3E%3Cpath d='M6 36C18 36 20 22 30 26S44 44 58 28' fill='none' stroke='%23d4a15f' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../style.css?v=1.14.0">
+  <noscript><style>.reveal { opacity: 1 !important; transform: none !important; }</style></noscript>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "CICR Inventory Hub",
+  "description": "Full stack inventory and hardware allocation platform for the CICR robotics vault: 54 item catalog, atomic SQL guards against double borrowing, institutional auth with approval queues, Redis sessions and API cache, BullMQ email queue, Three.js and CanvasFX frontend.",
+  "url": "https://gunjan00001.github.io/Portfolio_01/projects/cicr-inventory.html",
+  "codeRepository": "https://github.com/Gunjan00001/cicr_inventory",
+  "programmingLanguage": "TypeScript",
+  "keywords": "inventory management, full stack, Vite, Three.js, Node.js, Express, Supabase, PostgreSQL, Redis, BullMQ, JWT, RBAC, robotics club",
+  "author": {
+    "@type": "Person",
+    "@id": "https://gunjan00001.github.io/Portfolio_01/#person",
+    "name": "Gunjan",
+    "alternateName": "Gunjan Pal",
+    "url": "https://gunjan00001.github.io/Portfolio_01/"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://gunjan00001.github.io/Portfolio_01/#website",
+    "url": "https://gunjan00001.github.io/Portfolio_01/",
+    "name": "Gunjan Portfolio"
+  }
+}
+  </script>
+</head>
+<body data-accent="heather">
+
+  <div class="progress" aria-hidden="true"></div>
+  <div class="cursor" aria-hidden="true"><span class="cursor-dot"></span><span class="cursor-ring"></span></div>
+
+  <header class="proj-top mono">
+    <a href="../index.html">← Gunjan</a>
+    <span>P.05 / 06 · Web · Full Stack · Robotics Club</span>
+  </header>
+
+  <main class="proj-wrap">
+
+    <section class="proj-hero">
+      <p class="proj-kicker mono">Project P.05</p>
+      <h1 class="proj-title">CICR Inventory Hub</h1>
+      <p class="proj-lede">
+        In plain words: a robotics club owns hundreds of microcontrollers, sensors and actuators, and
+        people borrow them. This is the live system that tracks every part, reserves it, approves who
+        gets it, and stops the same board from being promised to two teams at once.
+      </p>
+      <div class="proj-actions mono">
+        <a class="proj-link" href="https://cicrinventory.vercel.app/" target="_blank" rel="noopener noreferrer">Live demo ↗</a>
+        <a class="proj-link" href="https://github.com/Gunjan00001/cicr_inventory" target="_blank" rel="noopener noreferrer">GitHub repo ↗</a>
+        <a class="proj-link ghost" href="../index.html#work">All projects</a>
+      </div>
+    </section>
+
+
+    <section class="proj-sec reveal">
+      <p class="proj-sec-label mono"><b>01</b> The idea</p>
+      <div>
+        <h2>What this project is</h2>
+        <div class="prose">
+          <p>The <strong>Creative and Innovation Cell in Robotics</strong> keeps a shared vault of hardware: microcontrollers, sensors, actuators and tools. Spreadsheets could not say who had what, what was free, or who approved a loan.</p>
+          <p><strong>CICR Inventory Hub</strong> is the club's official inventory and hardware allocation system. Members browse live stock counts, reserve components, request issues and return them; admins approve members and hardware requests from a control centre; every borrow and return is logged in a full transaction history.</p>
+          <p>It runs as a real deployed product: a Vite frontend on Vercel, an Express REST API on Render, Supabase PostgreSQL for persistence and Redis for sessions, queues and hot caches.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="proj-sec reveal">
+      <p class="proj-sec-label mono"><b>02</b> Method</p>
+      <div>
+        <h2>How it works</h2>
+        <ol class="steps">
+          <li>
+            <h3>Accounts, roles and approval queues</h3>
+            <p>Students register with an institutional @mail.jiit.ac.in address and enter a PENDING state until an admin approves them. Role based middleware separates students, admins and two locked master superadmins, and the backend refuses to start without a JWT secret.</p>
+          </li>
+          <li>
+            <h3>Catalog, reservations and hardware issue requests</h3>
+            <p>A 54 component robotics catalog with a 500 unit ceiling, live available quantity, borrow and return logging, audit logs, and multi tier queues for member approvals and hardware issue requests. Optimistic one click approvals remove cards instantly and happy path responses are de-duplicated by content hash.</p>
+          </li>
+          <li>
+            <h3>Concurrency guards that prevent double borrowing</h3>
+            <p>When two requests race for the same board, atomic SQL concurrency guards on available_quantity decide one winner. Borrowed credentials are pre filled read only so a request cannot claim someone else's identity, and sessions recover cleanly after a cold backend start.</p>
+          </li>
+          <li>
+            <h3>Speed, mail and the interface layer</h3>
+            <p>Redis handles sessions, read and write database splits, a 15 s backend memory cache and 30 s API response cache, plus BullMQ queues for transactional email through Nodemailer. The React free Vite frontend adds a Three.js vault view and CanvasFX themes, including a 60 FPS physics Sakura petals background, with light and heavy renders kept off the critical path.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="proj-sec reveal">
+      <p class="proj-sec-label mono"><b>03</b> Stack</p>
+      <div>
+        <h2>Tools that did the work</h2>
+        <ul class="bench-list">
+          <li><span class="skill">Vite + Three.js</span><i class="leader" aria-hidden="true"></i><span class="note">React free frontend, vault view, CanvasFX themes</span></li>
+          <li><span class="skill">Node.js / Express</span><i class="leader" aria-hidden="true"></i><span class="note">REST API, RBAC middleware, de-dup engine</span></li>
+          <li><span class="skill">Supabase PostgreSQL</span><i class="leader" aria-hidden="true"></i><span class="note">inventory, borrow records, audit logs, SQL migrations</span></li>
+          <li><span class="skill">Redis + BullMQ</span><i class="leader" aria-hidden="true"></i><span class="note">sessions, API cache, email queue</span></li>
+          <li><span class="skill">Nodemailer</span><i class="leader" aria-hidden="true"></i><span class="note">transactional email telemetry</span></li>
+          <li><span class="skill">JWT + RBAC</span><i class="leader" aria-hidden="true"></i><span class="note">auth, role gates, dual superadmin whitelist</span></li>
+          <li><span class="skill">Vercel + Render</span><i class="leader" aria-hidden="true"></i><span class="note">frontend and backend deployment</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="proj-sec reveal">
+      <p class="proj-sec-label mono"><b>04</b> Results</p>
+      <div>
+        <h2>Where it stands today</h2>
+        <ul class="facts">
+          <li><strong>v2.8.0 released</strong> and live at cicrinventory.vercel.app, with the API running as a Render web service.</li>
+          <li><strong>54 component catalog</strong> with a 500 unit limit, full borrow and return history and audit logs.</li>
+          <li><strong>Double borrowing stopped:</strong> atomic SQL concurrency guards on available_quantity plus request de-duplication and a submit lock.</li>
+          <li><strong>Hardened backend:</strong> refuses to start without JWT_SECRET, read and write database split, Redis session and API caches (30 s response cache, 15 s memory cache) and cold start session recovery.</li>
+          <li><strong>Institutional auth:</strong> student signup restricted to the college email domain, PENDING approval queue, RBAC middleware and two locked master superadmin accounts.</li>
+          <li><strong>Interface:</strong> 60 FPS CanvasFX Sakura engine, cinematic Avenger theme, kill switch friendly theme rules and optimistic one click approvals.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="proj-sec reveal">
+      <p class="proj-sec-label mono"><b>05</b> Reading</p>
+      <div>
+        <h2>Docs and references behind it</h2>
+        <ul class="papers">
+          <li><a href="https://supabase.com/docs" target="_blank" rel="noopener noreferrer"><span class="pt">Supabase documentation: Postgres, Auth, Row Level Security</span><span class="pm">Supabase<em>supabase.com ↗</em></span></a></li>
+          <li><a href="https://docs.bullmq.io/" target="_blank" rel="noopener noreferrer"><span class="pt">BullMQ documentation: Redis backed job queues</span><span class="pm">Taskforce.sh<em>docs.bullmq.io ↗</em></span></a></li>
+          <li><a href="https://threejs.org/docs/" target="_blank" rel="noopener noreferrer"><span class="pt">Three.js documentation: WebGL scenes and rendering</span><span class="pm">Three.js<em>threejs.org ↗</em></span></a></li>
+          <li><a href="https://cheatsheetseries.owasp.org/cheatsheets/JSON_Web_Token_for_Java_Cheat_Sheet.html" target="_blank" rel="noopener noreferrer"><span class="pt">OWASP JSON Web Token cheat sheet</span><span class="pm">OWASP Cheat Sheet Series<em>owasp.org ↗</em></span></a></li>
+          <li><a href="https://expressjs.com/" target="_blank" rel="noopener noreferrer"><span class="pt">Express documentation: web framework for Node.js</span><span class="pm">OpenJS Foundation<em>expressjs.com ↗</em></span></a></li>
+        </ul>
+      </div>
+    </section>
+
+
+    <nav class="proj-next mono" aria-label="Project navigation">
+      <a href="../index.html#work">← All projects</a>
+      <a class="next-title" href="amazon-ml-challenge.html">Next: Amazon ML Challenge 2026 →</a>
+    </nav>
+
+  </main>
+
+  <footer class="foot mono">
+    <span>© 2026 Gunjan</span>
+    <span class="foot-status">[ open to product-driven work ]</span>
+    <span>Local time <b id="clock">00:00:00</b></span>
+  </footer>
+
+  <script src="../main.js?v=1.14.0" defer></script>
+</body>
+</html>

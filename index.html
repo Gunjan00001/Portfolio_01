@@ -49,32 +49,38 @@
             {
               "@type": "ListItem",
               "position": 1,
-              "url": "https://gunjan00001.github.io/Portfolio_01/projects/asr-one-bit.html",
-              "name": "One Bit Wav2Vec2 Conformer ASR"
+              "url": "https://gunjan00001.github.io/Portfolio_01/projects/asr.html",
+              "name": "1 Bit Speech Recognition"
             },
             {
               "@type": "ListItem",
               "position": 2,
-              "url": "https://gunjan00001.github.io/Portfolio_01/projects/asr-one-bit-qwen.html",
-              "name": "One Bit Qwen ASR"
-            },
-            {
-              "@type": "ListItem",
-              "position": 3,
               "url": "https://gunjan00001.github.io/Portfolio_01/projects/schluesselbild.html",
               "name": "Schlüsselbild"
             },
             {
               "@type": "ListItem",
-              "position": 4,
+              "position": 3,
               "url": "https://gunjan00001.github.io/Portfolio_01/projects/scene-change-3d.html",
               "name": "3D Scene Change Detection"
             },
             {
               "@type": "ListItem",
-              "position": 5,
+              "position": 4,
               "url": "https://gunjan00001.github.io/Portfolio_01/projects/mini-os-kernel.html",
               "name": "Mini OS Kernel Simulator"
+            },
+            {
+              "@type": "ListItem",
+              "position": 5,
+              "url": "https://gunjan00001.github.io/Portfolio_01/projects/cicr-inventory.html",
+              "name": "CICR Inventory Hub"
+            },
+            {
+              "@type": "ListItem",
+              "position": 6,
+              "url": "https://gunjan00001.github.io/Portfolio_01/projects/amazon-ml-challenge.html",
+              "name": "Amazon ML Challenge 2026"
             }
           ]
         }
@@ -134,7 +140,15 @@
         "B.Tech Engineering",
         "Embedded systems",
         "Unity 3D",
-        "n8n automation"
+        "n8n automation",
+        "Next.js",
+        "Fastify",
+        "Supabase",
+        "Redis",
+        "gRPC",
+        "ONNX Runtime",
+        "Entity Resolution",
+        "MAVLink"
       ],
       "sameAs": [
         "https://github.com/Gunjan00001",
@@ -277,7 +291,7 @@
             </div>
             <div class="stat reveal" style="--c: var(--sage); --d:.12s">
               <dt class="mono">Public projects</dt>
-              <dd><span class="count" data-to="5" data-pad="2">00</span></dd>
+              <dd><span class="count" data-to="16" data-pad="2">00</span></dd>
               <p class="mono">open source on GitHub</p>
             </div>
             <div class="stat reveal" style="--c: var(--heather); --d:.19s">
@@ -294,9 +308,11 @@
     <section class="section work" id="work" data-accent="ochre">
       <div class="wrap">
         <header class="sec-head reveal" data-num="03">
-          <p class="sec-label mono"><b>03</b> / Selected work</p>
+          <p class="sec-label mono"><b>03</b> / Public projects</p>
           <h2 class="sec-title">Things I've <em>built</em></h2>
         </header>
+
+        <p class="work-lede reveal">Six featured builds with full write ups below, then ten more public projects, every one open source on GitHub.</p>
 
         <div class="projects">
 
@@ -309,31 +325,32 @@
                   <path d="M44 125 H356" stroke-dasharray="3 6" opacity=".45"/>
                   <path d="M74 111 V139 M90 95 V155 M106 103 V147 M122 76 V174 M138 90 V160 M154 66 V184 M170 84 V166 M186 100 V150 M202 72 V178 M218 88 V162 M234 106 V144 M250 80 V170 M266 94 V156 M282 110 V140 M298 86 V164 M314 100 V150 M330 113 V137 M344 96 V154" stroke-width="2"/>
                   <rect x="146" y="56" width="60" height="138" rx="3" stroke-dasharray="5 4" opacity=".55"/>
+                  <rect x="226" y="86" width="56" height="86" rx="3" opacity=".45"/>
                   <path d="M150 214 H206" opacity=".4"/>
                   <circle cx="176" cy="214" r="3" fill="currentColor"/>
                 </svg>
                 <div class="project-spec">
                   <dl>
-                    <div><dt class="mono">Problem</dt><dd>The FP32 Wav2Vec2 Conformer reference sits at 1.93% WER on test clean but carries 2.37 GB of weights, far too heavy for edge deployment.</dd></div>
-                    <div><dt class="mono">Approach</dt><dd>Packed weights to 2 bit and near binary schemes, ran ablations across FFN and attention blocks, and froze three operating points with a full model card.</dd></div>
-                    <div><dt class="mono">Stack</dt><dd class="mono">PyTorch · Wav2Vec2 Conformer · 2 bit packing · CTC</dd></div>
+                    <div><dt class="mono">Problem</dt><dd>Speech models are accurate but heavy. Can near binary or very low bit weights keep them usable on edge hardware without hiding the accuracy cost?</dd></div>
+                    <div><dt class="mono">Approach</dt><dd>Two approaches in one project: Wav2Vec2 Conformer compressed into 2 bit and sub 1 GB packs with a full ablation log, and Qwen3 ASR streaming baselines locked behind stage gates before BitLinear and QAT.</dd></div>
+                    <div><dt class="mono">Stack</dt><dd class="mono">PyTorch · Wav2Vec2 Conformer · Qwen3 ASR · 2 bit packing · CTC · vLLM</dd></div>
                   </dl>
                 </div>
               </div>
               <div class="project-body">
                 <p class="project-tag mono">Machine Learning · Speech</p>
-                <h3 class="project-title"><a href="projects/asr-one-bit.html">One Bit Wav2Vec2 Conformer ASR</a></h3>
-                <p class="project-sum">Pushing a Wav2Vec2 Conformer speech recognizer toward near binary weights without losing the plot on word error rate.</p>
+                <h3 class="project-title"><a href="projects/asr.html">1 Bit Speech Recognition</a></h3>
+                <p class="project-sum">One research question, two paths: Wav2Vec2 Conformer for compressed deployable packs and Qwen3 ASR for near binary streaming on edge.</p>
                 <button class="project-toggle mono" type="button" aria-expanded="false">Details <span aria-hidden="true">+</span></button>
               </div>
               <div class="project-more">
                 <div>
                   <div class="more-pad">
-                    <p class="more-outcome">Three frozen points: FP32 at 1.93% WER / 2.37 GB · 2 bit FFN at 2.58% WER / 1.13 GB · compression winner at 2.74% WER below 1 GB (989 MB). The report is candid that packed inference runs ~20× slower than FP32, so no speedup is claimed. A live browser demo streams mic audio over a WebSocket into the real packed model with an incremental CTC decoder.</p>
+                    <p class="more-outcome">Wav2Vec2 path (v2.0.0): six deployable packs and a one command web app. FP32 1.93% WER at 2.37 GB; 2 bit FFN 2.58% at 1.13 GB (about 52% smaller); compression winner 2.74% below 1 GB (989 MB); robust v3 profile 2.42% streaming. Packed inference runs about 20× slower and no speedup is claimed. Qwen path: Stage 0 gate passed (v0.2.0), fp16 anchors locked at 2.24 clean / 4.61 other on 320 ms streaming, target +1.5 absolute, next is Stage 1 BitLinear and QAT. R2T2 is a benchmark bar only.</p>
                     <ul class="chips mono">
-                      <li>PyTorch</li><li>Wav2Vec2 Conformer</li><li>2 bit quantization</li><li>CTC decoder</li><li>WebSocket</li><li>AudioWorklet</li>
+                      <li>PyTorch</li><li>Wav2Vec2 Conformer</li><li>Qwen3 ASR</li><li>2 bit packing</li><li>CTC</li><li>vLLM</li><li>WebSocket</li>
                     </ul>
-                    <p class="more-links mono"><a href="projects/asr-one-bit.html">Full breakdown →</a><a href="https://github.com/Gunjan00001/ASR_1bit" target="_blank" rel="noopener noreferrer">GitHub ↗</a></p>
+                    <p class="more-links mono"><a href="projects/asr.html">Both approaches →</a><a href="https://github.com/Gunjan00001/ASR_1bit" target="_blank" rel="noopener noreferrer">Wav2Vec2 repo ↗</a><a href="https://github.com/Gunjan00001/ASR-1-bit-qwen-R2T2-approach" target="_blank" rel="noopener noreferrer">Qwen repo ↗</a></p>
                   </div>
                 </div>
               </div>
@@ -342,54 +359,9 @@
 
           <!-- P.02 -->
           <div class="project-cell reveal" style="--d:.08s">
-            <article class="project" data-tilt style="--c: var(--heather)">
-              <div class="project-cover">
-                <span class="project-index mono">P.02</span>
-                <svg viewBox="0 0 400 250" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect x="52" y="58" width="96" height="26" rx="2"/>
-                  <rect x="52" y="96" width="96" height="26" rx="2"/>
-                  <rect x="52" y="134" width="96" height="26" rx="2"/>
-                  <circle cx="68" cy="71" r="2.5" fill="currentColor"/>
-                  <circle cx="68" cy="109" r="2.5" fill="currentColor"/>
-                  <circle cx="68" cy="147" r="2.5" fill="currentColor"/>
-                  <path d="M148 71 C 190 71, 192 109, 222 109 M148 147 C 190 147, 192 109, 222 109 M148 109 H222" opacity=".8"/>
-                  <path d="M247 88 L268 109 L247 130 L226 109 Z"/>
-                  <path d="M268 109 C 296 109, 306 72, 332 62 M268 109 H340 M268 109 C 296 109, 306 148, 332 158"/>
-                  <circle cx="338" cy="60" r="4"/><circle cx="346" cy="109" r="4"/><circle cx="338" cy="160" r="4"/>
-                </svg>
-                <div class="project-spec">
-                  <dl>
-                    <div><dt class="mono">Problem</dt><dd>Streaming English ASR at R2T2 class quality on CPU or edge hardware, with near binary {−1, +1} weights instead of fp16.</dd></div>
-                    <div><dt class="mono">Approach</dt><dd>Built only on Qwen3 ASR (0.6B and 1.7B), staged behind eval gates: reproduce fp16 baselines, lock anchors, then BitLinear and QAT with a ternary fallback.</dd></div>
-                    <div><dt class="mono">Stack</dt><dd class="mono">Python · Qwen3 ASR · PyTorch · BitLinear / QAT · vLLM</dd></div>
-                  </dl>
-                </div>
-              </div>
-              <div class="project-body">
-                <p class="project-tag mono">Machine Learning · Speech</p>
-                <h3 class="project-title"><a href="projects/asr-one-bit-qwen.html">One Bit Qwen ASR</a></h3>
-                <p class="project-sum">Near binary streaming speech recognition built from Qwen3 ASR, gated stage by stage so each result stays honest.</p>
-                <button class="project-toggle mono" type="button" aria-expanded="false">Details <span aria-hidden="true">+</span></button>
-              </div>
-              <div class="project-more">
-                <div>
-                  <div class="more-pad">
-                    <p class="more-outcome">Stage 0 gate passed: fp16 baselines reproduced on a T4 and anchors locked (streaming 320 ms: 2.24 clean / 4.61 other, target X = +1.5 absolute). Stage 1, BitLinear and QAT on the 0.6B model, is next. R2T2 is used as a benchmark bar only; no R2T2 code or weights are used.</p>
-                    <ul class="chips mono">
-                      <li>Python</li><li>Qwen3 ASR</li><li>BitLinear</li><li>QAT</li><li>Streaming ASR</li><li>Eval gates</li>
-                    </ul>
-                    <p class="more-links mono"><a href="projects/asr-one-bit-qwen.html">Full breakdown →</a><a href="https://github.com/Gunjan00001/ASR-1-bit-qwen-R2T2-approach" target="_blank" rel="noopener noreferrer">GitHub ↗</a></p>
-                  </div>
-                </div>
-              </div>
-            </article>
-          </div>
-
-          <!-- P.03 -->
-          <div class="project-cell reveal">
             <article class="project" data-tilt style="--c: var(--ochre)">
               <div class="project-cover">
-                <span class="project-index mono">P.03</span>
+                <span class="project-index mono">P.02</span>
                 <svg viewBox="0 0 400 250" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M70 62 H54 V78 M330 62 H346 V78 M70 190 H54 V174 M330 190 H346 V174" stroke-width="2"/>
                   <rect x="98" y="84" width="94" height="68" stroke-dasharray="5 4"/>
@@ -427,11 +399,11 @@
             </article>
           </div>
 
-          <!-- P.04 -->
-          <div class="project-cell reveal" style="--d:.08s">
+          <!-- P.03 -->
+          <div class="project-cell reveal">
             <article class="project" data-tilt style="--c: var(--sage)">
               <div class="project-cover">
-                <span class="project-index mono">P.04</span>
+                <span class="project-index mono">P.03</span>
                 <svg viewBox="0 0 400 250" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <rect x="46" y="58" width="118" height="122" rx="2"/>
                   <path d="M68 88 h74 M68 108 h56 M68 128 h64 M68 148 h40" opacity=".45" stroke-dasharray="3 5"/>
@@ -470,11 +442,11 @@
             </article>
           </div>
 
-          <!-- P.05 -->
-          <div class="project-cell reveal">
+          <!-- P.04 -->
+          <div class="project-cell reveal" style="--d:.08s">
             <article class="project" data-tilt style="--c: var(--clay)">
               <div class="project-cover">
-                <span class="project-index mono">P.05</span>
+                <span class="project-index mono">P.04</span>
                 <svg viewBox="0 0 400 250" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <rect x="54" y="54" width="292" height="138" rx="3"/>
                   <path d="M54 96 H346 M54 138 H346" opacity=".35"/>
@@ -516,6 +488,178 @@
             </article>
           </div>
 
+          <!-- P.05 -->
+          <div class="project-cell reveal">
+            <article class="project" data-tilt style="--c: var(--heather)">
+              <div class="project-cover">
+                <span class="project-index mono">P.05</span>
+                <svg viewBox="0 0 400 250" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M200 62 L278 104 V182 L200 224 L122 182 V104 Z"/>
+                  <path d="M122 104 L200 146 L278 104 M200 146 V224" opacity=".55"/>
+                  <rect x="52" y="70" width="46" height="32" rx="3"/>
+                  <rect x="60" y="112" width="46" height="32" rx="3" opacity=".55"/>
+                  <rect x="302" y="148" width="46" height="32" rx="3"/>
+                  <path d="M98 86 H122 M106 128 H122 M278 164 H302" stroke-dasharray="4 4" opacity=".7"/>
+                  <circle cx="200" cy="146" r="5" fill="currentColor"/>
+                  <path d="M168 210 L196 232 L244 190" opacity=".8"/>
+                </svg>
+                <div class="project-spec">
+                  <dl>
+                    <div><dt class="mono">Problem</dt><dd>A robotics club vault of microcontrollers, sensors and actuators needed live stock counts, reservations, borrow and return logging, and approvals without double borrowing.</dd></div>
+                    <div><dt class="mono">Approach</dt><dd>A full stack inventory platform: React free Vite frontend with Three.js and Canvas VFX engines, Node and Express REST API, Supabase PostgreSQL, Redis sessions, queues and API cache, JWT auth, RBAC and institutional email approval queues.</dd></div>
+                    <div><dt class="mono">Stack</dt><dd class="mono">Vite · Three.js · Node.js / Express · Supabase PostgreSQL · Redis · BullMQ</dd></div>
+                  </dl>
+                </div>
+              </div>
+              <div class="project-body">
+                <p class="project-tag mono">Web · Full Stack · Robotics Club</p>
+                <h3 class="project-title"><a href="projects/cicr-inventory.html">CICR Inventory Hub</a></h3>
+                <p class="project-sum">The official inventory and hardware allocation system for the Creative and Innovation Cell in Robotics vault, live on Vercel.</p>
+                <button class="project-toggle mono" type="button" aria-expanded="false">Details <span aria-hidden="true">+</span></button>
+              </div>
+              <div class="project-more">
+                <div>
+                  <div class="more-pad">
+                    <p class="more-outcome">Current release v2.8.0: a 54 item robotics catalog with 500 unit limits, atomic SQL guards that stop double borrowing, optimistic one click approvals, request de-duplication, tamper proof borrower prefill, cold start session recovery, institutional @mail.jiit.ac.in signup with admin approval, and a 60 FPS CanvasFX theme engine. Live at cicrinventory.vercel.app.</p>
+                    <ul class="chips mono">
+                      <li>Vite</li><li>Three.js</li><li>Node.js</li><li>Express</li><li>Supabase</li><li>Redis</li><li>BullMQ</li><li>JWT + RBAC</li>
+                    </ul>
+                    <p class="more-links mono"><a href="projects/cicr-inventory.html">Full breakdown →</a><a href="https://cicrinventory.vercel.app/" target="_blank" rel="noopener noreferrer">Live demo ↗</a><a href="https://github.com/Gunjan00001/cicr_inventory" target="_blank" rel="noopener noreferrer">GitHub ↗</a></p>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- P.06 -->
+          <div class="project-cell reveal" style="--d:.08s">
+            <article class="project" data-tilt style="--c: var(--ochre)">
+              <div class="project-cover">
+                <span class="project-index mono">P.06</span>
+                <svg viewBox="0 0 400 250" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="82" cy="76" r="7"/><circle cx="82" cy="112" r="7"/><circle cx="82" cy="150" r="7"/><circle cx="82" cy="186" r="7"/>
+                  <circle cx="200" cy="92" r="10"/><circle cx="200" cy="138" r="10" fill="currentColor"/><circle cx="200" cy="184" r="10"/>
+                  <circle cx="318" cy="74" r="7"/><circle cx="318" cy="124" r="7"/><circle cx="318" cy="170" r="7"/>
+                  <path d="M90 78 C 130 80, 150 88, 189 91 M90 114 C 130 116, 154 128, 188 136 M90 152 C 132 150, 158 140, 190 138"/>
+                  <path d="M90 186 C 140 186, 160 160, 190 142" opacity=".55" stroke-dasharray="4 5"/>
+                  <path d="M211 92 C 250 86, 270 80, 310 75 M211 138 C 252 134, 276 128, 310 125 M211 184 C 250 180, 280 172, 310 170"/>
+                  <path d="M300 206 L322 228 L360 186" stroke-width="2"/>
+                </svg>
+                <div class="project-spec">
+                  <dl>
+                    <div><dt class="mono">Problem</dt><dd>Match noisy business records from two sources to a deduplicated reference list, scored by macro F0.5 where precision matters most.</dd></div>
+                    <div><dt class="mono">Approach</dt><dd>An end to end matching pipeline: blocking and candidate generation, char 3 TF-IDF features with LightGBM, per country and singleton calibration, RapidFuzz signals and a validated calibrated test submission; rejected embedding features behind a gate.</dd></div>
+                    <div><dt class="mono">Stack</dt><dd class="mono">Python · LightGBM · scikit-learn · TF-IDF · RapidFuzz · pandas</dd></div>
+                  </dl>
+                </div>
+              </div>
+              <div class="project-body">
+                <p class="project-tag mono">Machine Learning · Entity Resolution</p>
+                <h3 class="project-title"><a href="projects/amazon-ml-challenge.html">Amazon ML Challenge 2026</a></h3>
+                <p class="project-sum">Business entity resolution at precision heavy macro F0.5: public leaderboard 0.811 and a 0.8577 held out local matcher.</p>
+                <button class="project-toggle mono" type="button" aria-expanded="false">Details <span aria-hidden="true">+</span></button>
+              </div>
+              <div class="project-more">
+                <div>
+                  <div class="more-pad">
+                    <p class="more-outcome">Status v2.0.0, pipeline shipped and submitted: public leaderboard macro F0.5 = 0.811; the adopted local matcher (char 3 TF-IDF plus per country and singleton calibration) reaches 0.8577 held out full candidate against a 0.8488 baseline, and a calibrated test submission passed the validator. Multilingual embeddings on a Colab T4 were tested and rejected by their gate. Full metrics in docs/RESULTS.md and handover notes.</p>
+                    <ul class="chips mono">
+                      <li>Python</li><li>LightGBM</li><li>scikit-learn</li><li>TF-IDF</li><li>RapidFuzz</li><li>Calibration</li><li>pandas</li>
+                    </ul>
+                    <p class="more-links mono"><a href="projects/amazon-ml-challenge.html">Full breakdown →</a><a href="https://github.com/Gunjan00001/amazon-hackathon" target="_blank" rel="noopener noreferrer">GitHub ↗</a></p>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+        </div>
+
+        <div class="more-head reveal">
+          <p class="sec-label mono"><b>+</b> / More public projects</p>
+          <p class="more-note mono">Ten more open source builds, each with what it does and the stack behind it.</p>
+        </div>
+
+        <div class="more-grid reveal">
+          <article class="more-card" style="--c: var(--heather)">
+            <p class="more-top mono"><span>P.07</span><span>Web · Cloud</span></p>
+            <h3 class="more-title">Cloud Student Attendance System</h3>
+            <p class="more-result">A cloud hosted attendance register for one institution: admins manage users, courses and enrollments, teachers take present or absent roll call, students view their own attendance. Every write goes to a Supabase Postgres primary while read heavy lists and reports are served from a streaming read replica.</p>
+            <ul class="chips mono"><li>Next.js 15</li><li>Auth.js v5</li><li>Drizzle ORM</li><li>Tailwind CSS 4</li><li>Supabase</li><li>Docker</li></ul>
+            <p class="more-link mono"><a href="https://github.com/Gunjan00001/Cloud-Based-Student-Attendance-Management-System" target="_blank" rel="noopener noreferrer">GitHub ↗</a></p>
+          </article>
+
+          <article class="more-card" style="--c: var(--clay)">
+            <p class="more-top mono"><span>P.08</span><span>Systems · C++17</span></p>
+            <h3 class="more-title">Mini Linux Shell with Process Manager</h3>
+            <p class="more-result">A teaching grade Linux shell in C++17 that implements the mechanisms itself: fork, execvp, waitpid, pipes, dup2 redirection, terminal job control with process groups, SIGCHLD reaping through a self pipe, and a /proc process monitor with sampled CPU, virtual and resident memory. CI, ctest and a pty smoke test ship with it; latest tag v1.1.2.</p>
+            <ul class="chips mono"><li>C++17</li><li>POSIX syscalls</li><li>Linux /proc</li><li>CMake</li><li>GitHub Actions CI</li></ul>
+            <p class="more-link mono"><a href="https://github.com/Gunjan00001/Mini-Linux-Shell-with-Process-Manager" target="_blank" rel="noopener noreferrer">GitHub ↗</a></p>
+          </article>
+
+          <article class="more-card" style="--c: var(--sage)">
+            <p class="more-top mono"><span>P.09</span><span>Web · Fintech</span></p>
+            <h3 class="more-title">Market Watch</h3>
+            <p class="more-result">A read only NSE and BSE market data dashboard: live prices stream end to end from Angel One Smart Stream through a Fastify backend and WebSocket to the browser, with full universe search, per user watchlists, historical candles and a small investing library. TypeScript monorepo with a Next.js 15 and React 19 frontend on Vercel and a Fastify 5 backend on Render, Redis and PostgreSQL optional.</p>
+            <ul class="chips mono"><li>TypeScript</li><li>Next.js 15</li><li>Fastify 5</li><li>WebSocket</li><li>Redis</li><li>PostgreSQL</li></ul>
+            <p class="more-link mono"><a href="https://github.com/Gunjan00001/live-stock-dashboard" target="_blank" rel="noopener noreferrer">GitHub ↗</a></p>
+          </article>
+
+          <article class="more-card" style="--c: var(--ochre)">
+            <p class="more-top mono"><span>P.10</span><span>AI · IoT · Security</span></p>
+            <h3 class="more-title">RootsSecure: Edge and Cloud Sentinel</h3>
+            <p class="more-result">An end to end digital watchtower for NRI plot owners: an edge camera node (Arduino UNO Q with YOLO and OpenCV) turns field triggers into low latency JSON alerts over MQTT and HTTP, while a cloud backend keeps live feeds, incident timelines and algorithmic threat triage so owners abroad see what is happening on their land.</p>
+            <ul class="chips mono"><li>Python</li><li>FastAPI</li><li>YOLO / OpenCV</li><li>MQTT</li><li>Arduino UNO Q</li></ul>
+            <p class="more-link mono"><a href="https://github.com/Gunjan00001/Hackster_code" target="_blank" rel="noopener noreferrer">GitHub ↗</a></p>
+          </article>
+
+          <article class="more-card" style="--c: var(--heather)">
+            <p class="more-top mono"><span>P.11</span><span>Android · Edge AI</span></p>
+            <h3 class="more-title">RootsSecure: Android Command Center</h3>
+            <p class="more-result">A native Android command centre for the RootsSecure edge system: Jetpack Compose and MVVM screens sign in with JWT to the FastAPI backend, pull live alerts and telemetry from Arduino UNO Q camera nodes, and deliver instant notifications with visual proof and AI reasoning such as illegal earth moving detected for more than five frames.</p>
+            <ul class="chips mono"><li>Kotlin</li><li>Jetpack Compose</li><li>MVVM</li><li>JWT</li><li>FastAPI</li></ul>
+            <p class="more-link mono"><a href="https://github.com/Gunjan00001/hackster_app_code" target="_blank" rel="noopener noreferrer">GitHub ↗</a></p>
+          </article>
+
+          <article class="more-card" style="--c: var(--clay)">
+            <p class="more-top mono"><span>P.12</span><span>Edge AI · C++</span></p>
+            <h3 class="more-title">ClearSight Vision Engine</h3>
+            <p class="more-result">A real time C++17 inference pipeline for constrained edge hardware such as Raspberry Pi 4: it chains a PyTorch trained image restoration model with YOLOv8 detection through ONNX Runtime, exposes bounding boxes and confidences over gRPC, and benchmarks FP32 and INT8 quantization trade offs with an integration test.</p>
+            <ul class="chips mono"><li>C++17</li><li>ONNX Runtime</li><li>OpenCV 4</li><li>gRPC</li><li>YOLOv8</li><li>Raspberry Pi</li></ul>
+            <p class="more-link mono"><a href="https://github.com/Gunjan00001/ClearSight-Engine" target="_blank" rel="noopener noreferrer">GitHub ↗</a></p>
+          </article>
+
+          <article class="more-card" style="--c: var(--sage)">
+            <p class="more-top mono"><span>P.13</span><span>Computer Vision · Deep Learning</span></p>
+            <h3 class="more-title">OmniSight: All Weather Vision</h3>
+            <p class="more-result">Real time adverse weather image restoration for autonomous perception: OmniSight distils two specialized Restormer teachers (BDD100k and Cityscapes) into a lightweight U-Net with a composite loss, keeping YOLOv8 and ByteTrack detection reliable in rain, fog and low light, and adds weight space model blending with no inference overhead.</p>
+            <ul class="chips mono"><li>Python</li><li>PyTorch</li><li>Restormer</li><li>U-Net</li><li>YOLOv8</li><li>ByteTrack</li></ul>
+            <p class="more-link mono"><a href="https://github.com/Gunjan00001/Clear-Vision" target="_blank" rel="noopener noreferrer">GitHub ↗</a></p>
+          </article>
+
+          <article class="more-card" style="--c: var(--ochre)">
+            <p class="more-top mono"><span>P.14</span><span>Robotics · C++</span></p>
+            <h3 class="more-title">Multi Object Tracking Engine</h3>
+            <p class="more-result">A production grade C++17 ByteTrack implementation with Kalman filtering, Hungarian assignment and a gRPC interface for UAV and edge video: it handles occlusion and fast motion at 30+ FPS on CPU with no GPU, ships as a shared library libbytetrack.so, and has unit tests for Kalman, Hungarian, IoU and the tracker plus an FPS and ID switch benchmark.</p>
+            <ul class="chips mono"><li>C++17</li><li>ByteTrack</li><li>Kalman filter</li><li>Hungarian</li><li>OpenCV</li><li>gRPC</li><li>CMake</li></ul>
+            <p class="more-link mono"><a href="https://github.com/Gunjan00001/mot-tracker" target="_blank" rel="noopener noreferrer">GitHub ↗</a></p>
+          </article>
+
+          <article class="more-card" style="--c: var(--heather)">
+            <p class="more-top mono"><span>P.15</span><span>UAV · Computer Vision</span></p>
+            <h3 class="more-title">Aerial Perception</h3>
+            <p class="more-result">An end to end drone vision pipeline: a Raspberry Pi camera feed is processed with YOLOv8 to detect pedestrians, cars, buses and trucks from the air, each detection is geo located, and the result is sent to the flight controller over MAVLink or to a ground station in real time for aerial reconnaissance.</p>
+            <ul class="chips mono"><li>Python</li><li>YOLOv8</li><li>Raspberry Pi</li><li>MAVLink</li><li>OpenCV</li></ul>
+            <p class="more-link mono"><a href="https://github.com/Gunjan00001/aerial-perception" target="_blank" rel="noopener noreferrer">GitHub ↗</a></p>
+          </article>
+
+          <article class="more-card" style="--c: var(--clay)">
+            <p class="more-top mono"><span>P.16</span><span>ML · EdTech</span></p>
+            <h3 class="more-title">Course-O-Rama</h3>
+            <p class="more-result">An early machine learning project that recommends courses from what a learner needs, built as a compact web app: the starting point for the recommender side of my ML practice.</p>
+            <ul class="chips mono"><li>HTML</li><li>Machine Learning</li><li>Recommender</li></ul>
+            <p class="more-link mono"><a href="https://github.com/Gunjan00001/Course-O-Rama" target="_blank" rel="noopener noreferrer">GitHub ↗</a></p>
+          </article>
         </div>
       </div>
     </section>
@@ -616,7 +760,7 @@
             <p class="why-num mono">01</p>
             <h3 class="why-title">I cover the whole stack</h3>
             <p class="why-text">Hardware, models and deployment are one bench for me. I learn end to end: tuning a controller on real hardware, quantizing a speech model, sitting with the people who will use the tool to make it fit their day.</p>
-            <p class="why-link mono"><a href="#work">See the range in five projects →</a></p>
+            <p class="why-link mono"><a href="#work">See the range in sixteen projects →</a></p>
           </article>
           <article class="why-card" style="--c: var(--sage)">
             <p class="why-num mono">02</p>

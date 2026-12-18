@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1 Bit Speech Recognition · Gunjan</title>
+  <meta name="description" content="One research project, two approaches to near binary speech recognition: Wav2Vec2 Conformer compressed into 2 bit and sub 1 GB packs, and Qwen3 ASR streaming with stage gated BitLinear and QAT.">
+  <meta name="theme-color" content="#0a0b0d">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="author" content="Gunjan">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://gunjan00001.github.io/Portfolio_01/projects/asr.html">
+  <meta property="og:url" content="https://gunjan00001.github.io/Portfolio_01/projects/asr.html">
+  <meta property="og:site_name" content="Gunjan">
+  <meta property="og:title" content="1 Bit Speech Recognition · Gunjan">
+  <meta property="og:description" content="One research project, two approaches to near binary speech recognition: Wav2Vec2 Conformer compressed into 2 bit and sub 1 GB packs, and Qwen3 ASR streaming with stage gated BitLinear and QAT.">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="1 Bit Speech Recognition · Gunjan">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230a0b0d'/%3E%3Cpath d='M6 36C18 36 20 22 30 26S44 44 58 28' fill='none' stroke='%23d4a15f' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../style.css?v=1.14.0">
+  <noscript><style>.reveal { opacity: 1 !important; transform: none !important; }</style></noscript>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "1 Bit Speech Recognition",
+  "description": "Two approaches to low bit speech recognition: Wav2Vec2 Conformer packed to 2 bit and sub 1 GB weights (v2.0.0, six deployable packs, 2.58% WER at 1.13 GB) and Qwen3 ASR near binary streaming with stage gates (Stage 0 passed, anchors 2.24 / 4.61 WER at 320 ms).",
+  "url": "https://gunjan00001.github.io/Portfolio_01/projects/asr.html",
+  "codeRepository": "https://github.com/Gunjan00001/ASR_1bit",
+  "programmingLanguage": "Python",
+  "keywords": "speech recognition, 1 bit, 2 bit quantization, Wav2Vec2 Conformer, Qwen3 ASR, BitLinear, QAT, CTC decoding, streaming ASR, edge deployment, PyTorch",
+  "author": {
+    "@type": "Person",
+    "@id": "https://gunjan00001.github.io/Portfolio_01/#person",
+    "name": "Gunjan",
+    "alternateName": "Gunjan Pal",
+    "url": "https://gunjan00001.github.io/Portfolio_01/"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://gunjan00001.github.io/Portfolio_01/#website",
+    "url": "https://gunjan00001.github.io/Portfolio_01/",
+    "name": "Gunjan Portfolio"
+  },
+  "sameAs": [
+    "https://github.com/Gunjan00001/ASR_1bit",
+    "https://github.com/Gunjan00001/ASR-1-bit-qwen-R2T2-approach"
+  ]
+}
+  </script>
+</head>
+<body data-accent="sage">
+
+  <div class="progress" aria-hidden="true"></div>
+  <div class="cursor" aria-hidden="true"><span class="cursor-dot"></span><span class="cursor-ring"></span></div>
+
+  <header class="proj-top mono">
+    <a href="../index.html">← Gunjan</a>
+    <span>P.01 / 06 · Machine Learning · Speech</span>
+  </header>
+
+  <main class="proj-wrap">
+
+    <section class="proj-hero">
+      <p class="proj-kicker mono">Project P.01</p>
+      <h1 class="proj-title">1 Bit Speech Recognition</h1>
+      <p class="proj-lede">
+        In plain words: speech models are accurate but heavy. This project asks one question twice, with
+        two different model families: how small or how cheap can the weights get while the word error rate
+        stays honest and usable?
+      </p>
+      <div class="proj-actions mono">
+        <a class="proj-link" href="https://github.com/Gunjan00001/ASR_1bit" target="_blank" rel="noopener noreferrer">Wav2Vec2 repo ↗</a>
+        <a class="proj-link" href="https://github.com/Gunjan00001/ASR-1-bit-qwen-R2T2-approach" target="_blank" rel="noopener noreferrer">Qwen repo ↗</a>
+        <a class="proj-link ghost" href="../index.html#work">All projects</a>
+      </div>
+    </section>
+
+
+    <section class="proj-sec reveal">
+      <p class="proj-sec-label mono"><b>01</b> The idea</p>
+      <div>
+        <h2>One question, two approaches</h2>
+        <div class="prose">
+          <p>Speech recognition models turn audio into text, and the strong open models store hundreds of millions to billions of learned numbers. Those weights are the size bottleneck when you want speech recognition on a small device or an edge server.</p>
+          <p><strong>Approach A (Wav2Vec2 Conformer)</strong> asks how small an existing strong model can get: weights are packed to 2 bit and near binary levels, ablations are logged, and the best operating points ship as deployable packs with a working local web app.</p>
+          <p><strong>Approach B (Qwen3 ASR)</strong> asks how far a newer streaming model family can be pushed toward near binary <strong>{−1, +1}</strong> weights. It is run as a gated research program: baselines and anchors are locked first, and each next stage only starts after the previous gate passes with recorded numbers.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="proj-sec reveal">
+      <p class="proj-sec-label mono"><b>02</b> Method</p>
+      <div>
+        <h2>How both approaches work</h2>
+        <h3 class="approach-h">Approach A · Wav2Vec2 Conformer packed weight packs</h3>
+        <ol class="steps">
+          <li>
+            <h3>Reproduce the FP32 baseline</h3>
+            <p>1.93% WER on test clean with 2.37 GB of FP32 weights. Every later operating point is compared against this single reference.</p>
+          </li>
+          <li>
+            <h3>Pack weights to 2 bit and near binary codes</h3>
+            <p>Weights are quantised and stored in packed buffers; the runtime expands codes back to FP32 before the matrix multiply so the math stays simple and auditable. FFN blocks, attention blocks, per channel scaling and decoding options are ablated separately and logged.</p>
+          </li>
+          <li>
+            <h3>Freeze the winning operating points</h3>
+            <p>v2.0.0 ships six deployable weight packs (~6.5 GB total, stored with Git LFS, mirrored as GitHub release assets, SHA 256 verified against SHA256SUMS): clean default, robust v3 and v2 noise profiles, strategy A canonical and robust sub 1 GB profiles, and an optional FP32 reference.</p>
+          </li>
+          <li>
+            <h3>Ship a one command local app</h3>
+            <p>./start.sh creates the virtual environment, fetches missing weights from Git LFS or the release mirror, and starts a server with a simple transcription page (record, upload, live partials, final transcript, copy, download) plus the research streaming demo using an AudioWorklet, WebSocket and an incremental CTC decoder.</p>
+          </li>
+        </ol>
+        <h3 class="approach-h">Approach B · Qwen3 ASR near binary streaming</h3>
+        <ol class="steps">
+          <li>
+            <h3>Reproduce fp16 streaming baselines</h3>
+            <p>Qwen3 ASR 0.6B and 1.7B run on a T4 GPU with vLLM streaming. Stage 0 reproduces fp16 baselines and records streaming quality at 320 ms chunks.</p>
+          </li>
+          <li>
+            <h3>Lock anchors and pass the gate</h3>
+            <p>Anchors are frozen at 2.24 WER clean and 4.61 other, with a target of +1.5 absolute over fp16. Stage 0 gate <strong>passed</strong> in release v0.2.0.</p>
+          </li>
+          <li>
+            <h3>Stage 1: BitLinear and QAT</h3>
+            <p>Next stage swaps linear layers for BitLinear style layers and trains with quantization aware training so the model adapts to {-1, +1} weights with a ternary fallback. Stage work lands on per stage branches; main only advances when a gate passes.</p>
+          </li>
+          <li>
+            <h3>Keep the rules visible</h3>
+            <p>R2T2 is used only as a published quality bar; no R2T2 code or weights are used. The plan, stage results and eval anchors live in the repo docs.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="proj-sec reveal">
+      <p class="proj-sec-label mono"><b>03</b> Stack</p>
+      <div>
+        <h2>Tools that did the work</h2>
+        <ul class="bench-list">
+          <li><span class="skill">PyTorch</span><i class="leader" aria-hidden="true"></i><span class="note">training, packing, evaluation</span></li>
+          <li><span class="skill">Wav2Vec2 Conformer</span><i class="leader" aria-hidden="true"></i><span class="note">Approach A base model</span></li>
+          <li><span class="skill">Qwen3 ASR 0.6B / 1.7B</span><i class="leader" aria-hidden="true"></i><span class="note">Approach B base models (Apache 2.0)</span></li>
+          <li><span class="skill">2 bit &amp; near binary packing</span><i class="leader" aria-hidden="true"></i><span class="note">packed buffers, SHA 256 verified packs</span></li>
+          <li><span class="skill">CTC decoder + AudioWorklet + WebSocket</span><i class="leader" aria-hidden="true"></i><span class="note">browser streaming demo</span></li>
+          <li><span class="skill">vLLM + BitLinear / QAT</span><i class="leader" aria-hidden="true"></i><span class="note">Qwen streaming baselines, next stage training</span></li>
+          <li><span class="skill">Git LFS + release mirrors</span><i class="leader" aria-hidden="true"></i><span class="note">six deployable weight packs (~6.5 GB)</span></li>
+          <li><span class="skill">Cluster PBS scripts</span><i class="leader" aria-hidden="true"></i><span class="note">long GPU ablation and eval runs</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="proj-sec reveal">
+      <p class="proj-sec-label mono"><b>04</b> Results</p>
+      <div>
+        <h2>What came out of it</h2>
+        <ul class="facts">
+          <li><strong>Approach A v2.0.0 shipped:</strong> six deployable weight packs, a one command launcher and a local transcription web app with live partials.</li>
+          <li><strong>Size vs accuracy:</strong> FP32 1.93% WER at 2.37 GB · 2 bit FFN 2.58% WER at 1.13 GB (about 52% smaller) · compression winner 2.74% WER below 1 GB (989 MB, about 58% smaller).</li>
+          <li><strong>Noise robustness:</strong> recommended robust v3 profile (ffn2bit_robust_v3) reaches 2.345% dev clean and 2.423% full test clean streaming, equal to offline; a sub 1 GB robust profile reaches 2.80% full test clean fast.</li>
+          <li><strong>Honest caveat:</strong> packed inference is roughly 20× slower than FP32 because weights are unpacked at run time. No speedup is claimed; the runtime expands codes before the linear layer on purpose.</li>
+          <li><strong>Approach B Stage 0 passed (v0.2.0):</strong> fp16 baselines reproduced on a T4, anchors locked at 2.24 WER clean and 4.61 other on 320 ms streaming, goal set at +1.5 absolute. Stage 1 (BitLinear and QAT on 0.6B) is next; R2T2 code and weights are not used.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="proj-sec reveal">
+      <p class="proj-sec-label mono"><b>05</b> Reading</p>
+      <div>
+        <h2>Research both approaches build on</h2>
+        <ul class="papers">
+          <li><a href="https://arxiv.org/abs/2006.11477" target="_blank" rel="noopener noreferrer"><span class="pt">wav2vec 2.0: A Framework for Self Supervised Learning of Speech Representations</span><span class="pm">Baevski et al. · NeurIPS 2020<em>arXiv:2006.11477 ↗</em></span></a></li>
+          <li><a href="https://arxiv.org/abs/2005.08100" target="_blank" rel="noopener noreferrer"><span class="pt">Conformer: Convolution augmented Transformer for Speech Recognition</span><span class="pm">Gulati et al. · Interspeech 2020<em>arXiv:2005.08100 ↗</em></span></a></li>
+          <li><a href="https://www.cs.toronto.edu/~graves/icml_2006.pdf" target="_blank" rel="noopener noreferrer"><span class="pt">Connectionist Temporal Classification: Labelling Unsegmented Sequence Data with Recurrent Neural Networks</span><span class="pm">Graves et al. · ICML 2006<em>PDF ↗</em></span></a></li>
+          <li><a href="https://arxiv.org/abs/2103.13630" target="_blank" rel="noopener noreferrer"><span class="pt">A Survey of Quantization Methods for Efficient Neural Network Inference</span><span class="pm">Gholami et al. · 2021<em>arXiv:2103.13630 ↗</em></span></a></li>
+          <li><a href="https://arxiv.org/abs/2402.17764" target="_blank" rel="noopener noreferrer"><span class="pt">The Era of 1 bit LLMs: All Large Language Models are in 1.58 Bits</span><span class="pm">Ma et al. · 2024<em>arXiv:2402.17764 ↗</em></span></a></li>
+          <li><a href="https://arxiv.org/abs/2505.09388" target="_blank" rel="noopener noreferrer"><span class="pt">Qwen3 Technical Report</span><span class="pm">Qwen Team · 2025<em>arXiv:2505.09388 ↗</em></span></a></li>
+        </ul>
+      </div>
+    </section>
+
+
+    <nav class="proj-next mono" aria-label="Project navigation">
+      <a href="../index.html#work">← All projects</a>
+      <a class="next-title" href="schluesselbild.html">Next: Schlüsselbild →</a>
+    </nav>
+
+  </main>
+
+  <footer class="foot mono">
+    <span>© 2026 Gunjan</span>
+    <span class="foot-status">[ open to product-driven work ]</span>
+    <span>Local time <b id="clock">00:00:00</b></span>
+  </footer>
+
+  <script src="../main.js?v=1.14.0" defer></script>
+</body>
+</html>

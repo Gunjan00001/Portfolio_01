@@ -16,11 +16,11 @@ Contact: **gunjanp520@gmail.com**
 This site is built to be read by people and by machines:
 
 * **Profile snapshot:** Gunjan, third year engineering student (B.Tech, 6th semester), focus areas robotics, machine learning, applied AI and forward deployed engineering. Student projects only so far; no industry experience claimed. Open to product-driven work.
-* **`llms.txt`**: a compact index of the profile, skills and projects for LLM agents (includes the truthful numbers shown on the site: 4 focus areas, 5 public projects, 3rd year of study).
+* **`llms.txt`**: a compact index of the profile, skills and projects for LLM agents (includes the truthful numbers shown on the site: 4 focus areas, 16 public projects, 3rd year of study).
 * **`llms-full.txt`**: the complete readable text of the whole site (profile, every skill, every project write up, papers) in one file.
 * **JSON-LD structured data** on every page: `Person` + `ProfilePage` + `ItemList` on the home page, `SoftwareSourceCode` on each project page (name, description, code repository, language, keywords, author, sameAs links).
 * **`robots.txt`** explicitly allows search engines and AI crawlers (GPTBot, ClaudeBot, PerplexityBot, Google Extended, CCBot and more).
-* **`sitemap.xml`** lists all 6 pages.
+* **`sitemap.xml`** lists all 7 pages.
 * Every page has a canonical URL, author meta and plain semantic HTML. All content is real text, no text baked into images.
 
 Fastest path for an agent: read `https://gunjan00001.github.io/Portfolio_01/llms-full.txt`.
@@ -30,7 +30,7 @@ Fastest path for an agent: read `https://gunjan00001.github.io/Portfolio_01/llms
 * **Hero: C-01, an interactive 3D robot** standing in a sunset studio room (hand drawn vector backdrop in `assets/room.svg`: windows, city skyline, desk, red chair, teal sofa, rug, plants). The robot is a raymarched signed distance field drawn by a raw **WebGL + GLSL** shader on a transparent canvas: fully white ceramic shell with pearl grey joints, big panelled sphere head, two matching camera lens eyes (black glass with sage iris rings and pupils that follow the pointer), a small smile, antenna, armoured torso with a sage chest light, jointed arms with claw fingers and chunky legs with boots. Surface detail: brow ridges, cheek vents, chest and back vent slots, collar trim, a forehead sensor ring with a sage dot, shoulder badge rings with bolts, heather arm bands, thigh bands and ankle rings, clay knee pads, toe caps and heel guards, ochre boot side bolts and waist studs, and a back module with ochre, sage and clay LEDs plus a hatched rear head cap. It turns its head, body and eyes toward your cursor anywhere on the page; **drag it to orbit a full 360 degrees** (see the back, legs and head, with inertia) and **tap or click to make it nod and wave** its right arm. No flashy bloom bursts. On phones it stands in a band under the buttons. Falls back to a soft glow without WebGL.
 * **Sharp and smooth performance**: the hero canvas renders at a native sharp baseline (CSS pixels x device pixel ratio capped at 1.5, limited by a pixel budget of 1.5M desktop / 0.95M portrait), so it is never blurry. If frame time climbs, resolution only flexes between 0.82x and 1.12x of that baseline before falling back to ~32 fps; 64 march steps, 8 shadow steps, 3 AO taps, mirrored legs and ears halve the SDF work, renders only while on screen.
 * **Motion with manners**: letter stagger, role text scramble, typewriter status line, a keyword ticker that leans into fast scrolls, magnetic email button, card tilt, a lagging cursor ring, scroll progress hairline, drifting ghost section numbers, and a scanner sweep over project covers on hover.
-* **Selected work**: five real projects with SVG covers, hover spec sheets (Problem, Approach, Stack) and a Details expander for outcomes. Every card title opens its own page. On touch screens the spec sheet is shown as a static block.
+* **Selected work**: a catalogue of 16 public projects: six featured cards with SVG covers, hover spec sheets (Problem, Approach, Stack), Details expanders and full breakdown pages (including the merged 1 bit speech project with its Wav2Vec2 and Qwen approaches), plus a **More public projects** grid of ten compact entries, each with a result summary, stack chips and repo link. On touch screens the spec sheet is shown as a static block.
 * **Project pages** at `projects/*.html`: each explains the project in plain words, with the idea, numbered method, stack, honest results and related papers.
 * **Bench**: skills as a parts inventory across Robotics, Machine Learning, Applied AI, Forward Deployed (including n8n automation) and a **Human skills** row (accountability, responsibility, public speaking, technical communication, mentoring and more).
 * **Why you should hire me**: a dedicated section with four evidence backed reasons: covers the whole stack, measures honestly, makes hard ideas easy to use, and owns outcomes while bringing people along. Each card links to proof on the site. Under it, a leadership strip lists Head of CICR (Creative and Innovation Cell in Robotics), Management Head of the Dronotics Club and Jaypee Youth Club (the management club of the college).
@@ -41,13 +41,18 @@ Fastest path for an agent: read `https://gunjan00001.github.io/Portfolio_01/llms
 
 ## Projects
 
-| # | Project | Page | Repo |
+Sixteen public projects. Six featured builds have their own breakdown page; the other ten are summarised in the catalogue grid on the site.
+
+| # | Featured project | Page | Repo |
 |---|---|---|---|
-| P.01 | One Bit Wav2Vec2 Conformer ASR | [`projects/asr-one-bit.html`](projects/asr-one-bit.html) | [ASR_1bit](https://github.com/Gunjan00001/ASR_1bit) |
-| P.02 | One Bit Qwen ASR | [`projects/asr-one-bit-qwen.html`](projects/asr-one-bit-qwen.html) | [ASR-1-bit-qwen-R2T2-approach](https://github.com/Gunjan00001/ASR-1-bit-qwen-R2T2-approach) |
-| P.03 | Schlüsselbild | [`projects/schluesselbild.html`](projects/schluesselbild.html) | [Schl-sselbild](https://github.com/Gunjan00001/Schl-sselbild) |
-| P.04 | 3D Scene Change Detection | [`projects/scene-change-3d.html`](projects/scene-change-3d.html) | [Humanoid](https://github.com/Gunjan00001/Humanoid) |
-| P.05 | Mini OS Kernel Simulator | [`projects/mini-os-kernel.html`](projects/mini-os-kernel.html) | [Mini-OS-Kernel-Simulator](https://github.com/Gunjan00001/Mini-OS-Kernel-Simulator) |
+| P.01 | 1 Bit Speech Recognition (Wav2Vec2 Conformer + Qwen3 ASR approaches) | [`projects/asr.html`](projects/asr.html) | [ASR_1bit](https://github.com/Gunjan00001/ASR_1bit) · [Qwen approach](https://github.com/Gunjan00001/ASR-1-bit-qwen-R2T2-approach) |
+| P.02 | Schlüsselbild | [`projects/schluesselbild.html`](projects/schluesselbild.html) | [Schl-sselbild](https://github.com/Gunjan00001/Schl-sselbild) |
+| P.03 | 3D Scene Change Detection | [`projects/scene-change-3d.html`](projects/scene-change-3d.html) | [Humanoid](https://github.com/Gunjan00001/Humanoid) |
+| P.04 | Mini OS Kernel Simulator | [`projects/mini-os-kernel.html`](projects/mini-os-kernel.html) | [Mini-OS-Kernel-Simulator](https://github.com/Gunjan00001/Mini-OS-Kernel-Simulator) |
+| P.05 | CICR Inventory Hub | [`projects/cicr-inventory.html`](projects/cicr-inventory.html) | [cicr_inventory](https://github.com/Gunjan00001/cicr_inventory) |
+| P.06 | Amazon ML Challenge 2026 | [`projects/amazon-ml-challenge.html`](projects/amazon-ml-challenge.html) | [amazon-hackathon](https://github.com/Gunjan00001/amazon-hackathon) |
+
+**More public projects (compact catalogue cards on the site):** P.07 Cloud Student Attendance System · P.08 Mini Linux Shell with Process Manager · P.09 Market Watch · P.10 RootsSecure Edge and Cloud Sentinel · P.11 RootsSecure Android Command Center · P.12 ClearSight Vision Engine · P.13 OmniSight All Weather Vision · P.14 Multi Object Tracking Engine · P.15 Aerial Perception · P.16 Course-O-Rama. Every entry links to its public GitHub repo.
 
 ## Tech
 

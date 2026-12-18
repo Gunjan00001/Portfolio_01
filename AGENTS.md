@@ -13,8 +13,9 @@ No framework, no build step, no npm. Everything is `index.html` + `style.css` + 
    `assets/fonts/` and declared with `@font-face` at the top of `style.css`. Icons/covers are
    inline SVG.
 3. **Site layout.** Main page = `index.html` + `style.css` + `main.js` (shared by all pages).
-   Each project has its own page in `projects/*.html` that links `../style.css` and
-   `../main.js` (no per page JS). Don't add more shared files unless one exceeds ~900 lines;
+   Each featured project has its own page in `projects/*.html` that links `../style.css` and
+   `../main.js` (no per page JS). The other public projects are compact `.more-card` entries in
+   the Work section of `index.html`. Don't add more shared files unless one exceeds ~900 lines;
    log the reason if you do.
 4. **Design tokens live in `style.css` `:root` and in `COLORS.md`.** Changing a color means changing
    both, plus a `logs.md` entry. No raw hex values scattered outside `:root`.
@@ -58,11 +59,14 @@ No framework, no build step, no npm. Everything is `index.html` + `style.css` + 
 12. **No neon colours.** Use only the muted earth toned tokens in `COLORS.md`. No saturated
     accent hues and no accent coloured `box-shadow` / `drop-shadow` / `filter` glows. Shader
     colours must match the table in `COLORS.md`.
-13. **Project pages (`projects/*.html`).** Every project has one page containing: a "plain
+13. **Project pages (`projects/*.html`).** Six featured projects each have a page with: a "plain
     words" lede, "The idea" prose, "How it works" numbered steps, "Stack" list (reuse
-    `.bench-list`), "Results / status" facts, "Reading" paper links with real URLs, and
-    next/back navigation. Every fact must trace to the project's repo README; never invent
-    numbers. Template: `projects/asr-one-bit.html`.
+    `.bench-list`), "Results / status" facts, "Reading" links with real URLs, and next/back
+    navigation. Every fact traces to the project's repo README; never invent numbers. Template:
+    `projects/asr.html` (a single project page can cover multiple approaches and repos, like the
+    1 bit speech project). Remaining public projects live as compact `.more-card` entries in the
+    Work section with a result summary, stack chips and a repo link. Keep the Projects stat in
+    `index.html`, `llms.txt`, `llms-full.txt`, `README.md` and the JSON-LD `ItemList` in sync.
 14. **Agent friendly (keep in sync).** AI recruiter and search agents must be able to read the
     whole profile without JavaScript. When content changes, update: the JSON-LD block in each
     page (`index.html`: Person + ProfilePage + ItemList graph; project pages:
@@ -90,7 +94,7 @@ No framework, no build step, no npm. Everything is `index.html` + `style.css` + 
 | File | Purpose |
 |---|---|
 | `index.html` | Main page content + structure. |
-| `projects/*.html` | One deep dive page per project (plain words, method, stack, results, papers). |
+| `projects/*.html` | Six featured project pages (plain words, method, stack, results, reading); compact catalogue entries for the rest live in `index.html`. |
 | `style.css` | Tokens, layout, CSS animations. |
 | `sw.js` | Service worker: same-origin cache-first shell + assets, 48 hour TTL, auto-refresh, offline fallback. |
 | `main.js` | rAF scheduler, WebGL GLSL hero robot (raymarched SDF, optics tracking, blink, click nod), scramble, typewriter, counters, tilt, magnetic button, cursor, ticker skew, nav/accent observer, copy-email, clock. |

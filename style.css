@@ -795,6 +795,74 @@ a, button { touch-action: manipulation; }
   .bench-list.cols { grid-template-columns: 1fr; }
 }
 
+/* ============ WORK: catalogue additions ============ */
+.work-lede {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(1.2rem, 2vw, 1.6rem);
+  line-height: 1.35;
+  letter-spacing: -.01em;
+  max-width: 54ch;
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+.approach-h {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(1.25rem, 2vw, 1.55rem);
+  line-height: 1.2;
+  letter-spacing: -.01em;
+  margin: 1.7rem 0 .9rem;
+  color: var(--sec-accent);
+}
+.steps + .approach-h { margin-top: 2rem; }
+
+.more-head { margin: clamp(3rem, 7vw, 5rem) 0 1.4rem; padding-top: 1.3rem; border-top: 1px solid var(--line2); }
+.more-head .sec-label { margin-bottom: .45rem; }
+.more-head .sec-label b, .more-head .sec-label b + * { color: var(--sec-accent); }
+.more-note { font-size: 12px; color: var(--muted); letter-spacing: .03em; }
+
+.more-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 2.2vw, 1.6rem);
+}
+.more-card {
+  display: flex;
+  flex-direction: column;
+  gap: .65rem;
+  padding: clamp(1.15rem, 2vw, 1.5rem);
+  background: var(--bg2);
+  border: 1px solid var(--line2);
+  border-top: 2px solid color-mix(in srgb, var(--c) 55%, var(--line2));
+  border-radius: 3px;
+  transition: transform .35s var(--ease), border-color .35s ease, background-color .35s ease;
+}
+.more-card:hover {
+  transform: translate3d(0, -3px, 0);
+  border-color: color-mix(in srgb, var(--c) 45%, var(--line2));
+  border-top-color: var(--c);
+  background: color-mix(in srgb, var(--bg2) 90%, var(--c) 5%);
+}
+.more-top { display: flex; justify-content: space-between; gap: 1rem; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--c); }
+.more-top span:last-child { color: var(--muted); text-align: right; }
+.more-title { font-family: var(--serif); font-weight: 500; font-size: clamp(1.25rem, 1.9vw, 1.55rem); line-height: 1.12; letter-spacing: -.01em; }
+.more-result { flex: 1; font-size: 13px; line-height: 1.65; color: var(--muted); }
+.more-card .chips li { color: var(--c); border-color: color-mix(in srgb, var(--c) 40%, var(--line2)); background: color-mix(in srgb, var(--c) 7%, transparent); }
+.more-link a {
+  font-size: 10.5px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--c);
+  text-decoration: none;
+  border-bottom: 1px solid color-mix(in srgb, var(--c) 40%, transparent);
+  padding-bottom: 3px;
+  transition: color .3s ease, border-color .3s ease;
+}
+.more-link a:hover { color: var(--ink); border-color: var(--c); }
+@media (max-width: 760px) {
+  .more-grid { grid-template-columns: 1fr; }
+}
+
 /* ============ 05 · WHY HIRE ME ============ */
 .why-lede {
   font-family: var(--serif);

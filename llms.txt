@@ -32,16 +32,30 @@ I'm a third year engineering student who doesn't stop at a demo. I find out what
 ## Numbers shown on the site
 
 - Focus areas: 4 (robotics, ML, AI, FDE)
-- Public projects: 5 (open source repos on GitHub)
+- Public projects: 16 (curated public projects: 6 featured with full pages, 10 more in the catalogue)
 - Year of study: 3rd year, B.Tech, 6th semester
 
-## Projects
+## Projects (16 public projects)
 
-- [One Bit Wav2Vec2 Conformer ASR](https://gunjan00001.github.io/Portfolio_01/projects/asr-one-bit.html): Pushing a Wav2Vec2 Conformer speech recognizer toward near binary weights. FP32 baseline 1.93% WER at 2.37 GB; 2 bit FFN 2.58% WER at 1.13 GB; compression winner 2.74% WER below 1 GB (989 MB). Code: https://github.com/Gunjan00001/ASR_1bit
-- [One Bit Qwen ASR](https://gunjan00001.github.io/Portfolio_01/projects/asr-one-bit-qwen.html): Near binary streaming speech recognition built from Qwen3 ASR with staged eval gates. Stage 0 passed: fp16 baselines reproduced on a T4 and anchors locked. Code: https://github.com/Gunjan00001/ASR-1-bit-qwen-R2T2-approach
-- [Schlüsselbild](https://gunjan00001.github.io/Portfolio_01/projects/schluesselbild.html): Encrypted pages that only reveal their secret through a Meta Quest 3 passthrough AR overlay. AES 256 GCM ciphertext printed as segmented QR codes; Unity and C# MVP, 111 EditMode tests. Code: https://github.com/Gunjan00001/Schl-sselbild
-- [3D Scene Change Detection](https://gunjan00001.github.io/Portfolio_01/projects/scene-change-3d.html): Two phone clips of one room go in; a labelled 3D list of what moved, appeared or vanished comes out. VGGT 1B, DINOv2 large, Qwen3 VL 32B. Code: https://github.com/Gunjan00001/Humanoid
-- [Mini OS Kernel Simulator](https://gunjan00001.github.io/Portfolio_01/projects/mini-os-kernel.html): A miniature OS kernel simulator in Rust: process management, CPU scheduling, memory and paging, synchronization, IPC, deadlock handling, driven from a colourised terminal UI. Code: https://github.com/Gunjan00001/Mini-OS-Kernel-Simulator
+Featured, each with its own plain language page:
+- [1 Bit Speech Recognition](https://gunjan00001.github.io/Portfolio_01/projects/asr.html): one project, two approaches. Approach A (Wav2Vec2 Conformer, v2.0.0): six deployable weight packs (~6.5 GB, LFS plus release mirror, SHA 256 verified), FP32 1.93% WER at 2.37 GB, 2 bit FFN 2.58% at 1.13 GB (about 52% smaller), compression winner 2.74% below 1 GB (989 MB), robust v3 noise profile 2.423% streaming; honest caveat packed inference ~20x slower, no speedup claimed. Approach B (Qwen3 ASR): Stage 0 gate passed (v0.2.0), fp16 streaming anchors 2.24 clean / 4.61 other at 320 ms, target +1.5 absolute, Stage 1 BitLinear + QAT next; R2T2 is a benchmark bar only. Repos: https://github.com/Gunjan00001/ASR_1bit and https://github.com/Gunjan00001/ASR-1-bit-qwen-R2T2-approach
+- [Schlüsselbild](https://gunjan00001.github.io/Portfolio_01/projects/schluesselbild.html): encrypted pages revealed only through a Meta Quest 3 passthrough AR overlay; AES 256 GCM ciphertext printed as segmented QR codes; Unity and C# MVP v0.7.0, 111/111 EditMode tests byte compatible with the Python oracle. Repo: https://github.com/Gunjan00001/Schl-sselbild
+- [3D Scene Change Detection](https://gunjan00001.github.io/Portfolio_01/projects/scene-change-3d.html): two phone clips of one room in, labelled 3D changes out; VGGT 1B, DINOv2 large, Qwen3 VL 32B, optional SAM 2. 10 of 14 dev changes (71.4%), 2 of 5 held out, SceneDiff 0.0000 AP documented. Repo: https://github.com/Gunjan00001/Humanoid
+- [Mini OS Kernel Simulator](https://gunjan00001.github.io/Portfolio_01/projects/mini-os-kernel.html): deterministic Rust tick based kernel simulator: CPU scheduling (SRTF, comparisons), memory and paging, synchronisation, IPC, deadlock handling (Banker's algorithm), colourised terminal UI. Repo: https://github.com/Gunjan00001/Mini-OS-Kernel-Simulator
+- [CICR Inventory Hub](https://gunjan00001.github.io/Portfolio_01/projects/cicr-inventory.html): official inventory and hardware allocation platform for the Creative and Innovation Cell in Robotics vault. v2.8.0 live at https://cicrinventory.vercel.app/: 54 item catalog, 500 unit limit, atomic SQL double borrow guards, JWT and RBAC institutional auth with approval queues, Redis sessions and caches, BullMQ email queue, Vite + Three.js + CanvasFX frontend. Repo: https://github.com/Gunjan00001/cicr_inventory
+- [Amazon ML Challenge 2026](https://gunjan00001.github.io/Portfolio_01/projects/amazon-ml-challenge.html): business entity resolution at precision heavy macro F0.5. v2.0.0 shipped and submitted: public leaderboard 0.811; adopted char 3 TF-IDF + LightGBM + calibration matcher 0.8577 held out vs 0.8488 baseline; validator PASS. Repo: https://github.com/Gunjan00001/amazon-hackathon
+
+More public projects (all open source on GitHub):
+- Cloud Student Attendance System: Next.js 15, Auth.js v5, Drizzle, Supabase primary + read replica, Docker. https://github.com/Gunjan00001/Cloud-Based-Student-Attendance-Management-System
+- Mini Linux Shell with Process Manager: C++17 shell with fork/execvp/waitpid, pipes, dup2, job control, SIGCHLD self pipe, /proc monitor; v1.1.2. https://github.com/Gunjan00001/Mini-Linux-Shell-with-Process-Manager
+- Market Watch: read only NSE and BSE dashboard with live prices over Fastify + WebSocket, Next.js 15 frontend. https://github.com/Gunjan00001/live-stock-dashboard
+- RootsSecure Edge and Cloud Sentinel: NRI plot sentinel edge node (Arduino UNO Q, YOLO) to cloud alerts over MQTT/HTTP with live feeds and threat triage. https://github.com/Gunjan00001/Hackster_code
+- RootsSecure Android Command Center: Kotlin, Jetpack Compose, MVVM, JWT login, live alerts and photo proof. https://github.com/Gunjan00001/hackster_app_code
+- ClearSight Vision Engine: C++17, ONNX Runtime, OpenCV, gRPC edge pipeline chaining PyTorch restoration with YOLOv8, FP32 and INT8 benchmarks. https://github.com/Gunjan00001/ClearSight-Engine
+- OmniSight All Weather Vision: dual Restormer teacher distillation into a lightweight U-Net, YOLOv8 + ByteTrack robustness, weight space blending. https://github.com/Gunjan00001/Clear-Vision
+- Multi Object Tracking Engine: C++17 ByteTrack with Kalman, Hungarian, gRPC at 30+ FPS on CPU, shared library and benchmarks. https://github.com/Gunjan00001/mot-tracker
+- Aerial Perception: Raspberry Pi UAV vision pipeline with YOLOv8 detections sent to the flight controller over MAVLink. https://github.com/Gunjan00001/aerial-perception
+- Course-O-Rama: early machine learning course recommender web app. https://github.com/Gunjan00001/Course-O-Rama
 
 ## Hero animation
 
