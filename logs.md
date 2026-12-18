@@ -241,3 +241,7 @@ rewrite old entries. Format: `## YYYY-MM-DD HH:MM — <summary>` then Files / Wh
 - **Number updates from current repo READMEs:** ASR Approach A v2.0.0 (six packs, 2.58% / 1.13 GB, 2.74% / 989 MB, robust v3 2.423% streaming, ~6.5 GB LFS, one command web app), ASR Approach B Qwen (Stage 0 passed v0.2.0, anchors 2.24 / 4.61, next BitLinear + QAT), CICR v2.8.0 (54 item catalog, 500 unit limit, live demo), Amazon ML Challenge v2.0.0 (leaderboard 0.811, adopted 0.8577 vs 0.8488, validator PASS).
 - **Verified local:** 6 featured + 10 more cards, stat 16, ItemList 6, all 6 project pages load with valid JSON-LD and next chain, overflow clean at 320–1440, SW precache 19 runtime entries incl 16 precache (local test), console clean. Dash scan only flags legitimate technical terms (TF-IDF, scikit-learn, U-Net) and approved wording.
 - **Why:** user said they have 15+ public projects, ASR is one project with two approaches, repos are updated and descriptions should be result oriented; asked to use ponytail (minimal structural change: reuse card + page patterns, compact catalogue grid instead of 15 new page templates).
+## 2026-12-19 — v1.14.1: add missing v1.14.0 DECISIONS entry (docs only)
+
+- **Files:** `DECISIONS.md`, `logs.md`. Tag `1.14.1` (docs only; site code is unchanged since 1.14.0).
+- **What:** the v1.14.0 decision entry failed to apply before the 1.14.0 commit because the anchor text in the edit did not match; added the full v1.14.0 entry now.

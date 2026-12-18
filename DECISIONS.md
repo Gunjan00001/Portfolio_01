@@ -2,6 +2,31 @@
 
 Running record of what was decided and why. Newest on top. Full history in `logs.md`.
 
+## 2026-12-19 — v1.14.0: 16 public projects catalogue, merged 1 Bit Speech project with two approaches
+
+* **Work section restructured (ponytail):** six featured projects keep the big card + detail page
+  pattern (`1 Bit Speech Recognition`, `Schlüsselbild`, `3D Scene Change Detection`,
+  `Mini OS Kernel Simulator`, `CICR Inventory Hub`, `Amazon ML Challenge 2026`); ten more public
+  projects (P.07–P.16) are compact `.more-card` entries in a `More public projects` grid, each
+  with a result focused summary, stack chips and repo link. Stat 16, "sixteen projects" link,
+  JSON-LD `ItemList` of 6, sitemap 7 URLs, `llms.txt` / `llms-full.txt`, README, docs updated.
+* **ASR merged:** `projects/asr.html` replaces `asr-one-bit.html` and `asr-one-bit-qwen.html`;
+  both approaches live on one page (Wav2Vec2 Conformer packed packs, Qwen3 ASR streaming gate)
+  and one card links both repos. Numbers refreshed from updated READMEs: v2.0.0 six deployable
+  packs (~6.5 GB, SHA 256 verified, robust v3 2.423% streaming), 2.58% / 1.13 GB, 2.74% /
+  989 MB; Qwen Stage 0 passed v0.2.0 anchors 2.24 / 4.61, Stage 1 BitLinear + QAT next.
+* **New pages:** `projects/cicr-inventory.html` (v2.8.0, 54 item catalog, 500 unit limit, atomic
+  double borrow guards, Redis/BullMQ, live demo cicrinventory.vercel.app) and
+  `projects/amazon-ml-challenge.html` (v2.0.0, leaderboard macro F0.5 0.811, adopted matcher
+  0.8577 vs 0.8488, validator PASS). Next chain updated; old ASR pages removed.
+* **Catalogue list:** Cloud Student Attendance System, Mini Linux Shell with Process Manager,
+  Market Watch, RootsSecure Edge and Cloud Sentinel, RootsSecure Android Command Center,
+  ClearSight Vision Engine, OmniSight All Weather Vision, Multi Object Tracking Engine, Aerial
+  Perception, Course-O-Rama. Forks, old portfolio variants and duplicate repo copies were merged
+  or excluded. Copy written from each current repo README.
+* **Cache:** `sw.js` cache `portfolio-1.14.0` with 16 precache entries; `?v=1.14.0` on all 7
+  pages.
+
 ## 2026-12-19 — v1.13.0: 48 hour cache limiter (service worker)
 
 * **Request:** keep the site fast from the browser cache, but cap cache lifetime at 48 hours
