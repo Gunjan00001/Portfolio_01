@@ -26,13 +26,11 @@ Related docs: [`FLOW.md`](FLOW.md) (flow diagram) · [`../README.md`](../README.
 ```
 .
 ├─ index.html                 single page portfolio (hero, about, work, bench, why, contact)
-├─ projects/                  six featured project pages
+├─ projects/                  four main project pages
 │  ├─ asr.html                 P.01 1 Bit Speech Recognition (both approaches)
 │  ├─ schluesselbild.html      P.02 Schlüsselbild
 │  ├─ scene-change-3d.html     P.03 3D Scene Change Detection
-│  ├─ mini-os-kernel.html      P.04 Mini OS Kernel Simulator
-│  ├─ cicr-inventory.html      P.05 CICR Inventory Hub
-│  └─ amazon-ml-challenge.html P.06 Amazon ML Challenge 2026
+│  └─ mini-os-kernel.html      P.04 Mini OS Kernel Simulator
 ├─ style.css                  tokens, layout, CSS animations, @font-face, project page styles
 ├─ main.js                    rAF scheduler, hero WebGL robot, all interactions, cache registration
 ├─ sw.js                      service worker: cache-first shell + assets, 48 h TTL, auto-refresh
@@ -305,12 +303,12 @@ site scope.
 
 | Setting | Value |
 |---|---|
-| Cache name | `portfolio-1.14.0` (bump with every release) |
+| Cache name | `portfolio-1.15.0` (bump with every release) |
 | Maximum age | `MAX_AGE_MS = 48 * 60 * 60 * 1000` (48 hours) per cached entry |
 | Entry timestamp | response header `x-sw-stored` = epoch ms when stored |
-| Precached shell (16 entries) | `./`, `index.html`, six `projects/*.html`, `style.css?v=…`, `main.js?v=…`, `assets/room.svg`, five `assets/fonts/*.woff2` |
+| Precached shell (14 entries) | `./`, `index.html`, four `projects/*.html`, `style.css?v=…`, `main.js?v=…`, `assets/room.svg`, five `assets/fonts/*.woff2` |
 | Handled requests | same-origin GET navigations + static assets (`.css .js .svg .woff2 .png .jpg .webp .ico`); cross-origin and `sw.js` itself are never intercepted |
-| CSP | `worker-src 'self'` added alongside `script-src 'self'` on all seven pages |
+| CSP | `worker-src 'self'` added alongside `script-src 'self'` on all five pages |
 
 **Lifecycle**
 1. `install`: fetch each precache URL with `cache: 'reload'`, stamp `x-sw-stored`, store, then
@@ -326,14 +324,14 @@ site scope.
 4. Registration uses `updateViaCache: 'none'` and calls `registration.update()` on each load, so
    a changed `sw.js` is picked up at the next visit.
 
-**Release invalidation:** bumping `CACHE` (e.g. `portfolio-1.14.0` becomes `portfolio-1.15.0`) and the
+**Release invalidation:** bumping `CACHE` (e.g. `portfolio-1.15.0` becomes `portfolio-1.16.0`) and the
 `?v=` precache values together with the page links makes the new worker download fresh files and
 drop old caches on activate, so a deploy appears on the next visit instead of waiting up to 48 h.
 Without a release, every entry still expires and refreshes automatically after 48 hours, and
 GitHub Pages' HTTP cache default (`max-age=600` + ETag) revalidates HTML every 10 minutes.
 
 **Tested locally** (127.0.0.1 is a secure context): worker active in root scope, cache
-`portfolio-1.14.0` with 16 entries, fresh entries kept their timestamps across a reload (cache
+`portfolio-1.15.0` with 14 entries, fresh entries kept their timestamps across a reload (cache
 hit), an entry aged to 49 h was refetched and restamped on the next reload, and project pages
 were controlled by the same root worker.
 
@@ -388,13 +386,13 @@ were controlled by the same root worker.
 
 * **JSON-LD** (`application/ld+json`): home graph = `ProfilePage` + `WebSite` + `Person`
   (`name`, `alternateName`, `jobTitle`, `description`, `email`, `knowsAbout`, `memberOf`,
-  `seeks`, `sameAs`) + `ItemList` of the six featured projects. Each project page = `SoftwareSourceCode`
+  `seeks`, `sameAs`) + `ItemList` of the four main projects. Each project page = `SoftwareSourceCode`
   (`name`, `description`, `url`, `codeRepository`, `programmingLanguage`, `keywords`, `author`,
   `isPartOf`).
 * **Meta:** title, description, canonical, OG url/title/description/site_name/type, twitter card
   + title, author, robots, theme-color, color-scheme, CSP, referrer, inline SVG favicon.
 * **Files:** `robots.txt` (all allowed, explicit AI crawler allows, sitemap), `sitemap.xml`
-  (7 URLs), `llms.txt` (compact), `llms-full.txt` (complete text), `.well-known/security.txt`.
+  (5 URLs), `llms.txt` (compact), `llms-full.txt` (complete text), `.well-known/security.txt`.
 * **Sync contract:** AGENTS rule 14 — every content change updates JSON-LD, `llms.txt`,
   `llms-full.txt`, sitemap and robots; covered by the release checklist.
 
@@ -403,7 +401,7 @@ were controlled by the same root worker.
 Summary only — details, check results and residual risk live in `SECURITY.md`.
 
 * Static read only site; no input handling, no server code, no cookies/auth/storage.
-* CSP meta on all seven pages: `default-src 'none'; script-src 'self'; style-src 'self'
+* CSP meta on all five pages: `default-src 'none'; script-src 'self'; style-src 'self'
   'unsafe-inline'; img-src 'self' data:; font-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none';
   upgrade-insecure-requests`; referrer `strict-origin-when-cross-origin`.
 * Zero third party runtime requests; fonts self hosted.
@@ -420,19 +418,19 @@ Summary only — details, check results and residual risk live in `SECURITY.md`.
 Checklist for every change (also in `AGENTS.md`):
 
 1. `node --check main.js`.
-2. JSON-LD parses on all seven pages; dash scan clean for visible copy; no `internship` wording.
+2. JSON-LD parses on all five pages; dash scan clean for visible copy; no `internship` wording.
 3. Secret pattern scan (working tree + `git log -p --all`); JS sink scan; inline handler scan;
    `http://` link scan; `noopener noreferrer` coverage.
 4. Local browser pass: console clean (ignore extension blob noise); hero renders sharp; head /
    body / pupils follow pointer correctly; drag orbits 360°; click waves; CTA anchors navigate;
    project Details toggles; copy email toast; rail active + accent morph; reduced motion path.
-5. Responsive overflow audit: seven pages at 320, 375, 425, 768, 1024, 1440 (plus 1920 / 844x390
+5. Responsive overflow audit: five pages at 320, 375, 425, 768, 1024, 1440 (plus 1920 / 844x390
    spot checks): `documentElement.scrollWidth <= clientWidth`; portrait phones and tablets show
    hero content from the top with no dead space.
 6. Live: Pages status `built`, HTTP 200 for home, assets, docs, llms, robots, sitemap,
    security.txt; version query on assets matches the new tag.
-7. Cache: bump `CACHE` and every `?v=` entry in `PRECACHE` inside `sw.js` (16 entries) together with the
-   `?v=X.Y.Z` links on all seven pages; confirm the new worker activates and the old cache is
+7. Cache: bump `CACHE` and every `?v=` entry in `PRECACHE` inside `sw.js` (14 entries) together with the
+   `?v=X.Y.Z` links on all five pages; confirm the new worker activates and the old cache is
    deleted (DevTools → Application → Cache Storage / Service Workers).
 8. Append `logs.md` entry naming files, what changed, why and the tag; prepend `DECISIONS.md` for
    non trivial choices.

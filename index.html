@@ -20,7 +20,7 @@
   <meta property="og:description" content="Third year engineering student building robot arms, speech and vision models, and applied AI systems. Open to product-driven work.">
   <meta property="og:type" content="website">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230a0b0d'/%3E%3Cpath d='M6 36C18 36 20 22 30 26S44 44 58 28' fill='none' stroke='%23d4a15f' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=1.13.0">
+  <link rel="stylesheet" href="style.css?v=1.15.0">
   <noscript><style>.reveal { opacity: 1 !important; transform: none !important; }</style></noscript>
   <script type="application/ld+json">
 {
@@ -69,18 +69,6 @@
               "position": 4,
               "url": "https://gunjan00001.github.io/Portfolio_01/projects/mini-os-kernel.html",
               "name": "Mini OS Kernel Simulator"
-            },
-            {
-              "@type": "ListItem",
-              "position": 5,
-              "url": "https://gunjan00001.github.io/Portfolio_01/projects/cicr-inventory.html",
-              "name": "CICR Inventory Hub"
-            },
-            {
-              "@type": "ListItem",
-              "position": 6,
-              "url": "https://gunjan00001.github.io/Portfolio_01/projects/amazon-ml-challenge.html",
-              "name": "Amazon ML Challenge 2026"
             }
           ]
         }
@@ -148,7 +136,8 @@
         "gRPC",
         "ONNX Runtime",
         "Entity Resolution",
-        "MAVLink"
+        "MAVLink",
+        "Practical AI use"
       ],
       "sameAs": [
         "https://github.com/Gunjan00001",
@@ -267,7 +256,7 @@
             <p class="reveal" style="--d:.08s">
               My path runs through four lanes: robotics, machine learning, applied AI and
               forward deployed engineering. The overlap is the point: systems that are built,
-              tested, and actually used. I'm in my sixth semester now, looking for a team where I can build product-driven systems end to end.
+              tested, and actually used. I'm in my sixth semester now, looking for a team where I can build product-driven systems end to end. I also use modern AI tools effectively and actually derive value from them, not just stop at demos.
             </p>
             <!-- typewriter line: phrase list lives in main.js → initTypist() -->
             <p class="now-line mono reveal" style="--d:.12s" aria-label="Currently working on robotics, speech models, 3D vision, XR and forward deployed AI">
@@ -291,7 +280,7 @@
             </div>
             <div class="stat reveal" style="--c: var(--sage); --d:.12s">
               <dt class="mono">Public projects</dt>
-              <dd><span class="count" data-to="16" data-pad="2">00</span></dd>
+              <dd><span class="count" data-to="15" data-pad="0">00</span><span class="count-suffix">+</span></dd>
               <p class="mono">open source on GitHub</p>
             </div>
             <div class="stat reveal" style="--c: var(--heather); --d:.19s">
@@ -308,11 +297,11 @@
     <section class="section work" id="work" data-accent="ochre">
       <div class="wrap">
         <header class="sec-head reveal" data-num="03">
-          <p class="sec-label mono"><b>03</b> / Public projects</p>
+          <p class="sec-label mono"><b>03</b> / Selected work</p>
           <h2 class="sec-title">Things I've <em>built</em></h2>
         </header>
 
-        <p class="work-lede reveal">Six featured builds with full write ups below, then ten more public projects, every one open source on GitHub.</p>
+        <p class="work-lede reveal">Four builds I want to be judged on, then a handful of weekend experiments. 15+ public projects in total live on GitHub.</p>
 
         <div class="projects">
 
@@ -488,179 +477,51 @@
             </article>
           </div>
 
-          <!-- P.05 -->
-          <div class="project-cell reveal">
-            <article class="project" data-tilt style="--c: var(--heather)">
-              <div class="project-cover">
-                <span class="project-index mono">P.05</span>
-                <svg viewBox="0 0 400 250" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M200 62 L278 104 V182 L200 224 L122 182 V104 Z"/>
-                  <path d="M122 104 L200 146 L278 104 M200 146 V224" opacity=".55"/>
-                  <rect x="52" y="70" width="46" height="32" rx="3"/>
-                  <rect x="60" y="112" width="46" height="32" rx="3" opacity=".55"/>
-                  <rect x="302" y="148" width="46" height="32" rx="3"/>
-                  <path d="M98 86 H122 M106 128 H122 M278 164 H302" stroke-dasharray="4 4" opacity=".7"/>
-                  <circle cx="200" cy="146" r="5" fill="currentColor"/>
-                  <path d="M168 210 L196 232 L244 190" opacity=".8"/>
-                </svg>
-                <div class="project-spec">
-                  <dl>
-                    <div><dt class="mono">Problem</dt><dd>A robotics club vault of microcontrollers, sensors and actuators needed live stock counts, reservations, borrow and return logging, and approvals without double borrowing.</dd></div>
-                    <div><dt class="mono">Approach</dt><dd>A full stack inventory platform: React free Vite frontend with Three.js and Canvas VFX engines, Node and Express REST API, Supabase PostgreSQL, Redis sessions, queues and API cache, JWT auth, RBAC and institutional email approval queues.</dd></div>
-                    <div><dt class="mono">Stack</dt><dd class="mono">Vite · Three.js · Node.js / Express · Supabase PostgreSQL · Redis · BullMQ</dd></div>
-                  </dl>
-                </div>
-              </div>
-              <div class="project-body">
-                <p class="project-tag mono">Web · Full Stack · Robotics Club</p>
-                <h3 class="project-title"><a href="projects/cicr-inventory.html">CICR Inventory Hub</a></h3>
-                <p class="project-sum">The official inventory and hardware allocation system for the Creative and Innovation Cell in Robotics vault, live on Vercel.</p>
-                <button class="project-toggle mono" type="button" aria-expanded="false">Details <span aria-hidden="true">+</span></button>
-              </div>
-              <div class="project-more">
-                <div>
-                  <div class="more-pad">
-                    <p class="more-outcome">Current release v2.8.0: a 54 item robotics catalog with 500 unit limits, atomic SQL guards that stop double borrowing, optimistic one click approvals, request de-duplication, tamper proof borrower prefill, cold start session recovery, institutional @mail.jiit.ac.in signup with admin approval, and a 60 FPS CanvasFX theme engine. Live at cicrinventory.vercel.app.</p>
-                    <ul class="chips mono">
-                      <li>Vite</li><li>Three.js</li><li>Node.js</li><li>Express</li><li>Supabase</li><li>Redis</li><li>BullMQ</li><li>JWT + RBAC</li>
-                    </ul>
-                    <p class="more-links mono"><a href="projects/cicr-inventory.html">Full breakdown →</a><a href="https://cicrinventory.vercel.app/" target="_blank" rel="noopener noreferrer">Live demo ↗</a><a href="https://github.com/Gunjan00001/cicr_inventory" target="_blank" rel="noopener noreferrer">GitHub ↗</a></p>
-                  </div>
-                </div>
-              </div>
-            </article>
-          </div>
-
-          <!-- P.06 -->
-          <div class="project-cell reveal" style="--d:.08s">
-            <article class="project" data-tilt style="--c: var(--ochre)">
-              <div class="project-cover">
-                <span class="project-index mono">P.06</span>
-                <svg viewBox="0 0 400 250" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <circle cx="82" cy="76" r="7"/><circle cx="82" cy="112" r="7"/><circle cx="82" cy="150" r="7"/><circle cx="82" cy="186" r="7"/>
-                  <circle cx="200" cy="92" r="10"/><circle cx="200" cy="138" r="10" fill="currentColor"/><circle cx="200" cy="184" r="10"/>
-                  <circle cx="318" cy="74" r="7"/><circle cx="318" cy="124" r="7"/><circle cx="318" cy="170" r="7"/>
-                  <path d="M90 78 C 130 80, 150 88, 189 91 M90 114 C 130 116, 154 128, 188 136 M90 152 C 132 150, 158 140, 190 138"/>
-                  <path d="M90 186 C 140 186, 160 160, 190 142" opacity=".55" stroke-dasharray="4 5"/>
-                  <path d="M211 92 C 250 86, 270 80, 310 75 M211 138 C 252 134, 276 128, 310 125 M211 184 C 250 180, 280 172, 310 170"/>
-                  <path d="M300 206 L322 228 L360 186" stroke-width="2"/>
-                </svg>
-                <div class="project-spec">
-                  <dl>
-                    <div><dt class="mono">Problem</dt><dd>Match noisy business records from two sources to a deduplicated reference list, scored by macro F0.5 where precision matters most.</dd></div>
-                    <div><dt class="mono">Approach</dt><dd>An end to end matching pipeline: blocking and candidate generation, char 3 TF-IDF features with LightGBM, per country and singleton calibration, RapidFuzz signals and a validated calibrated test submission; rejected embedding features behind a gate.</dd></div>
-                    <div><dt class="mono">Stack</dt><dd class="mono">Python · LightGBM · scikit-learn · TF-IDF · RapidFuzz · pandas</dd></div>
-                  </dl>
-                </div>
-              </div>
-              <div class="project-body">
-                <p class="project-tag mono">Machine Learning · Entity Resolution</p>
-                <h3 class="project-title"><a href="projects/amazon-ml-challenge.html">Amazon ML Challenge 2026</a></h3>
-                <p class="project-sum">Business entity resolution at precision heavy macro F0.5: public leaderboard 0.811 and a 0.8577 held out local matcher.</p>
-                <button class="project-toggle mono" type="button" aria-expanded="false">Details <span aria-hidden="true">+</span></button>
-              </div>
-              <div class="project-more">
-                <div>
-                  <div class="more-pad">
-                    <p class="more-outcome">Status v2.0.0, pipeline shipped and submitted: public leaderboard macro F0.5 = 0.811; the adopted local matcher (char 3 TF-IDF plus per country and singleton calibration) reaches 0.8577 held out full candidate against a 0.8488 baseline, and a calibrated test submission passed the validator. Multilingual embeddings on a Colab T4 were tested and rejected by their gate. Full metrics in docs/RESULTS.md and handover notes.</p>
-                    <ul class="chips mono">
-                      <li>Python</li><li>LightGBM</li><li>scikit-learn</li><li>TF-IDF</li><li>RapidFuzz</li><li>Calibration</li><li>pandas</li>
-                    </ul>
-                    <p class="more-links mono"><a href="projects/amazon-ml-challenge.html">Full breakdown →</a><a href="https://github.com/Gunjan00001/amazon-hackathon" target="_blank" rel="noopener noreferrer">GitHub ↗</a></p>
-                  </div>
-                </div>
-              </div>
-            </article>
-          </div>
-
         </div>
 
-        <div class="more-head reveal">
-          <p class="sec-label mono"><b>+</b> / More public projects</p>
-          <p class="more-note mono">Ten more open source builds, each with what it does and the stack behind it.</p>
+        <div class="side-head reveal">
+          <p class="sec-label mono"><b>+</b> / Weekend builds and experiments</p>
+          <p class="side-note mono">Smaller hacks, club tools and hackathon builds, kept short on purpose.</p>
         </div>
 
-        <div class="more-grid reveal">
-          <article class="more-card" style="--c: var(--heather)">
-            <p class="more-top mono"><span>P.07</span><span>Web · Cloud</span></p>
-            <h3 class="more-title">Cloud Student Attendance System</h3>
-            <p class="more-result">A cloud hosted attendance register for one institution: admins manage users, courses and enrollments, teachers take present or absent roll call, students view their own attendance. Every write goes to a Supabase Postgres primary while read heavy lists and reports are served from a streaming read replica.</p>
-            <ul class="chips mono"><li>Next.js 15</li><li>Auth.js v5</li><li>Drizzle ORM</li><li>Tailwind CSS 4</li><li>Supabase</li><li>Docker</li></ul>
-            <p class="more-link mono"><a href="https://github.com/Gunjan00001/Cloud-Based-Student-Attendance-Management-System" target="_blank" rel="noopener noreferrer">GitHub ↗</a></p>
+        <div class="side-list reveal">
+          <article class="side-item" style="--c: var(--heather)">
+            <div class="side-top mono"><h3 class="side-title">CICR Inventory Hub</h3><span>Full stack · Club tool</span></div>
+            <p class="side-text">The official inventory and hardware allocation platform for the Creative and Innovation Cell in Robotics vault. It tracks a 54 item catalog with a 500 unit limit, reservations, issue requests, borrow and return logs and approvals, stops double borrowing with atomic SQL guards, and runs on Redis sessions and caches with a BullMQ email queue and a Vite + Three.js frontend. Live at v2.8.0 and used by the club.</p>
+            <p class="side-stack mono">Vite · Three.js · Express · Supabase · Redis · BullMQ</p>
+            <p class="side-links mono"><a href="https://cicrinventory.vercel.app/" target="_blank" rel="noopener noreferrer">Live demo ↗</a><a href="https://lnkd.in/p/g3u96jhd" target="_blank" rel="noopener noreferrer">LinkedIn post ↗</a><a href="https://github.com/Gunjan00001/cicr_inventory" target="_blank" rel="noopener noreferrer">GitHub ↗</a></p>
           </article>
 
-          <article class="more-card" style="--c: var(--clay)">
-            <p class="more-top mono"><span>P.08</span><span>Systems · C++17</span></p>
-            <h3 class="more-title">Mini Linux Shell with Process Manager</h3>
-            <p class="more-result">A teaching grade Linux shell in C++17 that implements the mechanisms itself: fork, execvp, waitpid, pipes, dup2 redirection, terminal job control with process groups, SIGCHLD reaping through a self pipe, and a /proc process monitor with sampled CPU, virtual and resident memory. CI, ctest and a pty smoke test ship with it; latest tag v1.1.2.</p>
-            <ul class="chips mono"><li>C++17</li><li>POSIX syscalls</li><li>Linux /proc</li><li>CMake</li><li>GitHub Actions CI</li></ul>
-            <p class="more-link mono"><a href="https://github.com/Gunjan00001/Mini-Linux-Shell-with-Process-Manager" target="_blank" rel="noopener noreferrer">GitHub ↗</a></p>
+          <article class="side-item" style="--c: var(--sage)">
+            <div class="side-top mono"><h3 class="side-title">RootsSecure (NRI Plot Sentinel)</h3><span>Edge AI · Android · Hackathon</span></div>
+            <p class="side-text">A plot security system for NRI owners split across two repos: algo_main is the Python edge and cloud platform where Raspberry Pi camera nodes detect threats such as illegal earth moving and escalate structured alerts, and app is a local first Kotlin Android command center with Jetpack Compose, MVVM, live alerts and photo proof.</p>
+            <p class="side-stack mono">Python · Kotlin · Jetpack Compose · YOLO · Raspberry Pi · MQTT</p>
+            <p class="side-links mono"><a href="https://github.com/RootsSecure" target="_blank" rel="noopener noreferrer">Org ↗</a><a href="https://github.com/RootsSecure/algo_main" target="_blank" rel="noopener noreferrer">algo_main ↗</a><a href="https://github.com/RootsSecure/app" target="_blank" rel="noopener noreferrer">app ↗</a></p>
           </article>
 
-          <article class="more-card" style="--c: var(--sage)">
-            <p class="more-top mono"><span>P.09</span><span>Web · Fintech</span></p>
-            <h3 class="more-title">Market Watch</h3>
-            <p class="more-result">A read only NSE and BSE market data dashboard: live prices stream end to end from Angel One Smart Stream through a Fastify backend and WebSocket to the browser, with full universe search, per user watchlists, historical candles and a small investing library. TypeScript monorepo with a Next.js 15 and React 19 frontend on Vercel and a Fastify 5 backend on Render, Redis and PostgreSQL optional.</p>
-            <ul class="chips mono"><li>TypeScript</li><li>Next.js 15</li><li>Fastify 5</li><li>WebSocket</li><li>Redis</li><li>PostgreSQL</li></ul>
-            <p class="more-link mono"><a href="https://github.com/Gunjan00001/live-stock-dashboard" target="_blank" rel="noopener noreferrer">GitHub ↗</a></p>
+          <article class="side-item" style="--c: var(--heather)">
+            <div class="side-top mono"><h3 class="side-title">Market Watch</h3><span>Web · Fintech weekend build</span></div>
+            <p class="side-text">A read only NSE and BSE market dashboard: live prices stream from Angel One SmartAPI through a Fastify WebSocket backend to a Next.js 15 and React 19 frontend, with full universe search, per user watchlists and historical candles. TypeScript monorepo with optional Redis and PostgreSQL.</p>
+            <p class="side-stack mono">TypeScript · Next.js 15 · Fastify 5 · WebSocket · Redis</p>
+            <p class="side-links mono"><a href="https://github.com/Gunjan00001/live-stock-dashboard" target="_blank" rel="noopener noreferrer">GitHub ↗</a></p>
           </article>
 
-          <article class="more-card" style="--c: var(--ochre)">
-            <p class="more-top mono"><span>P.10</span><span>AI · IoT · Security</span></p>
-            <h3 class="more-title">RootsSecure: Edge and Cloud Sentinel</h3>
-            <p class="more-result">An end to end digital watchtower for NRI plot owners: an edge camera node (Arduino UNO Q with YOLO and OpenCV) turns field triggers into low latency JSON alerts over MQTT and HTTP, while a cloud backend keeps live feeds, incident timelines and algorithmic threat triage so owners abroad see what is happening on their land.</p>
-            <ul class="chips mono"><li>Python</li><li>FastAPI</li><li>YOLO / OpenCV</li><li>MQTT</li><li>Arduino UNO Q</li></ul>
-            <p class="more-link mono"><a href="https://github.com/Gunjan00001/Hackster_code" target="_blank" rel="noopener noreferrer">GitHub ↗</a></p>
+          <article class="side-item" style="--c: var(--ochre)">
+            <div class="side-top mono"><h3 class="side-title">Cloud Student Attendance System</h3><span>Web · Cloud</span></div>
+            <p class="side-text">A cloud hosted attendance register for one institution: admins manage users, courses and enrollments, teachers take roll call and students view their own attendance. Writes go to a Supabase Postgres primary while read heavy lists and reports are served from a streaming read replica, wrapped in a Next.js 15, Auth.js v5, Drizzle and Tailwind stack with a Docker test setup.</p>
+            <p class="side-stack mono">Next.js 15 · Auth.js v5 · Drizzle ORM · Tailwind CSS 4 · Supabase · Docker</p>
+            <p class="side-links mono"><a href="https://github.com/Gunjan00001/Cloud-Based-Student-Attendance-Management-System" target="_blank" rel="noopener noreferrer">GitHub ↗</a></p>
           </article>
 
-          <article class="more-card" style="--c: var(--heather)">
-            <p class="more-top mono"><span>P.11</span><span>Android · Edge AI</span></p>
-            <h3 class="more-title">RootsSecure: Android Command Center</h3>
-            <p class="more-result">A native Android command centre for the RootsSecure edge system: Jetpack Compose and MVVM screens sign in with JWT to the FastAPI backend, pull live alerts and telemetry from Arduino UNO Q camera nodes, and deliver instant notifications with visual proof and AI reasoning such as illegal earth moving detected for more than five frames.</p>
-            <ul class="chips mono"><li>Kotlin</li><li>Jetpack Compose</li><li>MVVM</li><li>JWT</li><li>FastAPI</li></ul>
-            <p class="more-link mono"><a href="https://github.com/Gunjan00001/hackster_app_code" target="_blank" rel="noopener noreferrer">GitHub ↗</a></p>
-          </article>
-
-          <article class="more-card" style="--c: var(--clay)">
-            <p class="more-top mono"><span>P.12</span><span>Edge AI · C++</span></p>
-            <h3 class="more-title">ClearSight Vision Engine</h3>
-            <p class="more-result">A real time C++17 inference pipeline for constrained edge hardware such as Raspberry Pi 4: it chains a PyTorch trained image restoration model with YOLOv8 detection through ONNX Runtime, exposes bounding boxes and confidences over gRPC, and benchmarks FP32 and INT8 quantization trade offs with an integration test.</p>
-            <ul class="chips mono"><li>C++17</li><li>ONNX Runtime</li><li>OpenCV 4</li><li>gRPC</li><li>YOLOv8</li><li>Raspberry Pi</li></ul>
-            <p class="more-link mono"><a href="https://github.com/Gunjan00001/ClearSight-Engine" target="_blank" rel="noopener noreferrer">GitHub ↗</a></p>
-          </article>
-
-          <article class="more-card" style="--c: var(--sage)">
-            <p class="more-top mono"><span>P.13</span><span>Computer Vision · Deep Learning</span></p>
-            <h3 class="more-title">OmniSight: All Weather Vision</h3>
-            <p class="more-result">Real time adverse weather image restoration for autonomous perception: OmniSight distils two specialized Restormer teachers (BDD100k and Cityscapes) into a lightweight U-Net with a composite loss, keeping YOLOv8 and ByteTrack detection reliable in rain, fog and low light, and adds weight space model blending with no inference overhead.</p>
-            <ul class="chips mono"><li>Python</li><li>PyTorch</li><li>Restormer</li><li>U-Net</li><li>YOLOv8</li><li>ByteTrack</li></ul>
-            <p class="more-link mono"><a href="https://github.com/Gunjan00001/Clear-Vision" target="_blank" rel="noopener noreferrer">GitHub ↗</a></p>
-          </article>
-
-          <article class="more-card" style="--c: var(--ochre)">
-            <p class="more-top mono"><span>P.14</span><span>Robotics · C++</span></p>
-            <h3 class="more-title">Multi Object Tracking Engine</h3>
-            <p class="more-result">A production grade C++17 ByteTrack implementation with Kalman filtering, Hungarian assignment and a gRPC interface for UAV and edge video: it handles occlusion and fast motion at 30+ FPS on CPU with no GPU, ships as a shared library libbytetrack.so, and has unit tests for Kalman, Hungarian, IoU and the tracker plus an FPS and ID switch benchmark.</p>
-            <ul class="chips mono"><li>C++17</li><li>ByteTrack</li><li>Kalman filter</li><li>Hungarian</li><li>OpenCV</li><li>gRPC</li><li>CMake</li></ul>
-            <p class="more-link mono"><a href="https://github.com/Gunjan00001/mot-tracker" target="_blank" rel="noopener noreferrer">GitHub ↗</a></p>
-          </article>
-
-          <article class="more-card" style="--c: var(--heather)">
-            <p class="more-top mono"><span>P.15</span><span>UAV · Computer Vision</span></p>
-            <h3 class="more-title">Aerial Perception</h3>
-            <p class="more-result">An end to end drone vision pipeline: a Raspberry Pi camera feed is processed with YOLOv8 to detect pedestrians, cars, buses and trucks from the air, each detection is geo located, and the result is sent to the flight controller over MAVLink or to a ground station in real time for aerial reconnaissance.</p>
-            <ul class="chips mono"><li>Python</li><li>YOLOv8</li><li>Raspberry Pi</li><li>MAVLink</li><li>OpenCV</li></ul>
-            <p class="more-link mono"><a href="https://github.com/Gunjan00001/aerial-perception" target="_blank" rel="noopener noreferrer">GitHub ↗</a></p>
-          </article>
-
-          <article class="more-card" style="--c: var(--clay)">
-            <p class="more-top mono"><span>P.16</span><span>ML · EdTech</span></p>
-            <h3 class="more-title">Course-O-Rama</h3>
-            <p class="more-result">An early machine learning project that recommends courses from what a learner needs, built as a compact web app: the starting point for the recommender side of my ML practice.</p>
-            <ul class="chips mono"><li>HTML</li><li>Machine Learning</li><li>Recommender</li></ul>
-            <p class="more-link mono"><a href="https://github.com/Gunjan00001/Course-O-Rama" target="_blank" rel="noopener noreferrer">GitHub ↗</a></p>
+          <article class="side-item" style="--c: var(--clay)">
+            <div class="side-top mono"><h3 class="side-title">Mini Linux Shell with Process Manager</h3><span>Systems · C++17</span></div>
+            <p class="side-text">A teaching grade Linux shell that implements the mechanisms itself: fork, execvp, waitpid, pipes, dup2 redirection, job control with process groups, SIGCHLD reaping through a self pipe, and a /proc monitor with sampled CPU and memory. Latest tag v1.1.2 with CI, ctest and a pty smoke test.</p>
+            <p class="side-stack mono">C++17 · POSIX · Linux /proc · CMake · GitHub Actions CI</p>
+            <p class="side-links mono"><a href="https://github.com/Gunjan00001/Mini-Linux-Shell-with-Process-Manager" target="_blank" rel="noopener noreferrer">GitHub ↗</a></p>
           </article>
         </div>
+
+        <p class="side-more mono reveal">15+ public projects in total, from vision and tracking experiments to course recommenders, are on <a href="https://github.com/Gunjan00001?tab=repositories" target="_blank" rel="noopener noreferrer">GitHub ↗</a></p>
       </div>
     </section>
 
@@ -739,6 +600,7 @@
               <li><span class="skill">Time management</span><i class="leader" aria-hidden="true"></i><span class="note">ships on schedule, flags risk early</span></li>
               <li><span class="skill">Leadership</span><i class="leader" aria-hidden="true"></i><span class="note">heads CICR and the Dronotics Club team</span></li>
               <li><span class="skill">Event management</span><i class="leader" aria-hidden="true"></i><span class="note">plans and runs events with Jaypee Youth Club</span></li>
+              <li><span class="skill">Practical AI leverage</span><i class="leader" aria-hidden="true"></i><span class="note">uses AI tools effectively and derives real value</span></li>
             </ul>
           </div>
         </div>
@@ -760,7 +622,7 @@
             <p class="why-num mono">01</p>
             <h3 class="why-title">I cover the whole stack</h3>
             <p class="why-text">Hardware, models and deployment are one bench for me. I learn end to end: tuning a controller on real hardware, quantizing a speech model, sitting with the people who will use the tool to make it fit their day.</p>
-            <p class="why-link mono"><a href="#work">See the range in sixteen projects →</a></p>
+            <p class="why-link mono"><a href="#work">See the selected work →</a></p>
           </article>
           <article class="why-card" style="--c: var(--sage)">
             <p class="why-num mono">02</p>
@@ -771,8 +633,8 @@
           <article class="why-card" style="--c: var(--heather)">
             <p class="why-num mono">03</p>
             <h3 class="why-title">I make hard ideas easy to use</h3>
-            <p class="why-text">Low bit speech models, inverse kinematics and encrypted AR pages are heavy topics. I explain them in plain words, in talks, in demos and on every project page, so engineers, customers and leadership all follow the same story.</p>
-            <p class="why-link mono"><a href="projects/asr-one-bit.html">Read a project in plain words →</a></p>
+            <p class="why-text">Low bit speech models, inverse kinematics and encrypted AR pages are heavy topics. I explain them in plain words, in talks, in demos and on every project page, so engineers, customers and leadership all follow the same story. I also use modern AI tools effectively and turn them into shipped value, not demos.</p>
+            <p class="why-link mono"><a href="projects/asr.html">Read a project in plain words →</a></p>
           </article>
           <article class="why-card" style="--c: var(--clay)">
             <p class="why-num mono">04</p>
@@ -813,6 +675,8 @@
           <!-- TODO: resume: link the PDF resume -->
           <li><a href="#" aria-disabled="true">Resume ↓</a></li>
         </ul>
+
+        <p class="contact-note mono reveal" style="--d:.24s"><b>7,500+</b> connections on LinkedIn · always glad to talk shop, share work or hear feedback.</p>
       </div>
     </section>
 
@@ -826,6 +690,6 @@
 
   <div class="toast mono" role="status" aria-live="polite"></div>
 
-  <script src="main.js?v=1.13.0" defer></script>
+  <script src="main.js?v=1.15.0" defer></script>
 </body>
 </html>

@@ -2,6 +2,26 @@
 
 Running record of what was decided and why. Newest on top. Full history in `logs.md`.
 
+## 2026-12-19 — v1.15.0: declutter Work to 4 main projects plus side builds, 15+ projects, LinkedIn 7,500+
+
+* **User steer:** recruiters should see only ASR, Schlüsselbild, 3D Scene Change Detection and
+  Mini OS Kernel Simulator as main work; the site felt cluttered with repos and projects; other
+  work gets much less space; state 15+ public projects; mention effective use of AI tools that
+  actually derives value; mention 7,500+ LinkedIn connections; cover weekend builds Market Watch,
+  Cloud Student Attendance System, Mini Linux Shell and CICR Inventory Hub (with LinkedIn post),
+  plus RootsSecure (org, algo_main, app).
+* **Structure (ponytail):** 4 main cards + 4 pages stay. CICR Inventory Hub and Amazon ML
+  Challenge pages removed. New lightweight `.side-list` of 5 `.side-item` rows (hairline dividers,
+  no boxes) with short result copy, mono stack line and links; closing 15+ GitHub line. Removed the
+  unused `.more-card` CSS block. Sitemap back to 5 URLs, ItemList 4, SW precache 14 entries,
+  cache `portfolio-1.15.0`, all pages `?v=1.15.0`.
+* **Profile copy:** stat 15+; About and Why card 03 say modern AI tools are used effectively and
+  actually derive value; Human skills gains "Practical AI leverage"; Contact note adds 7,500+
+  LinkedIn connections. Mirrored in llms.txt, llms-full.txt, README, SECURITY (5 pages, 39 links),
+  ARCHITECTURE, FLOW, flow.svg, JSON-LD.
+* **Numbers stay honest:** 15+ counts the public GitHub repos in total (main work plus weekend and
+  exploratory repos), not a padded catalogue.
+
 ## 2026-12-19 — v1.14.0: 16 public projects catalogue, merged 1 Bit Speech project with two approaches
 
 * **Work section restructured (ponytail):** six featured projects keep the big card + detail page

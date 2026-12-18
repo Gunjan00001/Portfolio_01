@@ -12,7 +12,7 @@
    ============================================================ */
 'use strict';
 
-const CACHE = 'portfolio-1.14.0';
+const CACHE = 'portfolio-1.15.0';
 const MAX_AGE_MS = 48 * 60 * 60 * 1000; // 48 hour cache limit
 
 // Precached shell: pages, styles, script, backdrop and self hosted fonts.
@@ -23,10 +23,8 @@ const PRECACHE = [
   'projects/schluesselbild.html',
   'projects/scene-change-3d.html',
   'projects/mini-os-kernel.html',
-  'projects/cicr-inventory.html',
-  'projects/amazon-ml-challenge.html',
-  'style.css?v=1.14.0',
-  'main.js?v=1.14.0',
+  'style.css?v=1.15.0',
+  'main.js?v=1.15.0',
   'assets/room.svg',
   'assets/fonts/fraunces-latin.woff2',
   'assets/fonts/fraunces-italic-latin.woff2',

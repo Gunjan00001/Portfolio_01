@@ -20,7 +20,7 @@ Status: open to product-driven work (product-driven work or early career roles i
 Contact
 - Email: gunjanp520@gmail.com
 - GitHub: https://github.com/Gunjan00001
-- LinkedIn: https://www.linkedin.com/in/gunjan-pal-796093284/
+- LinkedIn: https://www.linkedin.com/in/gunjan-pal-796093284/ (7,500+ connections)
 - X: https://x.com/Gunjanpaljii
 
 Leadership and clubs
@@ -39,7 +39,7 @@ My path runs through four lanes: robotics, machine learning, applied AI and forw
 
 Numbers shown on the site
 - Focus areas: 4 (robotics, ML, AI, FDE)
-- Public projects: 16 (6 featured with full pages, 10 more in the catalogue)
+- Public projects: 15+ (4 main featured with full pages, weekend builds and more open source repos on GitHub)
 - Year of study: 3rd year, B.Tech, 6th semester
 
 Currently working on (rotating notes on the site)
@@ -87,6 +87,7 @@ Forward Deployed
 - Languages: Rust, C#, Python (APIs, XR, systems, scripting)
 
 Human skills
+- Practical AI leverage: uses modern AI tools effectively and derives real value
 - Accountability: owns the outcome, not just the task
 - Responsibility: steps up when something breaks
 - Taking ownership: drives work past the job description
@@ -129,7 +130,7 @@ Leadership and clubs
 - Jaypee Youth Club: the college management club
 
 ===============================================================================
-4. PROJECTS (16 public projects: 6 featured with full pages, 10 more in the catalogue)
+4. PROJECTS (4 main projects with full write ups, weekend builds and experiments, 15+ public projects on GitHub)
 ===============================================================================
 
 -------------------------------------------------------------------------------
@@ -193,92 +194,45 @@ A deterministic tick based discrete event simulator in Rust: processes have stat
 References: Operating Systems: Three Easy Pieces, The Little Book of Semaphores, Linux kernel scheduler documentation.
 
 -------------------------------------------------------------------------------
-P.05 CICR Inventory Hub
-Page: https://gunjan00001.github.io/Portfolio_01/projects/cicr-inventory.html
+SIDE BUILDS AND WEEKEND PROJECTS (compact entries on the site)
+-------------------------------------------------------------------------------
+
+CICR Inventory Hub (Full stack, robotics club tool)
 Live demo: https://cicrinventory.vercel.app/
+LinkedIn post: https://lnkd.in/p/g3u96jhd
 Repo: https://github.com/Gunjan00001/cicr_inventory
-Tags: Web, Full Stack, Robotics Club
-
-In plain words: a robotics club owns hundreds of microcontrollers, sensors and actuators, and people borrow them. This is the live system that tracks every part, reserves it, approves who gets it, and stops the same board from being promised to two teams at once.
-It is the official inventory and hardware allocation system for the Creative and Innovation Cell in Robotics vault (JIIT): live stock counts, reservations, issue requests, borrow and return logging, full transaction history, an admin control centre and a 54 component robotics catalog with a 500 unit ceiling.
-Method highlights: student signup restricted to @mail.jiit.ac.in and held PENDING until admin approval; RBAC middleware between students, admins and two locked master superadmins; backend refuses to start without JWT_SECRET; atomic SQL concurrency guards on available_quantity prevent double borrowing; request de-duplication and submit locks; tamper proof read only borrower prefill; optimistic one click approvals; cold start session recovery; Redis sessions, read/write database split, 30 s API response cache and 15 s backend memory cache; BullMQ email queue with Nodemailer; React free Vite frontend with Three.js vault view and CanvasFX themes including a 60 FPS physics Sakura petals engine and cinematic Avenger theme.
+The official inventory and hardware allocation platform for the Creative and Innovation Cell in Robotics vault. It tracks a 54 item robotics catalog with a 500 unit limit, live stock counts, reservations, issue requests, borrow and return logs, approvals and full transaction history. Student signup is restricted to @mail.jiit.ac.in and held PENDING until admin approval; RBAC separates students, admins and two locked master superadmins; the backend refuses to start without JWT_SECRET; atomic SQL concurrency guards on available_quantity stop double borrowing; request de-duplication, submit locks and optimistic one click approvals keep the flow fast; Redis sessions, read and write database split, 30 s API response cache, 15 s memory cache and BullMQ email queue handle speed and mail; the React free Vite frontend adds a Three.js vault view and CanvasFX themes including a 60 FPS physics Sakura engine. Current release v2.8.0, live and used by the club.
 Stack: Vite, Three.js, Node.js / Express, Supabase PostgreSQL, Redis, BullMQ, Nodemailer, JWT + RBAC, Vercel + Render.
-Status: current release v2.8.0, live at cicrinventory.vercel.app.
-References: Supabase docs, BullMQ docs, Three.js docs, OWASP JSON Web Token cheat sheet, Express docs.
 
--------------------------------------------------------------------------------
-P.06 Amazon ML Challenge 2026
-Page: https://gunjan00001.github.io/Portfolio_01/projects/amazon-ml-challenge.html
-Repo: https://github.com/Gunjan00001/amazon-hackathon
-Tags: Machine Learning, Entity Resolution
+RootsSecure, NRI Plot Sentinel (Edge AI, Android, hackathon build)
+Org: https://github.com/RootsSecure
+Edge and cloud platform: https://github.com/RootsSecure/algo_main
+Android command center: https://github.com/RootsSecure/app
+A plot security system for NRI owners split across two public repos. algo_main is the Python edge and cloud platform: Raspberry Pi camera nodes run computer vision locally to detect threats such as illegal earth moving and escalate structured alerts, with live feeds, historical incident timelines and algorithmic threat triage. app is a local first Kotlin Android command center with Jetpack Compose and MVVM, JWT login to the backend, live alerts and telemetry from the camera nodes, and instant notifications with photo proof and AI reasoning.
+Stack: Python, Kotlin, Jetpack Compose, MVVM, YOLO, Raspberry Pi, MQTT, FastAPI.
 
-In plain words: the same business is written ten different ways in two noisy lists. The task is to match each messy record to the right entry in a clean reference list, where being wrong is expensive and the score (macro F0.5) punishes false matches the hardest.
-Problem: business entity resolution, matching noisy records from Source 2 and Source 3 to the deduplicated Source 1 reference, scored by precision heavy macro F0.5.
-Method: blocking and candidate generation; char 3 TF-IDF similarity features plus RapidFuzz string signals; LightGBM and XGBoost benchmarked on sampled labelled pairs; per country and singleton calibration; calibrated test submission validated; multilingual embedding features tried on a Colab T4 rejected by their gate and documented.
-Results: status v2.0.0, pipeline shipped and submitted; public leaderboard macro F0.5 = 0.811; adopted local matcher reaches 0.8577 held out full candidate macro F0.5 against a 0.8488 baseline; validator PASS. docs/RESULTS.md and docs/HANDOVER.md record metrics, LFS deliverables and how to restore a working state.
-Stack: Python, pandas, pyarrow, numpy, scikit-learn, LightGBM, XGBoost, RapidFuzz, pytest, Git LFS.
-Reading: Fellegi and Sunter (1969) record linkage; LightGBM (NeurIPS 2017); XGBoost (arXiv:1603.02754); scikit learn (JMLR 2011); Precision Recall plot (PLOS ONE 2015).
-
--------------------------------------------------------------------------------
-MORE PUBLIC PROJECTS (compact entries, all open source on GitHub)
--------------------------------------------------------------------------------
-
-P.07 Cloud Student Attendance System
-Repo: https://github.com/Gunjan00001/Cloud-Based-Student-Attendance-Management-System
-A cloud hosted attendance register for one institution: admins manage users, courses and enrollments, teachers take present or absent roll call, students view their own attendance. Every write goes to a Supabase Postgres primary while read heavy lists and reports are served from a streaming read replica.
-Stack: Next.js 15, Auth.js v5, Drizzle ORM, Tailwind CSS 4, Supabase (primary + read replica), Docker, unit and E2E tests.
-
-P.08 Mini Linux Shell with Process Manager
-Repo: https://github.com/Gunjan00001/Mini-Linux-Shell-with-Process-Manager
-A teaching grade Linux shell in C++17 that implements the mechanisms itself: fork, execvp, waitpid, pipes, dup2 redirection, terminal job control with process groups, SIGCHLD reaping through a self pipe, and a /proc process monitor with sampled CPU, virtual and resident memory. Latest tagged release v1.1.2, CI, ctest and a pty smoke test.
-Stack: C++17, POSIX system calls, Linux /proc, CMake, GitHub Actions CI.
-
-P.09 Market Watch
+Market Watch (Web, fintech weekend build)
 Repo: https://github.com/Gunjan00001/live-stock-dashboard
-A read only NSE and BSE market data dashboard: live prices stream end to end from Angel One SmartAPI Smart Stream through a Fastify backend and WebSocket to the browser, with full universe search, per user watchlists, historical candles and a small investing library. TypeScript pnpm monorepo: Next.js 15 + React 19 frontend on Vercel, Fastify 5 + ws backend on Render, optional Redis and PostgreSQL, Docker image.
+A read only NSE and BSE market dashboard: live prices stream from Angel One SmartAPI through a Fastify WebSocket backend to a Next.js 15 and React 19 frontend, with full universe search, per user watchlists, historical candles and a small investing library. TypeScript monorepo with optional Redis and PostgreSQL and a Docker image.
 Stack: TypeScript, Next.js 15, Fastify 5, WebSocket, Redis, PostgreSQL.
 
-P.10 RootsSecure: Edge and Cloud Sentinel
-Repo: https://github.com/Gunjan00001/Hackster_code
-An end to end digital watchtower for NRI plot owners: an edge camera node (Arduino UNO Q with YOLO and OpenCV) turns field triggers into low latency JSON alerts over MQTT and HTTP, while a cloud backend keeps live feeds, incident timelines and algorithmic threat triage so owners abroad see what is happening on their land.
-Stack: Python, FastAPI, YOLO / OpenCV, MQTT, Arduino UNO Q.
+Cloud Student Attendance System (Web, cloud)
+Repo: https://github.com/Gunjan00001/Cloud-Based-Student-Attendance-Management-System
+A cloud hosted attendance register for one institution: admins manage users, courses and enrollments, teachers take present or absent roll call and students view their own attendance. Every write goes to a Supabase Postgres primary while read heavy lists and reports are served from a streaming read replica, wrapped in a Next.js 15, Auth.js v5, Drizzle ORM and Tailwind CSS 4 stack with unit, E2E and Docker tests.
+Stack: Next.js 15, Auth.js v5, Drizzle ORM, Tailwind CSS 4, Supabase, Docker.
 
-P.11 RootsSecure: Android Command Center
-Repo: https://github.com/Gunjan00001/hackster_app_code
-A native Android command centre for the RootsSecure edge system: Jetpack Compose and MVVM screens sign in with JWT to the FastAPI backend, pull live alerts and telemetry from Arduino UNO Q camera nodes, and deliver instant notifications with visual proof and AI reasoning such as illegal earth moving detected for more than five frames.
-Stack: Kotlin, Jetpack Compose, MVVM, JWT, FastAPI.
+Mini Linux Shell with Process Manager (Systems, C++17)
+Repo: https://github.com/Gunjan00001/Mini-Linux-Shell-with-Process-Manager
+A teaching grade Linux shell in C++17 that implements the mechanisms itself: fork, execvp, waitpid, pipes, dup2 redirection, terminal job control with process groups, SIGCHLD reaping through a self pipe, and a /proc process monitor with sampled CPU and memory. Latest tag v1.1.2 with CI, ctest and a pty smoke test.
+Stack: C++17, POSIX system calls, Linux /proc, CMake, GitHub Actions CI.
 
-P.12 ClearSight Vision Engine
-Repo: https://github.com/Gunjan00001/ClearSight-Engine
-A real time C++17 inference pipeline for constrained edge hardware such as Raspberry Pi 4: chains a PyTorch trained image restoration model with YOLOv8 detection through ONNX Runtime, exposes bounding boxes and confidences over gRPC, and benchmarks FP32 and INT8 quantization trade offs with an integration test.
-Stack: C++17, ONNX Runtime, OpenCV 4, gRPC, YOLOv8, Raspberry Pi.
-
-P.13 OmniSight: All Weather Vision
-Repo: https://github.com/Gunjan00001/Clear-Vision
-Real time adverse weather image restoration for autonomous perception: distils two specialized Restormer teachers (BDD100k and Cityscapes) into a lightweight U-Net with a composite loss, keeping YOLOv8 and ByteTrack detection reliable in rain, fog and low light, and adds weight space model blending with no inference overhead.
-Stack: Python, PyTorch, Restormer, U-Net, YOLOv8, ByteTrack.
-
-P.14 Multi Object Tracking Engine
-Repo: https://github.com/Gunjan00001/mot-tracker
-A production grade C++17 ByteTrack implementation with Kalman filtering, Hungarian assignment and a gRPC interface for UAV and edge video: handles occlusion and fast motion at 30+ FPS on CPU with no GPU, ships as a shared library libbytetrack.so, with unit tests for Kalman, Hungarian, IoU and the tracker plus an FPS and ID switch benchmark.
-Stack: C++17, ByteTrack, Kalman filter, Hungarian algorithm, OpenCV, gRPC, CMake.
-
-P.15 Aerial Perception
-Repo: https://github.com/Gunjan00001/aerial-perception
-An end to end drone vision pipeline: a Raspberry Pi camera feed is processed with YOLOv8 to detect pedestrians, cars, buses and trucks from the air, each detection is geo located, and the result is sent to the flight controller over MAVLink or to a ground station in real time for aerial reconnaissance.
-Stack: Python, YOLOv8, Raspberry Pi, MAVLink, OpenCV.
-
-P.16 Course-O-Rama
-Repo: https://github.com/Gunjan00001/Course-O-Rama
-An early machine learning project that recommends courses from what a learner needs, built as a compact web app: the starting point for the recommender side of my ML practice.
-Stack: HTML, Machine Learning, Recommender.
+More public projects: 15+ public projects in total are on GitHub at https://github.com/Gunjan00001?tab=repositories (vision restoration, multi object tracking, aerial perception, entity resolution, course recommender and more open source repos).
 
 ===============================================================================
 5. SITE MAP
 ===============================================================================
 - https://gunjan00001.github.io/Portfolio_01/ (home)
-- https://gunjan00001.github.io/Portfolio_01/projects/asr-one-bit.html
-- https://gunjan00001.github.io/Portfolio_01/projects/asr-one-bit-qwen.html
+- https://gunjan00001.github.io/Portfolio_01/projects/asr.html
 - https://gunjan00001.github.io/Portfolio_01/projects/schluesselbild.html
 - https://gunjan00001.github.io/Portfolio_01/projects/scene-change-3d.html
 - https://gunjan00001.github.io/Portfolio_01/projects/mini-os-kernel.html

@@ -18,7 +18,7 @@ flowchart TD
 
   subgraph PAGES["GitHub Pages · static CDN · HTTPS + HSTS"]
     H["index.html"]
-    PR["projects/*.html · 6 featured project pages"]
+    PR["projects/*.html · 4 main project pages"]
     CSS["style.css + assets/room.svg"]
     JS["main.js"]
     F["assets/fonts/*.woff2 · self hosted"]
@@ -50,7 +50,7 @@ flowchart TD
       Q["Native baseline res · adaptive 0.82x-1.12x · 32 fps throttle"]
     end
     subgraph CACHE["Cache limiter · sw.js · 48 h"]
-      C1["install: precache 16 shell files, stamp x-sw-stored, skipWaiting"]
+      C1["install: precache 14 shell files, stamp x-sw-stored, skipWaiting"]
       C2["fetch: cache-first while < 48 h · expired → network refresh"]
       C3["offline: stale copy · new release: bump CACHE + ?v= → old cache deleted"]
     end
@@ -70,7 +70,7 @@ flowchart TD
   subgraph AGENT["Agent and SEO layer"]
     SEO1["JSON-LD ProfilePage + Person + ItemList · SoftwareSourceCode per project"]
     SEO2["Canonical + OG + author + robots meta"]
-    SEO3["robots.txt open to AI crawlers · sitemap.xml 7 URLs"]
+    SEO3["robots.txt open to AI crawlers · sitemap.xml 5 URLs"]
     SEO4["llms.txt compact · llms-full.txt full site text"]
   end
 
@@ -159,8 +159,8 @@ flowchart TD
 * Project cards: hover/focus shows the spec sheet (Problem / Approach / Stack) and a scanner
   sweep; Details toggles `aria-expanded` and expands outcome, chips and repo link; the title
   opens the project page.
-* Work also lists ten more public projects as compact `.more-card` entries (result summary, stack chips, repo link).
-* Project pages (6): plain-words lede → The idea → How it works (numbered steps) → Stack →
+* Work also lists a lighter weekend builds list of `.side-item` entries (CICR Inventory Hub with LinkedIn post, RootsSecure org plus algo_main and app, Market Watch, Cloud Student Attendance System, Mini Linux Shell) and a 15+ public projects on GitHub line.
+* Project pages (4): plain-words lede → The idea → How it works (numbered steps) → Stack →
   Results / status → Reading (real papers) → next / all projects.
 
 ### 7. Agent and crawler flow
@@ -180,7 +180,7 @@ GitHub Pages builds → verify the live site returns 200 with the new assets.
 1. On HTTPS or localhost `main.js → initCache()` registers `sw.js` at root scope
    (`../sw.js` from project pages), with `updateViaCache: 'none'` and an immediate
    `registration.update()`.
-2. `install` fetches the 16 precache entries (home, 6 project pages, CSS, JS, room.svg, 5 fonts)
+2. `install` fetches the 14 precache entries (home, 4 project pages, CSS, JS, room.svg, 5 fonts)
    with `cache: 'reload'`, stamps each with `x-sw-stored`, and calls `skipWaiting()`.
    `activate` deletes old `portfolio-*` caches and claims clients.
 3. Each same-origin GET navigation or static asset is served **cache-first** while its

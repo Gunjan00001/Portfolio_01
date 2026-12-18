@@ -38,7 +38,7 @@
   <text x="52" y="64" class="ht">GUNJAN PORTFOLIO · SYSTEM FLOW &amp; ARCHITECTURE</text>
   <text x="52" y="88" class="s">static site on GitHub Pages · zero build step · zero third party runtime requests · docs/FLOW.md + docs/ARCHITECTURE.md</text>
   <rect x="1370" y="44" width="180" height="30" rx="15" fill="#101319" stroke="#d4a15f" stroke-width="1.5"/>
-  <text x="1460" y="64" text-anchor="middle" class="t" style="fill:#d4a15f">v1.14.0 · main</text>
+  <text x="1460" y="64" text-anchor="middle" class="t" style="fill:#d4a15f">v1.15.0 · main</text>
 
   <!-- ============ ROW 1: clients -> github pages ============ -->
   <rect x="40" y="112" width="330" height="190" class="box"/>
@@ -56,7 +56,7 @@
   <text x="448" y="140" class="h">GitHub Pages · static CDN (HTTPS + HSTS, main / root)</text>
   <g class="t">
     <rect x="448" y="154" width="210" height="34" class="chip"/><text x="460" y="176">index.html</text>
-    <rect x="668" y="154" width="220" height="34" class="chip"/><text x="680" y="176">projects/*.html (6 project pages)</text>
+    <rect x="668" y="154" width="220" height="34" class="chip"/><text x="680" y="176">projects/*.html (4 main project pages)</text>
     <rect x="898" y="154" width="258" height="34" class="chip"/><text x="910" y="176">style.css + assets/room.svg</text>
     <rect x="448" y="196" width="220" height="34" class="chip"/><text x="460" y="218">main.js (rAF + GLSL hero)</text>
     <rect x="678" y="196" width="238" height="34" class="chip"/><text x="690" y="218">assets/fonts/*.woff2 (self hosted)</text>
@@ -183,7 +183,7 @@
   </g>
   <g class="t">
     <rect x="64" y="846" width="760" height="54" class="chip"/>
-    <text x="78" y="868">Project page (x6):  plain-words lede → The idea → How it works (steps) → Stack →</text>
+    <text x="78" y="868">Project page (x4):  plain-words lede → The idea → How it works (steps) → Stack →</text>
     <text x="78" y="886">Results / status → Reading (real papers) → next / all projects · CSP + JSON-LD + shared css/js</text>
     <rect x="840" y="846" width="696" height="54" class="chip"/>
     <text x="854" y="868">Project card: hover spec sheet (Problem / Approach / Stack) · Details + expands outcome,</text>
@@ -196,14 +196,14 @@
   <text x="64" y="968" class="h">Agent &amp; SEO layer · readable without JavaScript</text>
   <g class="t">
     <text x="64" y="996">JSON-LD</text>
-    <text x="170" y="996" class="s">index: ProfilePage + WebSite + Person (knowsAbout, memberOf, sameAs, seeks) + ItemList (6)</text>
+    <text x="170" y="996" class="s">index: ProfilePage + WebSite + Person (knowsAbout, memberOf, sameAs, seeks) + ItemList (4)</text>
     <text x="170" y="1014" class="s">projects: SoftwareSourceCode (repo, language, keywords, author)</text>
     <text x="64" y="1040">Meta</text>
     <text x="170" y="1040" class="s">title, description, canonical, OG, author, robots, CSP, referrer, theme-color, favicon</text>
     <text x="64" y="1066">robots.txt</text>
     <text x="170" y="1066" class="s">all crawlers allowed; explicit allows for GPTBot, ClaudeBot, PerplexityBot, CCBot…</text>
     <text x="64" y="1092">sitemap.xml</text>
-    <text x="170" y="1092" class="s">7 URLs · lastmod · referenced from robots.txt</text>
+    <text x="170" y="1092" class="s">5 URLs · lastmod · referenced from robots.txt</text>
     <text x="64" y="1118">llms.txt</text>
     <text x="170" y="1118" class="s">compact profile, status "open to product-driven work", skills, 5 projects, hero note</text>
     <text x="64" y="1144">llms-full.txt</text>
@@ -211,7 +211,7 @@
     <text x="64" y="1170">Sync rule</text>
     <text x="170" y="1170" class="s">AGENTS rule 14: content change → update JSON-LD, llms files, sitemap, robots</text>
     <text x="64" y="1200" class="s">All facts are real HTML text (no text in images, no JS-only content); numbers: 4 focus areas,</text>
-    <text x="64" y="1218" class="s">16 public projects, 3rd year B.Tech (6th semester); no invented experience.</text>
+    <text x="64" y="1218" class="s">15+ public projects, 3rd year B.Tech (6th semester); no invented experience.</text>
     <text x="64" y="1246" class="s">Resume link is the one remaining placeholder (aria-disabled) until the PDF is added.</text>
   </g>
 
@@ -231,7 +231,7 @@
     <rect x="1186" y="1134" width="350" height="30" class="chip"/><text x="1198" y="1154">.nojekyll · canonical URLs · valid JSON-LD</text>
     <rect x="836" y="1172" width="340" height="30" class="chip"/><text x="848" y="1192">docs append-only logs.md · tags major.minor.bugs</text>
     <rect x="1186" y="1172" width="350" height="30" class="chip"/><text x="1198" y="1192">responsive matrix 320 → 1920 · reduced motion</text>
-    <text x="836" y="1234" class="s">Quality gate before every tag: node --check main.js · JSON-LD parse on all 7 pages · dash scan ·</text>
+    <text x="836" y="1234" class="s">Quality gate before every tag: node --check main.js · JSON-LD parse on all 5 pages · dash scan ·</text>
     <text x="836" y="1252" class="s">secret + sink scan · overflow audit (6 pages × 6 widths) · live HTTP 200 check on Pages.</text>
   </g>
 
