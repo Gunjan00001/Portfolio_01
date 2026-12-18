@@ -1347,6 +1347,25 @@
   }
 
   /* ------------------------------------------------------------
+     Cache limiter — registers sw.js: same-origin shell and assets are
+     cached and served cache-first for up to 48 hours, then refreshed
+     from the network (the policy + versioned precache live in sw.js)
+     ------------------------------------------------------------ */
+  function initCache() {
+    if (!('serviceWorker' in navigator)) return;
+    if (location.protocol !== 'https:' && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') return;
+    const inProjects = /\/projects\//.test(location.pathname);
+    const swUrl = inProjects ? '../sw.js' : 'sw.js';
+    const register = () => {
+      navigator.serviceWorker.register(swUrl, { updateViaCache: 'none' })
+        .then(reg => { if (reg && reg.update) reg.update().catch(() => {}); })
+        .catch(() => { /* offline or blocked: normal HTTP caching still applies */ });
+    };
+    if (document.readyState === 'complete') register();
+    else addEventListener('load', register, { once: true, passive: true });
+  }
+
+  /* ------------------------------------------------------------
      Boot
      ------------------------------------------------------------ */
   initReveal();
@@ -1362,5 +1381,6 @@
   initCopy();
   initClock();
   initPlaceholders();
+  initCache();
   wake(); // pick up initial scrollDirty (progress hairline + ghost numbers)
 })();

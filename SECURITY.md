@@ -1,6 +1,6 @@
 # SECURITY.md
 
-Security posture and the checks run on this portfolio (last reviewed 2026-12-16, release 1.4.0).
+Security posture and the checks run on this portfolio (last reviewed 2026-12-19, release 1.13.0).
 
 ## What this site is
 
@@ -25,7 +25,7 @@ GitHub, LinkedIn, X, arXiv, Hugging Face, NIST, ISO and other references. No inb
 
 * **Content Security Policy** (meta tag on all 6 pages, enforced in browsers):
   `default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:;
-  font-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests`
+  font-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests`
   `'unsafe-inline'` for styles is required by inline `style` attributes and the `<noscript>`
   fallback; it is not needed nor granted for scripts. Verified in Chrome: no site resource blocked.
 * **Referrer policy**: `<meta name="referrer" content="strict-origin-when-cross-origin">`.
@@ -42,6 +42,10 @@ GitHub, LinkedIn, X, arXiv, Hugging Face, NIST, ISO and other references. No inb
 * **Transport**: GitHub Pages enforces HTTPS and sends `Strict-Transport-Security:
   max-age=31556952`; plain HTTP redirects with 301 to HTTPS; TLS verification passes. All
   `href` and `src` values are HTTPS, relative or `mailto:` (no mixed content).
+* **Service worker cache (`sw.js`)**: registered only on HTTPS or localhost; caches same-origin
+  GET responses only (cross-origin and `sw.js` itself are never cached), with a 48 hour maximum
+  age per entry; nothing leaves the browser and no credentials/PII are involved. Allowed by CSP
+  `worker-src 'self'`.
 * **Responsible disclosure contact**: `.well-known/security.txt` (RFC 9116) points to the email
   above with an expiry of 2027-12-31. Bump the `Expires` date when it is within a year.
 * **Agent facing files** (`llms.txt`, `llms-full.txt`, `robots.txt`, `sitemap.xml`, JSON-LD) are
@@ -57,7 +61,8 @@ GitHub, LinkedIn, X, arXiv, Hugging Face, NIST, ISO and other references. No inb
 | Inline event handler scan in all HTML | None found |
 | Insecure `http://` href or src scan | None found |
 | `target="_blank"` without `noopener noreferrer` | None (all 33 links hardened) |
-| CSP present on every page | Yes (6 of 6), tested in Chrome with zero site violations |
+| CSP present on every page | Yes (6 of 6), tested in Chrome with zero site violations; `worker-src 'self'` allows the same-origin service worker |
+| Service worker scope | Root scope, same-origin GET only, 15 precached entries, 48 h TTL expiry refresh verified |
 | Third party requests at runtime | Zero (font files served from `assets/fonts/`) |
 | Live headers `curl -sI https://gunjan00001.github.io/Portfolio_01/` | `Strict-Transport-Security: max-age=31556952`, `Content-Type: text/html; charset=utf-8`; HTTP to HTTPS 301 |
 | TLS verification (`curl` ssl_verify_result) | 0 (valid), scheme https |

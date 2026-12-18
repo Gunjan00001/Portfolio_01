@@ -38,7 +38,7 @@
   <text x="52" y="64" class="ht">GUNJAN PORTFOLIO · SYSTEM FLOW &amp; ARCHITECTURE</text>
   <text x="52" y="88" class="s">static site on GitHub Pages · zero build step · zero third party runtime requests · docs/FLOW.md + docs/ARCHITECTURE.md</text>
   <rect x="1370" y="44" width="180" height="30" rx="15" fill="#101319" stroke="#d4a15f" stroke-width="1.5"/>
-  <text x="1460" y="64" text-anchor="middle" class="t" style="fill:#d4a15f">v1.12.0 · main</text>
+  <text x="1460" y="64" text-anchor="middle" class="t" style="fill:#d4a15f">v1.13.0 · main</text>
 
   <!-- ============ ROW 1: clients -> github pages ============ -->
   <rect x="40" y="112" width="330" height="190" class="box"/>
@@ -97,7 +97,7 @@
   <text x="86" y="594" class="t">· portrait hero trims dead space</text>
   <text x="86" y="616" class="t">· prefers-reduced-motion gating</text>
   <text x="86" y="638" class="t">· footer / contact / project pages</text>
-  <rect x="82" y="654" width="264" height="26" class="chip"/><text x="94" y="671" class="s">?v=1.12.0 cache busting on css + js</text>
+  <rect x="54" y="654" width="300" height="26" class="chip"/><text x="64" y="671" class="s">sw.js cache-first 48 h TTL · refresh · ?v=1.13.0</text>
 
   <path d="M364,530 L392,530" class="flow"/>
 

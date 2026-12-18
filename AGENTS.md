@@ -73,7 +73,7 @@ No framework, no build step, no npm. Everything is `index.html` + `style.css` + 
     experience, numbers or results the owner does not have; see SECURITY.md and the resume rule.
 15. **Security baseline (do not weaken).**
     - Every page keeps the CSP meta: `default-src 'none'; script-src 'self'; style-src 'self'
-      'unsafe-inline'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none';
+      'unsafe-inline'; img-src 'self' data:; font-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none';
       upgrade-insecure-requests` and `<meta name="referrer" content="strict-origin-when-cross-origin">`.
       Test changes in a browser: zero CSP violations from site code.
     - Keep zero third party runtime requests (self hosted fonts in `assets/fonts/`).
@@ -92,6 +92,7 @@ No framework, no build step, no npm. Everything is `index.html` + `style.css` + 
 | `index.html` | Main page content + structure. |
 | `projects/*.html` | One deep dive page per project (plain words, method, stack, results, papers). |
 | `style.css` | Tokens, layout, CSS animations. |
+| `sw.js` | Service worker: same-origin cache-first shell + assets, 48 hour TTL, auto-refresh, offline fallback. |
 | `main.js` | rAF scheduler, WebGL GLSL hero robot (raymarched SDF, optics tracking, blink, click nod), scramble, typewriter, counters, tilt, magnetic button, cursor, ticker skew, nav/accent observer, copy-email, clock. |
 | `assets/fonts/*.woff2` | Self hosted Fraunces + IBM Plex Mono latin subsets (zero external requests). |
 | `assets/room.svg` | Landing backdrop: hand drawn sunset studio room (replaceable with the owner's reference image). |
@@ -122,8 +123,8 @@ expand, copy email toast, rail active state + accent morph (6 sections), no page
 grid, reduced-motion, self hosted fonts load, hero starts at the top on phones and tablets with
 no dead space, hero renders sharp at its native resolution baseline and only flexes 0.82x to
 1.12x before throttling to 32 fps. Validate the JSON-LD blocks parse,
-`llms-full.txt` names every project, CSP causes no site violations, and re-run the checks in
-SECURITY.md.
+`llms-full.txt` names every project, CSP causes no site violations, service worker registers and precaches
+(48 h TTL expiry refresh tested), and re-run the checks in SECURITY.md.
 
 Responsive matrix (no horizontal overflow, no clipped text, comfortable tap targets):
 320x568 · 375x812 · 768x1024 · 1024x768 · 1440x900 · 1920x1080 · 844x390 (short landscape).

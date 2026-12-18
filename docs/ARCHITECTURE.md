@@ -19,6 +19,7 @@ Related docs: [`FLOW.md`](FLOW.md) (flow diagram) · [`../README.md`](../README.
 | Honest content | Third year student facts only, no invented experience; `<!-- TODO: resume -->` marks anything awaiting the resume. |
 | Readable by people and agents | Real HTML text, JSON-LD on every page, `llms.txt` / `llms-full.txt`, open `robots.txt`, `sitemap.xml`. |
 | Logged | Every edit appends an entry to `logs.md`; versions are tagged `major.minor.bugs`. |
+| Cached with a limit | A same-origin service worker serves the shell cache-first for at most 48 hours per entry, then refreshes from the network. |
 
 ## 2. Repository map
 
@@ -32,7 +33,8 @@ Related docs: [`FLOW.md`](FLOW.md) (flow diagram) · [`../README.md`](../README.
 │  ├─ scene-change-3d.html    P.04 3D Scene Change Detection
 │  └─ mini-os-kernel.html     P.05 Mini OS Kernel Simulator
 ├─ style.css                  tokens, layout, CSS animations, @font-face, project page styles
-├─ main.js                    rAF scheduler, hero WebGL robot, all interactions
+├─ main.js                    rAF scheduler, hero WebGL robot, all interactions, cache registration
+├─ sw.js                      service worker: cache-first shell + assets, 48 h TTL, auto-refresh
 ├─ assets/
 │  ├─ room.svg                landing backdrop (hand drawn sunset studio)
 │  └─ fonts/                  5 woff2 latin subsets (Fraunces, IBM Plex Mono)
@@ -55,7 +57,9 @@ Related docs: [`FLOW.md`](FLOW.md) (flow diagram) · [`../README.md`](../README.
 ```
 
 Runtime dependency graph: `index.html` and `projects/*.html` → `style.css?v=…` + `main.js?v=…` →
-`assets/room.svg` + `assets/fonts/*.woff2`. Nothing else is requested at runtime.
+`assets/room.svg` + `assets/fonts/*.woff2`. Nothing else is requested at runtime. On HTTPS (or
+localhost) `main.js` also registers the same-origin service worker `sw.js` (optional cache layer,
+see section 7).
 
 ## 3. Page anatomy
 
@@ -140,7 +144,7 @@ work → bench → why → contact → footer/toast → project pages → respon
 One IIFE, strict mode, no globals, no network or storage access. Sections in file order:
 constants/helpers → scheduler → `splitName` → `initScramble` → WebGL (`VERT`, `FRAG`,
 `initScope`, `initHeroScope`) → reveals → counters → nav → cursor → tilt → magnet → scroll fx →
-typist → projects → copy → clock → placeholders → boot sequence.
+typist → projects → copy → clock → placeholders → cache (`initCache`) → boot sequence.
 
 ### 5.1 Scheduler
 
@@ -291,7 +295,48 @@ Origin `ro = (look.x*0.09, 0.14 + look.y*0.04, 3.2)`, target `(0, 0.06, 0)`, foc
 
 The HUD in `.hero-foot` (`#heroHud`) shows smoothed `OPTICS · YAW ±NN° · PITCH ±NN°` at 10 Hz.
 
-## 7. Other runtime modules
+## 7. Service worker cache limiter (sw.js, 48 hour cap)
+
+`sw.js` is an optional same-origin cache layer registered by `initCache()` in `main.js` on
+HTTPS or localhost (skipped on `file://` and when service workers are unavailable). Project
+pages register `../sw.js`, which resolves to the root script and therefore controls the whole
+site scope.
+
+| Setting | Value |
+|---|---|
+| Cache name | `portfolio-1.13.0` (bump with every release) |
+| Maximum age | `MAX_AGE_MS = 48 * 60 * 60 * 1000` (48 hours) per cached entry |
+| Entry timestamp | response header `x-sw-stored` = epoch ms when stored |
+| Precached shell (15 entries) | `./`, `index.html`, five `projects/*.html`, `style.css?v=…`, `main.js?v=…`, `assets/room.svg`, five `assets/fonts/*.woff2` |
+| Handled requests | same-origin GET navigations + static assets (`.css .js .svg .woff2 .png .jpg .webp .ico`); cross-origin and `sw.js` itself are never intercepted |
+| CSP | `worker-src 'self'` added alongside `script-src 'self'` on all six pages |
+
+**Lifecycle**
+1. `install`: fetch each precache URL with `cache: 'reload'`, stamp `x-sw-stored`, store, then
+   `skipWaiting()`.
+2. `activate`: delete every `portfolio-*` cache except the current one, then `clients.claim()`.
+3. `fetch` → `handle()`:
+   * **Hit and younger than 48 h** → serve the cached response directly (no network).
+   * **Hit but 48 h old or unstamped** → fetch fresh with `cache: 'no-cache'`; on success stamp
+     and replace; on network failure serve the stale copy (offline resilience).
+   * **Miss** → fetch from network, store (for navigations and static assets), return; a failed
+     navigation falls back to the cached `index.html`.
+   * Trailing-slash navigations (e.g. `/`) fall back to the cached `index.html` key.
+4. Registration uses `updateViaCache: 'none'` and calls `registration.update()` on each load, so
+   a changed `sw.js` is picked up at the next visit.
+
+**Release invalidation:** bumping `CACHE` (e.g. `portfolio-1.13.0` → `portfolio-1.14.0`) and the
+`?v=` precache values together with the page links makes the new worker download fresh files and
+drop old caches on activate, so a deploy appears on the next visit instead of waiting up to 48 h.
+Without a release, every entry still expires and refreshes automatically after 48 hours, and
+GitHub Pages' HTTP cache default (`max-age=600` + ETag) revalidates HTML every 10 minutes.
+
+**Tested locally** (127.0.0.1 is a secure context): worker active in root scope, cache
+`portfolio-1.13.0` with 15 entries, fresh entries kept their timestamps across a reload (cache
+hit), an entry aged to 49 h was refetched and restamped on the next reload, and project pages
+were controlled by the same root worker.
+
+## 8. Other runtime modules
 
 | Module | Element contract | Behaviour |
 |---|---|---|
@@ -311,7 +356,7 @@ The HUD in `.hero-foot` (`#heroHud`) shows smoothed `OPTICS · YAW ±NN° · PIT
 | scroll fx | `.progress`, `.sec-head`, `.ticker` | progress scaleX; ghost number `--num-y`; ticker skew `--skew` from scroll delta; timeline removed |
 | parallax | `.hero-name` | translate ±14/±8 px opposite pointer (`--hx`, `--hy`) |
 
-## 8. Accessibility
+## 9. Accessibility
 
 * `lang="en"`, one `h1` per page, ordered `h2`/`h3` sections, semantic `header`/`nav`/`main`/
   `section`/`article`/`footer`.
@@ -325,7 +370,7 @@ The HUD in `.hero-foot` (`#heroHud`) shows smoothed `OPTICS · YAW ±NN° · PIT
   accents is documented in `COLORS.md`.
 * Content is real text; no text is baked into images; nothing depends on JavaScript to be read.
 
-## 9. Content model
+## 10. Content model
 
 * Personal facts live in `index.html`. Anything awaiting the resume is marked
   `<!-- TODO: resume … -->`; search that marker before release. Currently: display name
@@ -338,7 +383,7 @@ The HUD in `.hero-foot` (`#heroHud`) shows smoothed `OPTICS · YAW ±NN° · PIT
 * Voice rules (see `AGENTS.md`): first person, plain, no hyphens or dashes in visible copy (short
   user approved string "product-driven" excepted), no neon, no marketing fluff.
 
-## 10. Agent and SEO layer
+## 11. Agent and SEO layer
 
 * **JSON-LD** (`application/ld+json`): home graph = `ProfilePage` + `WebSite` + `Person`
   (`name`, `alternateName`, `jobTitle`, `description`, `email`, `knowsAbout`, `memberOf`,
@@ -352,13 +397,13 @@ The HUD in `.hero-foot` (`#heroHud`) shows smoothed `OPTICS · YAW ±NN° · PIT
 * **Sync contract:** AGENTS rule 14 — every content change updates JSON-LD, `llms.txt`,
   `llms-full.txt`, sitemap and robots; covered by the release checklist.
 
-## 11. Security posture
+## 12. Security posture
 
 Summary only — details, check results and residual risk live in `SECURITY.md`.
 
 * Static read only site; no input handling, no server code, no cookies/auth/storage.
 * CSP meta on all six pages: `default-src 'none'; script-src 'self'; style-src 'self'
-  'unsafe-inline'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none';
+  'unsafe-inline'; img-src 'self' data:; font-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none';
   upgrade-insecure-requests`; referrer `strict-origin-when-cross-origin`.
 * Zero third party runtime requests; fonts self hosted.
 * Every new-tab link uses `rel="noopener noreferrer"`, HTTPS only.
@@ -369,7 +414,7 @@ Summary only — details, check results and residual risk live in `SECURITY.md`.
 * Platform: GitHub Pages enforces HTTPS + HSTS and redirects HTTP → HTTPS; custom response
   headers are not available on Pages (meta CSP/referrer cover the browser enforced parts).
 
-## 12. Quality checks and release runbook
+## 13. Quality checks and release runbook
 
 Checklist for every change (also in `AGENTS.md`):
 
@@ -385,11 +430,14 @@ Checklist for every change (also in `AGENTS.md`):
    hero content from the top with no dead space.
 6. Live: Pages status `built`, HTTP 200 for home, assets, docs, llms, robots, sitemap,
    security.txt; version query on assets matches the new tag.
-7. Append `logs.md` entry naming files, what changed, why and the tag; prepend `DECISIONS.md` for
-   non trivial choices; bump `?v=X.Y.Z` on `style.css` and `main.js` links in all six pages.
-8. Commit, tag `major.minor.bugs`, push `main` and the tag.
+7. Cache: bump `CACHE` and every `?v=` entry in `PRECACHE` inside `sw.js` together with the
+   `?v=X.Y.Z` links on all six pages; confirm the new worker activates and the old cache is
+   deleted (DevTools → Application → Cache Storage / Service Workers).
+8. Append `logs.md` entry naming files, what changed, why and the tag; prepend `DECISIONS.md` for
+   non trivial choices.
+9. Commit, tag `major.minor.bugs`, push `main` and the tag.
 
-## 13. Known limitations and troubleshooting
+## 14. Known limitations and troubleshooting
 
 | Symptom | Cause / fix |
 |---|---|
@@ -399,9 +447,11 @@ Checklist for every change (also in `AGENTS.md`):
 | Hero links not clickable | Drag mode must only start after > 6 px movement (delayed pointer capture). Never capture on `pointerdown` on the hero. |
 | Smooth scroll seems slow in automated tests | Headless/occluded tabs throttle rAF; verify in a normal focused window. |
 | JSON-LD / CSP issues | Run the parse check; CSP `style-src` needs `'unsafe-inline'` for inline style attributes; scripts stay `'self'`. |
+| Recruiter sees old files after a deploy | GitHub Pages caches HTML up to 10 min; the SW cache is replaced as soon as the new `sw.js` (bumped `CACHE`) activates on the next visit. A hard refresh forces it immediately. Check DevTools → Application → Cache Storage shows the new `portfolio-X.Y.Z` cache. |
+| Service worker not registered | Expected on `file://`, plain HTTP non-localhost, private mode or when the browser blocks storage. The site still works via normal HTTP caching. Verify `worker-src 'self'` is still in the CSP meta. |
 | Flow diagram out of date | Update `docs/flow.svg` and the Mermaid block in `docs/FLOW.md`, log the change, bump the version chip in the SVG. |
 
-## 14. Documentation index
+## 15. Documentation index
 
 | Doc | Audience | Content |
 |---|---|---|

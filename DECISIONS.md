@@ -2,6 +2,25 @@
 
 Running record of what was decided and why. Newest on top. Full history in `logs.md`.
 
+## 2026-12-19 — v1.13.0: 48 hour cache limiter (service worker)
+
+* **Request:** keep the site fast from the browser cache, but cap cache lifetime at 48 hours
+  and auto-refresh; updates should not leave recruiters on an old portfolio for days.
+* **Chosen mechanism:** a small same-origin service worker `sw.js` (Cache Storage API) layered
+  on top of GitHub Pages' HTTP caching (Pages sends `max-age=600` + ETag and cannot take custom
+  headers). It precaches 15 shell files (home, 5 project pages, CSS, JS with `?v=1.13.0`,
+  room.svg, 5 fonts), stamps each response with `x-sw-stored`, serves cache-first while younger
+  than `MAX_AGE_MS` (48 h), refreshes from the network when expired, and serves the stale copy if
+  offline. `CACHE` + `PRECACHE` version bump each release: the new worker installs a fresh cache
+  and deletes old `portfolio-*` caches, so updates appear on the next visit instead of waiting
+  48 h (Pages HTML cache is only 10 min anyway).
+* **Registration:** `main.js → initCache()` on HTTPS or localhost (`../sw.js` from project
+  pages so scope stays root), `updateViaCache: 'none'` + `registration.update()`. CSP gains
+  `worker-src 'self'` on all six pages; `sw.js` never caches cross-origin requests or itself.
+* **Verified locally:** root-scope worker active, 15 cached entries, fresh entries' timestamps
+  unchanged across reload (cache hit), entry aged to 49 h refetched/restamped on next reload,
+  project pages controlled by the same worker.
+
 ## 2026-12-18 — v1.12.0: production audit, detailed docs + flow diagram, robot life pass
 
 * **Production readiness audit** run across all six pages and the live site, written up in

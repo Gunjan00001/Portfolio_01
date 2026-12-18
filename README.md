@@ -36,6 +36,7 @@ Fastest path for an agent: read `https://gunjan00001.github.io/Portfolio_01/llms
 * **Why you should hire me**: a dedicated section with four evidence backed reasons: covers the whole stack, measures honestly, makes hard ideas easy to use, and owns outcomes while bringing people along. Each card links to proof on the site. Under it, a leadership strip lists Head of CICR (Creative and Innovation Cell in Robotics), Management Head of the Dronotics Club and Jaypee Youth Club (the management club of the college).
 * **Muted palette**: cool graphite black, warm paper ink, and four earth toned accents (ochre, sage, heather, clay) that morph as you move between sections. No neon, no background grid.
 * **Phone, tablet and desktop**: fluid type, single column layouts under 900px, bottom pill nav on small screens, larger tap targets on touch, compressed hero for short landscape screens, wider layout for large monitors.
+* **Cache with a 48 hour limit**: a same-origin service worker (`sw.js`) precaches the pages, styles, script, room backdrop and fonts, serves them cache-first for up to 48 hours, then refreshes from the network. Each release bumps the cache name and `?v=` query so updates appear on the next visit instead of waiting out the limit.
 * **Respectful defaults**: `prefers-reduced-motion` gets a still frame and static content, touch devices skip cursor and tilt, everything works without JavaScript.
 
 ## Projects
@@ -113,6 +114,7 @@ Before editing anything, read the project docs:
   Adaptive scaling stays within 0.82x to 1.12x of that baseline and then throttles to about
   32 fps rather than blurring the robot.
 * If WebGL is unavailable the hero falls back to a soft glow instead of breaking.
+* Caching: service worker cache-first fast loads with a 48 hour limit per entry, auto-refresh after expiry, and instant invalidation on each release via the cache version bump.
 * Hardening: strict CSP meta on every page (`script-src 'self'`, no third party origins), self
   hosted fonts, `rel="noopener noreferrer"` on every new tab link, no secrets in repo or history.
   Details and the full check log live in [`SECURITY.md`](SECURITY.md).

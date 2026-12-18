@@ -49,7 +49,13 @@ flowchart TD
       L["key + fill + rim lights → tone map → premultiplied alpha"]
       Q["Native baseline res · adaptive 0.82x-1.12x · 32 fps throttle"]
     end
-    subgraph UI["Interaction map"]
+    subgraph CACHE["Cache limiter · sw.js · 48 h"]
+      C1["install: precache 15 shell files, stamp x-sw-stored, skipWaiting"]
+      C2["fetch: cache-first while < 48 h · expired → network refresh"]
+      C3["offline: stale copy · new release: bump CACHE + ?v= → old cache deleted"]
+    end
+
+  subgraph UI["Interaction map"]
       I1["pointermove → head yaw / pitch / roll, body, pupils"]
       I2["drag > 6px → 360° orbit + inertia"]
       I3["tap / click → nod + wave right arm"]
@@ -83,6 +89,8 @@ flowchart TD
   CLIENTS --> PAGES
   JS --> SCHED
   SCHED --> HERO
+  SCHED -. registers .-> CACHE
+  CACHE --> HTMLCSS
   UI --> SCHED
   HERO --> JOURNEY
   PAGES --> AGENT
@@ -166,3 +174,20 @@ Edit → append `logs.md` → sync docs/llms/JSON-LD → bump the `?v=X.Y.Z` que
 `main.js` links → run checks (`node --check main.js`, JSON-LD parse, dash scan, secret + sink
 scan, overflow audit, live checks) → commit → tag `major.minor.bugs` → push `main` and the tag →
 GitHub Pages builds → verify the live site returns 200 with the new assets.
+
+### 9. Cache limiter flow (sw.js, 48 hours)
+1. On HTTPS or localhost `main.js → initCache()` registers `sw.js` at root scope
+   (`../sw.js` from project pages), with `updateViaCache: 'none'` and an immediate
+   `registration.update()`.
+2. `install` fetches the 15 precache entries (home, 5 project pages, CSS, JS, room.svg, 5 fonts)
+   with `cache: 'reload'`, stamps each with `x-sw-stored`, and calls `skipWaiting()`.
+   `activate` deletes old `portfolio-*` caches and claims clients.
+3. Each same-origin GET navigation or static asset is served **cache-first** while its
+   `x-sw-stored` age is under 48 hours.
+4. Once an entry is 48 hours old it is fetched fresh with `cache: 'no-cache'`, re-stamped and
+   replaced; if the network fails the stale copy is returned. A navigation miss falls back to
+   the cached `index.html`.
+5. Each release bumps `CACHE` and the `?v=` precache list in `sw.js` together with the page
+   links, so the new worker swaps caches on the next visit (updates do not have to wait 48 h).
+6. Cross-origin requests and `sw.js` itself are never cached; CSP `worker-src 'self'` allows the
+   worker.
