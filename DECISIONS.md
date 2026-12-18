@@ -2,6 +2,30 @@
 
 Running record of what was decided and why. Newest on top. Full history in `logs.md`.
 
+## 2026-12-19 — v1.16.0: RootsSecure replaces Mini OS as main P.04, weekend builds become 1 to 2 liners with expandable Details, Amazon added, 7,500+ badge
+
+* **User steer:** add amazon-hackathon to Weekend builds; shorten those entries to 1 or 2 liners
+  that expand like main projects with full descriptions; move Mini OS Kernel Simulator out of main
+  projects; put RootsSecure (NRI Plot Sentinel) in main projects; highlight 7,500+ connections a
+  little more.
+* **Main projects:** ASR, Schlüsselbild, 3D Scene Change Detection, RootsSecure. New
+  `projects/rootssecure.html` built strictly from the RootsSecure org READMEs (`algo_main` and
+  `app`); `projects/mini-os-kernel.html` removed. Next chain updated on the scene page and the new
+  page loops to asr. RootsSecure was already a side item, so it simply moved up and got a full page.
+* **Weekend builds:** six `.side-item` entries (CICR Inventory Hub, Amazon ML Challenge 2026,
+  Market Watch, Cloud Student Attendance System, Mini Linux Shell, Mini OS Kernel Simulator) each
+  with a 1 or 2 line summary and a `Details` toggle. Reused the main card mechanism: `main.js`
+  `initProjects()` now checks `closest('.project, .side-item')`; new `.side-expand` /
+  `.side-detail` styles reuse the same `0fr` to `1fr` grid transition and plus to cross rotation.
+  The old always-visible long copy, stack and links moved inside the expander.
+* **LinkedIn highlight:** replaced the plain contact note with a clay pill link badge
+  "7,500+ connections on LinkedIn ↗" followed by the short helper sentence. Same link, more visual
+  weight, no new section.
+* **Counts:** still 5 HTML pages, 5 sitemap URLs, 14 SW precache entries (rootssecure replaces
+  mini-os-kernel), cache `portfolio-1.16.0`, `?v=1.16.0`; new-tab links now 46, all with
+  `noopener noreferrer`, reflected in SECURITY.md. Docs and agent files synced; audit Addendum 5
+  added.
+
 ## 2026-12-19 — v1.15.0: declutter Work to 4 main projects plus side builds, 15+ projects, LinkedIn 7,500+
 
 * **User steer:** recruiters should see only ASR, Schlüsselbild, 3D Scene Change Detection and

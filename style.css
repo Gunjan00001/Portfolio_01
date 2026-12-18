@@ -825,7 +825,15 @@ a, button { touch-action: manipulation; }
 .side-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .3rem 1rem; margin-bottom: .5rem; }
 .side-title { font-family: var(--serif); font-weight: 500; font-size: clamp(1.15rem, 1.6vw, 1.35rem); line-height: 1.15; letter-spacing: -.01em; color: var(--ink); }
 .side-top span { font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--c); }
-.side-text { font-size: 12.5px; line-height: 1.65; color: var(--muted); margin-bottom: .55rem; }
+.side-text { font-size: 12.5px; line-height: 1.65; color: var(--muted); margin-bottom: .7rem; }
+.side-toggle { margin-top: 0; padding: .35rem .7rem; font-size: 10px; }
+.side-item.open .project-toggle span { transform: rotate(45deg); }
+.side-expand { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .55s var(--ease); }
+.side-item.open .side-expand { grid-template-rows: 1fr; }
+.side-expand > div { overflow: hidden; min-height: 0; }
+.side-detail { margin-top: .9rem; padding-top: .95rem; border-top: 1px dashed var(--line2); display: grid; gap: .65rem; }
+.side-full { font-size: 12.5px; line-height: 1.65; color: var(--muted); }
+.side-detail .side-stack, .side-detail .side-links { margin-bottom: 0; }
 .side-stack { font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: color-mix(in srgb, var(--c) 70%, var(--muted)); margin-bottom: .55rem; }
 .side-links { display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; }
 .side-links a { font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--c); text-decoration: none; border-bottom: 1px solid color-mix(in srgb, var(--c) 35%, transparent); padding-bottom: 2px; transition: color .3s ease, border-color .3s ease; }
@@ -836,8 +844,23 @@ a, button { touch-action: manipulation; }
 @media (max-width: 760px) {
   .side-list { grid-template-columns: 1fr; }
 }
-.contact-note { margin-top: 1rem; font-size: 12px; letter-spacing: .04em; color: var(--muted); }
-.contact-note b { color: var(--ink); font-weight: 500; }
+.contact-note { margin-top: 1.25rem; display: flex; flex-wrap: wrap; align-items: center; gap: .6rem .95rem; font-size: 12.5px; letter-spacing: .04em; color: var(--muted); }
+.contact-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: .5rem .95rem;
+  border: 1px solid color-mix(in srgb, var(--clay) 55%, var(--line2));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--clay) 11%, transparent);
+  color: var(--clay);
+  font-size: 12.5px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color .3s ease, color .3s ease, border-color .3s ease;
+}
+.contact-badge:hover { color: var(--ink); border-color: var(--clay); background: color-mix(in srgb, var(--clay) 18%, transparent); }
 
 /* ============ 05 · WHY HIRE ME ============ */
 .why-lede {

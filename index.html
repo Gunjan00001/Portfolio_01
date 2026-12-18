@@ -20,7 +20,7 @@
   <meta property="og:description" content="Third year engineering student building robot arms, speech and vision models, and applied AI systems. Open to product-driven work.">
   <meta property="og:type" content="website">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230a0b0d'/%3E%3Cpath d='M6 36C18 36 20 22 30 26S44 44 58 28' fill='none' stroke='%23d4a15f' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=1.15.0">
+  <link rel="stylesheet" href="style.css?v=1.16.0">
   <noscript><style>.reveal { opacity: 1 !important; transform: none !important; }</style></noscript>
   <script type="application/ld+json">
 {
@@ -67,8 +67,8 @@
             {
               "@type": "ListItem",
               "position": 4,
-              "url": "https://gunjan00001.github.io/Portfolio_01/projects/mini-os-kernel.html",
-              "name": "Mini OS Kernel Simulator"
+              "url": "https://gunjan00001.github.io/Portfolio_01/projects/rootssecure.html",
+              "name": "RootsSecure (NRI Plot Sentinel)"
             }
           ]
         }
@@ -137,7 +137,11 @@
         "ONNX Runtime",
         "Entity Resolution",
         "MAVLink",
-        "Practical AI use"
+        "Practical AI use",
+        "MQTT",
+        "Jetpack Compose",
+        "Edge AI",
+        "Android"
       ],
       "sameAs": [
         "https://github.com/Gunjan00001",
@@ -437,40 +441,39 @@
               <div class="project-cover">
                 <span class="project-index mono">P.04</span>
                 <svg viewBox="0 0 400 250" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect x="54" y="54" width="292" height="138" rx="3"/>
-                  <path d="M54 96 H346 M54 138 H346" opacity=".35"/>
-                  <rect x="70" y="68" width="82" height="16" rx="2"/>
-                  <rect x="70" y="110" width="46" height="16" rx="2"/>
-                  <rect x="124" y="110" width="62" height="16" rx="2"/>
-                  <rect x="70" y="152" width="34" height="16" rx="2"/>
-                  <rect x="112" y="152" width="52" height="16" rx="2"/>
-                  <rect x="172" y="152" width="76" height="16" rx="2"/>
-                  <path d="M296 78 V166" stroke-dasharray="2 5" opacity=".6"/>
-                  <circle cx="296" cy="68" r="6"/>
-                  <path d="M44 206 H356" opacity=".35"/>
+                  <path d="M58 198 L84 108 L196 76 L312 104 L344 192" stroke-dasharray="5 5" opacity=".55"/>
+                  <path d="M58 198 H344" opacity=".4"/>
+                  <rect x="88" y="116" width="80" height="56" rx="3" stroke-dasharray="4 4" opacity=".65"/>
+                  <path d="M104 136 h44 M104 148 h28" opacity=".5"/>
+                  <circle cx="286" cy="88" r="15"/>
+                  <circle cx="286" cy="88" r="5" fill="currentColor"/>
+                  <path d="M286 104 V128" opacity=".55"/>
+                  <path d="M312 66 C 328 50, 352 48, 368 60"/>
+                  <path d="M318 80 C 332 68, 350 68, 362 76" opacity=".6"/>
+                  <path d="M108 62 L120 74 L144 48" stroke-width="2" opacity=".8"/>
                 </svg>
                 <div class="project-spec">
                   <dl>
-                    <div><dt class="mono">Problem</dt><dd>OS kernel ideas are usually taught as static slides; nobody gets to watch a scheduler, page table or deadlock detector actually run.</dd></div>
-                    <div><dt class="mono">Approach</dt><dd>A deterministic, tick based discrete event simulator in Rust modelling process management, CPU scheduling, memory and paging, synchronisation, IPC and deadlock handling, driven from a colourised terminal UI.</dd></div>
-                    <div><dt class="mono">Stack</dt><dd class="mono">Rust · Cargo · discrete event simulation · terminal UI</dd></div>
+                    <div><dt class="mono">Problem</dt><dd>NRI plot owners living abroad cannot watch an empty plot in India. They need to know when something suspicious happens, with proof, without depending on a cloud service.</dd></div>
+                    <div><dt class="mono">Approach</dt><dd>A Raspberry Pi edge node runs a MOG2 motion gate, INT8 NCNN YOLO detection and a 5 frame rule, then escalates small JSON alerts over MQTT to a local first Kotlin Android command center with photo proof and offline cache.</dd></div>
+                    <div><dt class="mono">Stack</dt><dd class="mono">Python · Kotlin · Jetpack Compose · MQTT · NCNN YOLO · Raspberry Pi</dd></div>
                   </dl>
                 </div>
               </div>
               <div class="project-body">
-                <p class="project-tag mono">Systems · Rust</p>
-                <h3 class="project-title"><a href="projects/mini-os-kernel.html">Mini OS Kernel Simulator</a></h3>
-                <p class="project-sum">A miniature OS kernel in the terminal: schedulers, page tables, IPC and deadlocks, simulated tick by tick.</p>
+                <p class="project-tag mono">Edge AI · Android · Security</p>
+                <h3 class="project-title"><a href="projects/rootssecure.html">RootsSecure (NRI Plot Sentinel)</a></h3>
+                <p class="project-sum">A digital watchtower for NRI plots: on site Raspberry Pi vision escalates threats over local MQTT to an offline ready Android command center.</p>
                 <button class="project-toggle mono" type="button" aria-expanded="false">Details <span aria-hidden="true">+</span></button>
               </div>
               <div class="project-more">
                 <div>
                   <div class="more-pad">
-                    <p class="more-outcome">Covers process tables, SRTF and algorithm comparisons, memory maps, paging, Banker's algorithm deadlock demos, IPC and a kernel dashboard. Real OS threads appear only where sync demos need genuine concurrency. Ships with CI and a Dockerfile. An educational simulator, not a bootable OS.</p>
+                    <p class="more-outcome">Two MIT licensed public repos under the RootsSecure org. algo_main runs a Raspberry Pi edge pipeline: MOG2 motion gate, INT8 NCNN YOLO detection for JCB machines, tractors and humans, and a 5 frame sustained confidence rule before escalation. Alerts travel as low latency JSON over MQTT (sentinel/+/alerts plus hourly sentinel/+/heartbeat hardware health) to app, a Kotlin Android command center with Jetpack Compose, MVVM, Clean Architecture, HiveMQ local socket, Room offline cache, background service and 1080p photo proof with AI reasoning. Local first: no third party cloud, alerts work on the same Wi Fi without internet.</p>
                     <ul class="chips mono">
-                      <li>Rust</li><li>CPU scheduling</li><li>Paging</li><li>Banker's algorithm</li><li>IPC</li><li>CLI / TUI</li>
+                      <li>Python</li><li>Kotlin</li><li>Jetpack Compose</li><li>MQTT</li><li>NCNN YOLO</li><li>Raspberry Pi</li>
                     </ul>
-                    <p class="more-links mono"><a href="projects/mini-os-kernel.html">Full breakdown →</a><a href="https://github.com/Gunjan00001/Mini-OS-Kernel-Simulator" target="_blank" rel="noopener noreferrer">GitHub ↗</a></p>
+                    <p class="more-links mono"><a href="projects/rootssecure.html">Full breakdown →</a><a href="https://github.com/RootsSecure" target="_blank" rel="noopener noreferrer">Org ↗</a><a href="https://github.com/RootsSecure/algo_main" target="_blank" rel="noopener noreferrer">algo_main ↗</a><a href="https://github.com/RootsSecure/app" target="_blank" rel="noopener noreferrer">app ↗</a></p>
                   </div>
                 </div>
               </div>
@@ -481,43 +484,98 @@
 
         <div class="side-head reveal">
           <p class="sec-label mono"><b>+</b> / Weekend builds and experiments</p>
-          <p class="side-note mono">Smaller hacks, club tools and hackathon builds, kept short on purpose.</p>
+          <p class="side-note mono">Short summaries first; open Details for the full story, stack and links.</p>
         </div>
 
         <div class="side-list reveal">
           <article class="side-item" style="--c: var(--heather)">
             <div class="side-top mono"><h3 class="side-title">CICR Inventory Hub</h3><span>Full stack · Club tool</span></div>
-            <p class="side-text">The official inventory and hardware allocation platform for the Creative and Innovation Cell in Robotics vault. It tracks a 54 item catalog with a 500 unit limit, reservations, issue requests, borrow and return logs and approvals, stops double borrowing with atomic SQL guards, and runs on Redis sessions and caches with a BullMQ email queue and a Vite + Three.js frontend. Live at v2.8.0 and used by the club.</p>
-            <p class="side-stack mono">Vite · Three.js · Express · Supabase · Redis · BullMQ</p>
-            <p class="side-links mono"><a href="https://cicrinventory.vercel.app/" target="_blank" rel="noopener noreferrer">Live demo ↗</a><a href="https://lnkd.in/p/g3u96jhd" target="_blank" rel="noopener noreferrer">LinkedIn post ↗</a><a href="https://github.com/Gunjan00001/cicr_inventory" target="_blank" rel="noopener noreferrer">GitHub ↗</a></p>
+            <p class="side-text">Official inventory and hardware allocation platform for the CICR robotics vault: 54 item catalog, reservations, approvals and borrow logs, live at v2.8.0 and used by the club.</p>
+            <button class="project-toggle side-toggle mono" type="button" aria-expanded="false">Details <span aria-hidden="true">+</span></button>
+            <div class="side-expand">
+              <div>
+                <div class="side-detail">
+                  <p class="side-full">The official inventory and hardware allocation platform for the Creative and Innovation Cell in Robotics vault. It tracks a 54 item robotics catalog with a 500 unit limit, live stock counts, reservations, issue requests, borrow and return logs, approvals and full transaction history. Atomic SQL concurrency guards stop double borrowing, Redis sessions and caches plus a BullMQ email queue keep the backend fast, and the React free Vite and Three.js frontend adds a CanvasFX theme layer.</p>
+                  <p class="side-stack mono">Vite · Three.js · Express · Supabase · Redis · BullMQ</p>
+                  <p class="side-links mono"><a href="https://cicrinventory.vercel.app/" target="_blank" rel="noopener noreferrer">Live demo ↗</a><a href="https://lnkd.in/p/g3u96jhd" target="_blank" rel="noopener noreferrer">LinkedIn post ↗</a><a href="https://github.com/Gunjan00001/cicr_inventory" target="_blank" rel="noopener noreferrer">GitHub ↗</a></p>
+                </div>
+              </div>
+            </div>
           </article>
 
-          <article class="side-item" style="--c: var(--sage)">
-            <div class="side-top mono"><h3 class="side-title">RootsSecure (NRI Plot Sentinel)</h3><span>Edge AI · Android · Hackathon</span></div>
-            <p class="side-text">A plot security system for NRI owners split across two repos: algo_main is the Python edge and cloud platform where Raspberry Pi camera nodes detect threats such as illegal earth moving and escalate structured alerts, and app is a local first Kotlin Android command center with Jetpack Compose, MVVM, live alerts and photo proof.</p>
-            <p class="side-stack mono">Python · Kotlin · Jetpack Compose · YOLO · Raspberry Pi · MQTT</p>
-            <p class="side-links mono"><a href="https://github.com/RootsSecure" target="_blank" rel="noopener noreferrer">Org ↗</a><a href="https://github.com/RootsSecure/algo_main" target="_blank" rel="noopener noreferrer">algo_main ↗</a><a href="https://github.com/RootsSecure/app" target="_blank" rel="noopener noreferrer">app ↗</a></p>
+          <article class="side-item" style="--c: var(--ochre)">
+            <div class="side-top mono"><h3 class="side-title">Amazon ML Challenge 2026</h3><span>Machine Learning · Entity Resolution</span></div>
+            <p class="side-text">Business entity resolution at precision heavy macro F0.5: public leaderboard 0.811 and a 0.8577 held out local matcher.</p>
+            <button class="project-toggle side-toggle mono" type="button" aria-expanded="false">Details <span aria-hidden="true">+</span></button>
+            <div class="side-expand">
+              <div>
+                <div class="side-detail">
+                  <p class="side-full">An end to end matching pipeline for noisy business records: blocking and candidate generation, char 3 TF-IDF features with LightGBM, per country and singleton calibration, RapidFuzz signals and a validated calibrated test submission. The adopted local matcher reaches 0.8577 held out full candidate macro F0.5 against a 0.8488 baseline; multilingual embedding features on a Colab T4 were tested and rejected by their gate. Full metrics live in docs/RESULTS.md and docs/HANDOVER.md, status v2.0.0 submitted.</p>
+                  <p class="side-stack mono">Python · pandas · scikit-learn · LightGBM · XGBoost · RapidFuzz · Git LFS</p>
+                  <p class="side-links mono"><a href="https://github.com/Gunjan00001/amazon-hackathon" target="_blank" rel="noopener noreferrer">GitHub ↗</a></p>
+                </div>
+              </div>
+            </div>
           </article>
 
           <article class="side-item" style="--c: var(--heather)">
             <div class="side-top mono"><h3 class="side-title">Market Watch</h3><span>Web · Fintech weekend build</span></div>
-            <p class="side-text">A read only NSE and BSE market dashboard: live prices stream from Angel One SmartAPI through a Fastify WebSocket backend to a Next.js 15 and React 19 frontend, with full universe search, per user watchlists and historical candles. TypeScript monorepo with optional Redis and PostgreSQL.</p>
-            <p class="side-stack mono">TypeScript · Next.js 15 · Fastify 5 · WebSocket · Redis</p>
-            <p class="side-links mono"><a href="https://github.com/Gunjan00001/live-stock-dashboard" target="_blank" rel="noopener noreferrer">GitHub ↗</a></p>
+            <p class="side-text">Read only NSE and BSE market dashboard streaming live prices from Angel One SmartAPI through Fastify WebSocket to a Next.js 15 and React 19 frontend.</p>
+            <button class="project-toggle side-toggle mono" type="button" aria-expanded="false">Details <span aria-hidden="true">+</span></button>
+            <div class="side-expand">
+              <div>
+                <div class="side-detail">
+                  <p class="side-full">A read only NSE and BSE market dashboard with full universe search, per user watchlists, historical candles and a small investing library. TypeScript monorepo with a Next.js 15 and React 19 frontend on Vercel, a Fastify 5 backend on Render, optional Redis and PostgreSQL, and a Docker image.</p>
+                  <p class="side-stack mono">TypeScript · Next.js 15 · Fastify 5 · WebSocket · Redis · PostgreSQL</p>
+                  <p class="side-links mono"><a href="https://github.com/Gunjan00001/live-stock-dashboard" target="_blank" rel="noopener noreferrer">GitHub ↗</a></p>
+                </div>
+              </div>
+            </div>
           </article>
 
           <article class="side-item" style="--c: var(--ochre)">
             <div class="side-top mono"><h3 class="side-title">Cloud Student Attendance System</h3><span>Web · Cloud</span></div>
-            <p class="side-text">A cloud hosted attendance register for one institution: admins manage users, courses and enrollments, teachers take roll call and students view their own attendance. Writes go to a Supabase Postgres primary while read heavy lists and reports are served from a streaming read replica, wrapped in a Next.js 15, Auth.js v5, Drizzle and Tailwind stack with a Docker test setup.</p>
-            <p class="side-stack mono">Next.js 15 · Auth.js v5 · Drizzle ORM · Tailwind CSS 4 · Supabase · Docker</p>
-            <p class="side-links mono"><a href="https://github.com/Gunjan00001/Cloud-Based-Student-Attendance-Management-System" target="_blank" rel="noopener noreferrer">GitHub ↗</a></p>
+            <p class="side-text">Cloud hosted attendance register with admin, teacher and student roles, a Supabase primary plus read replica and a Docker test stack.</p>
+            <button class="project-toggle side-toggle mono" type="button" aria-expanded="false">Details <span aria-hidden="true">+</span></button>
+            <div class="side-expand">
+              <div>
+                <div class="side-detail">
+                  <p class="side-full">Admins manage users, courses and enrollments, teachers take present or absent roll call and students view their own attendance. Every write goes to a Supabase Postgres primary while read heavy lists and reports are served from a streaming read replica, wrapped in a Next.js 15, Auth.js v5, Drizzle ORM and Tailwind CSS 4 stack with unit, end to end and Docker tests.</p>
+                  <p class="side-stack mono">Next.js 15 · Auth.js v5 · Drizzle ORM · Tailwind CSS 4 · Supabase · Docker</p>
+                  <p class="side-links mono"><a href="https://github.com/Gunjan00001/Cloud-Based-Student-Attendance-Management-System" target="_blank" rel="noopener noreferrer">GitHub ↗</a></p>
+                </div>
+              </div>
+            </div>
           </article>
 
           <article class="side-item" style="--c: var(--clay)">
             <div class="side-top mono"><h3 class="side-title">Mini Linux Shell with Process Manager</h3><span>Systems · C++17</span></div>
-            <p class="side-text">A teaching grade Linux shell that implements the mechanisms itself: fork, execvp, waitpid, pipes, dup2 redirection, job control with process groups, SIGCHLD reaping through a self pipe, and a /proc monitor with sampled CPU and memory. Latest tag v1.1.2 with CI, ctest and a pty smoke test.</p>
-            <p class="side-stack mono">C++17 · POSIX · Linux /proc · CMake · GitHub Actions CI</p>
-            <p class="side-links mono"><a href="https://github.com/Gunjan00001/Mini-Linux-Shell-with-Process-Manager" target="_blank" rel="noopener noreferrer">GitHub ↗</a></p>
+            <p class="side-text">Teaching grade Linux shell in C++17 that implements fork, exec, pipes, job control, signal reaping and a /proc monitor itself.</p>
+            <button class="project-toggle side-toggle mono" type="button" aria-expanded="false">Details <span aria-hidden="true">+</span></button>
+            <div class="side-expand">
+              <div>
+                <div class="side-detail">
+                  <p class="side-full">Implements fork, execvp, waitpid, pipes, dup2 redirection, terminal job control with process groups, SIGCHLD reaping through a self pipe, and a /proc process monitor with sampled CPU, virtual and resident memory. Latest tagged release v1.1.2 with CI, ctest and a pty smoke test.</p>
+                  <p class="side-stack mono">C++17 · POSIX system calls · Linux /proc · CMake · GitHub Actions CI</p>
+                  <p class="side-links mono"><a href="https://github.com/Gunjan00001/Mini-Linux-Shell-with-Process-Manager" target="_blank" rel="noopener noreferrer">GitHub ↗</a></p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="side-item" style="--c: var(--sage)">
+            <div class="side-top mono"><h3 class="side-title">Mini OS Kernel Simulator</h3><span>Systems · Rust</span></div>
+            <p class="side-text">Miniature OS kernel simulator in Rust: schedulers, page tables, IPC and deadlock demos, simulated tick by tick.</p>
+            <button class="project-toggle side-toggle mono" type="button" aria-expanded="false">Details <span aria-hidden="true">+</span></button>
+            <div class="side-expand">
+              <div>
+                <div class="side-detail">
+                  <p class="side-full">A deterministic tick based discrete event simulator in Rust. Covers process tables, SRTF and algorithm comparisons with coloured Gantt charts, memory maps, paging, synchronisation demos, IPC and Banker's algorithm deadlock demos, plus a kernel dashboard. Real OS threads appear only where sync demos need genuine concurrency. Ships with CI and a Dockerfile. An educational simulator, not a bootable OS.</p>
+                  <p class="side-stack mono">Rust · Cargo · discrete event simulation · terminal UI</p>
+                  <p class="side-links mono"><a href="https://github.com/Gunjan00001/Mini-OS-Kernel-Simulator" target="_blank" rel="noopener noreferrer">GitHub ↗</a></p>
+                </div>
+              </div>
+            </div>
           </article>
         </div>
 
@@ -676,7 +734,7 @@
           <li><a href="#" aria-disabled="true">Resume ↓</a></li>
         </ul>
 
-        <p class="contact-note mono reveal" style="--d:.24s"><b>7,500+</b> connections on LinkedIn · always glad to talk shop, share work or hear feedback.</p>
+        <p class="contact-note mono reveal" style="--d:.24s"><a class="contact-badge" href="https://www.linkedin.com/in/gunjan-pal-796093284/" target="_blank" rel="noopener noreferrer">7,500+ connections on LinkedIn ↗</a><span>always glad to talk shop, share work or hear feedback.</span></p>
       </div>
     </section>
 
@@ -690,6 +748,6 @@
 
   <div class="toast mono" role="status" aria-live="polite"></div>
 
-  <script src="main.js?v=1.15.0" defer></script>
+  <script src="main.js?v=1.16.0" defer></script>
 </body>
 </html>

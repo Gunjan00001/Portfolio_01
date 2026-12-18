@@ -65,8 +65,8 @@ No framework, no build step, no npm. Everything is `index.html` + `style.css` + 
     navigation. Every fact traces to the project's repo README; never invent numbers. Template:
     `projects/asr.html` (a single project page can cover multiple approaches and repos, like the
     1 bit speech project). Other public work (weekend builds, club tools, hackathon repos) lives as
-    compact `.side-item` entries in the Work section with a short description, stack line and
-    links, plus a 15+ public projects on GitHub line. Keep the Projects stat in
+    compact `.side-item` entries in the Work section with a 1 or 2 line summary that opens on
+    Details to the full description, stack line and links, plus a 15+ public projects on GitHub line. Keep the Projects stat in
     `index.html`, `llms.txt`, `llms-full.txt`, `README.md` and the JSON-LD `ItemList` in sync.
 14. **Agent friendly (keep in sync).** AI recruiter and search agents must be able to read the
     whole profile without JavaScript. When content changes, update: the JSON-LD block in each

@@ -159,7 +159,7 @@ flowchart TD
 * Project cards: hover/focus shows the spec sheet (Problem / Approach / Stack) and a scanner
   sweep; Details toggles `aria-expanded` and expands outcome, chips and repo link; the title
   opens the project page.
-* Work also lists a lighter weekend builds list of `.side-item` entries (CICR Inventory Hub with LinkedIn post, RootsSecure org plus algo_main and app, Market Watch, Cloud Student Attendance System, Mini Linux Shell) and a 15+ public projects on GitHub line.
+* Work also lists a lighter weekend builds list of six `.side-item` entries with 1 or 2 line summaries and expandable Details (CICR Inventory Hub with LinkedIn post, Amazon ML Challenge 2026, Market Watch, Cloud Student Attendance System, Mini Linux Shell, Mini OS Kernel Simulator) and a 15+ public projects on GitHub line.
 * Project pages (4): plain-words lede → The idea → How it works (numbered steps) → Stack →
   Results / status → Reading (real papers) → next / all projects.
 

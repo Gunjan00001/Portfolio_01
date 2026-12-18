@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RootsSecure (NRI Plot Sentinel) · Gunjan</title>
+  <meta name="description" content="RootsSecure is an edge AI and Android plot sentinel for NRI plot owners: Raspberry Pi camera nodes detect threats locally and escalate alerts over MQTT to a local first Kotlin command center with photo proof.">
+  <meta name="theme-color" content="#0a0b0d">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="author" content="Gunjan">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://gunjan00001.github.io/Portfolio_01/projects/rootssecure.html">
+  <meta property="og:url" content="https://gunjan00001.github.io/Portfolio_01/projects/rootssecure.html">
+  <meta property="og:site_name" content="Gunjan">
+  <meta property="og:title" content="RootsSecure (NRI Plot Sentinel) · Gunjan">
+  <meta property="og:description" content="RootsSecure is an edge AI and Android plot sentinel for NRI plot owners: Raspberry Pi camera nodes detect threats locally and escalate alerts over MQTT to a local first Kotlin command center with photo proof.">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="RootsSecure (NRI Plot Sentinel) · Gunjan">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230a0b0d'/%3E%3Cpath d='M6 36C18 36 20 22 30 26S44 44 58 28' fill='none' stroke='%23d4a15f' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../style.css?v=1.16.0">
+  <noscript><style>.reveal { opacity: 1 !important; transform: none !important; }</style></noscript>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "RootsSecure (NRI Plot Sentinel)",
+  "description": "Edge AI and Android plot security system for NRI plot owners: Raspberry Pi edge node with MOG2 motion gate and INT8 NCNN YOLO detection plus a 5 frame sustained confidence rule, MQTT telemetry, and a local first Kotlin Android command center built with Jetpack Compose, MVVM, Clean Architecture, HiveMQ and Room.",
+  "url": "https://gunjan00001.github.io/Portfolio_01/projects/rootssecure.html",
+  "codeRepository": "https://github.com/RootsSecure/algo_main",
+  "sameAs": [
+    "https://github.com/RootsSecure",
+    "https://github.com/RootsSecure/algo_main",
+    "https://github.com/RootsSecure/app"
+  ],
+  "programmingLanguage": "Python",
+  "keywords": "edge AI, Android, plot security, MQTT, Raspberry Pi, NCNN YOLO, MOG2, INT8, Jetpack Compose, Kotlin, Kivy, local first, NRI plot sentinel",
+  "author": {
+    "@type": "Person",
+    "@id": "https://gunjan00001.github.io/Portfolio_01/#person",
+    "name": "Gunjan",
+    "alternateName": "Gunjan Pal",
+    "url": "https://gunjan00001.github.io/Portfolio_01/"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://gunjan00001.github.io/Portfolio_01/#website",
+    "url": "https://gunjan00001.github.io/Portfolio_01/",
+    "name": "Gunjan Portfolio"
+  }
+}
+  </script>
+</head>
+<body data-accent="clay">
+
+  <div class="progress" aria-hidden="true"></div>
+  <div class="cursor" aria-hidden="true"><span class="cursor-dot"></span><span class="cursor-ring"></span></div>
+
+  <header class="proj-top mono">
+    <a href="../index.html">← Gunjan</a>
+    <span>P.04 / 04 · Edge AI · Android · Security</span>
+  </header>
+
+  <main class="proj-wrap">
+
+    <section class="proj-hero">
+      <p class="proj-kicker mono">Project P.04</p>
+      <h1 class="proj-title">RootsSecure (NRI Plot Sentinel)</h1>
+      <p class="proj-lede">
+        In plain words: a land owner living abroad cannot watch an empty plot in India every day. RootsSecure turns a
+        Raspberry Pi camera into a local sentinel that spots suspicious activity, and sends a phone alert with photo
+        proof to an Android command center that keeps working even without internet.
+      </p>
+      <div class="proj-actions mono">
+        <a class="proj-link" href="https://github.com/RootsSecure" target="_blank" rel="noopener noreferrer">Org ↗</a>
+        <a class="proj-link" href="https://github.com/RootsSecure/algo_main" target="_blank" rel="noopener noreferrer">algo_main ↗</a>
+        <a class="proj-link" href="https://github.com/RootsSecure/app" target="_blank" rel="noopener noreferrer">app ↗</a>
+        <a class="proj-link ghost" href="../index.html#work">All projects</a>
+      </div>
+    </section>
+
+    <section class="proj-sec reveal">
+      <p class="proj-sec-label mono"><b>01</b> The idea</p>
+      <div>
+        <h2>A digital watchtower for plots left behind</h2>
+        <div class="prose">
+          <p>RootsSecure is built for <strong>NRI plot owners</strong>: people who own land in India but live abroad and cannot personally check what is happening on the property. It aims to act as a digital watchtower, covering live feeds, historical incident timelines and algorithmic threat triage for physical real estate.</p>
+          <p>The design rule is <strong>evaluate locally first, escalate only when it matters</strong>. A Raspberry Pi edge node watches the camera feed and filters out normal motion before sending anything. Real alerts travel as small structured JSON messages over MQTT, so the system stays useful even on weak rural mobile networks.</p>
+          <p>The phone side is a <strong>local first Android command center</strong> in Kotlin. It connects directly to the camera node over the local network, stores alerts on the device for offline review, and keeps listening in the background. When something suspicious happens, for example an illegal tractor moving dirt, the owner gets a 1080p picture with AI reasoning such as a JCB machine detected for more than five minutes.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="proj-sec reveal">
+      <p class="proj-sec-label mono"><b>02</b> Method</p>
+      <div>
+        <h2>How it works across the two repos</h2>
+        <ol class="steps">
+          <li>
+            <h3>Edge sensing on a Raspberry Pi (algo_main)</h3>
+            <p>The Python edge layer runs a dual stage vision pipeline on site. A <strong>MOG2 motion gate</strong> drops static frames to save processing, and only when motion appears do quantised <strong>INT8 NCNN YOLO</strong> models run to detect objects such as JCB machines, tractors and humans. An edge Logic Engine then requires sustained confidence, the <strong>5 frame rule</strong>, before escalating, so birds or shadows do not turn into false alarms.</p>
+          </li>
+          <li>
+            <h3>MQTT telemetry transport</h3>
+            <p>An MQTT broker (<code>paho-mqtt</code> in the edge repo) streams structured, low latency JSON payloads. By default the Android app looks for a broker on the Raspberry Pi's local Wi Fi hotspot at <code>192.168.4.1:1883</code>, listening on <code>sentinel/+/alerts</code> for security events and <code>sentinel/+/heartbeat</code> for hourly hardware health such as CPU temperature and battery level.</p>
+          </li>
+          <li>
+            <h3>Local first Android command center (app)</h3>
+            <p>The Kotlin app follows Clean Architecture: a Jetpack Compose UI driven by MVVM and StateFlow, a pure domain layer for severity and connection rules, and a data layer where <strong>HiveMQ</strong> holds a constant local socket to the Pi and a <strong>Room</strong> database caches every alert for offline review. A persistent background service keeps fetching alerts even when the screen is off or the app is closed.</p>
+          </li>
+          <li>
+            <h3>Python platform, simulation and live camera bridge</h3>
+            <p>algo_main also ships a background service that persists threats to local SQLite, a Kivy control interface and a smart simulation mode on desktop that bypasses MQTT and generates sample telemetry every 10 seconds for UI testing. On Android, native Kotlin classes such as <code>LiveCameraActivity.kt</code> are launched through PyJNIus Intents from the Python layer to open the live camera view.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="proj-sec reveal">
+      <p class="proj-sec-label mono"><b>03</b> Stack</p>
+      <div>
+        <h2>Tools that did the work</h2>
+        <ul class="bench-list">
+          <li><span class="skill">Python 3.12 (algo_main)</span><i class="leader" aria-hidden="true"></i><span class="note">edge pipeline, background service, Kivy UI</span></li>
+          <li><span class="skill">OpenCV MOG2 + NCNN YOLO INT8</span><i class="leader" aria-hidden="true"></i><span class="note">motion gate, on device object detection, 5 frame rule</span></li>
+          <li><span class="skill">MQTT (paho-mqtt / HiveMQ)</span><i class="leader" aria-hidden="true"></i><span class="note">alerts and heartbeat topics over the local Pi network</span></li>
+          <li><span class="skill">Kotlin + Jetpack Compose</span><i class="leader" aria-hidden="true"></i><span class="note">native Android command center, MVVM, StateFlow</span></li>
+          <li><span class="skill">Clean Architecture + Room</span><i class="leader" aria-hidden="true"></i><span class="note">domain rules, offline alert cache</span></li>
+          <li><span class="skill">SQLite + Kivy + PyJNIus</span><i class="leader" aria-hidden="true"></i><span class="note">Python client storage, UI, native live camera intent</span></li>
+          <li><span class="skill">Raspberry Pi edge node</span><i class="leader" aria-hidden="true"></i><span class="note">on site camera compute and local hotspot broker</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="proj-sec reveal">
+      <p class="proj-sec-label mono"><b>04</b> Results / status</p>
+      <div>
+        <h2>Where the project stands</h2>
+        <ul class="facts">
+          <li><strong>Two MIT licensed public repos</strong> under the RootsSecure organisation: <code>algo_main</code> (Python 3.12, with a GitHub Actions CI workflow) and <code>app</code> (Kotlin). Both were started in April 2026 and last updated in April 2026.</li>
+          <li><strong>Edge vision with fewer false alarms:</strong> a MOG2 motion gate filters static frames, then INT8 NCNN YOLO models detect JCB machines, tractors and humans, and the Logic Engine waits for a sustained 5 frame confidence signal before escalating.</li>
+          <li><strong>Local first privacy posture:</strong> the Android app talks straight to the Raspberry Pi over the local Wi Fi hotspot without sending private data to Google, AWS or another cloud provider; internet is not required for alerts while on the same network as the Pi.</li>
+          <li><strong>Alerts that stay useful offline:</strong> a persistent background service receives alerts with the screen off or app closed, Room stores them on device, and a 1080p photo arrives with AI reasoning such as a JCB machine detected for more than five minutes.</li>
+          <li><strong>Telemetry and health:</strong> hourly heartbeat messages carry hardware health such as CPU temperature and battery level on <code>sentinel/+/heartbeat</code>, alongside event payloads on <code>sentinel/+/alerts</code>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="proj-sec reveal">
+      <p class="proj-sec-label mono"><b>05</b> Reading</p>
+      <div>
+        <h2>Docs and references behind it</h2>
+        <ul class="papers">
+          <li><a href="https://mqtt.org/" target="_blank" rel="noopener noreferrer"><span class="pt">MQTT: The Standard for IoT Messaging</span><span class="pm">OASIS / MQTT.org<em>mqtt.org ↗</em></span></a></li>
+          <li><a href="https://github.com/Tencent/ncnn" target="_blank" rel="noopener noreferrer"><span class="pt">NCNN: high performance neural network inference framework for mobile and edge</span><span class="pm">Tencent<em>github.com/Tencent/ncnn ↗</em></span></a></li>
+          <li><a href="https://docs.opencv.org/4.x/d1/dc5/tutorial_background_subtraction.html" target="_blank" rel="noopener noreferrer"><span class="pt">OpenCV background subtraction tutorial (MOG2 and KNN)</span><span class="pm">OpenCV<em>docs.opencv.org ↗</em></span></a></li>
+          <li><a href="https://github.com/hivemq/hivemq-mqtt-client" target="_blank" rel="noopener noreferrer"><span class="pt">HiveMQ MQTT client for the JVM and Android</span><span class="pm">HiveMQ<em>github.com/hivemq ↗</em></span></a></li>
+          <li><a href="https://developer.android.com/jetpack/compose" target="_blank" rel="noopener noreferrer"><span class="pt">Jetpack Compose: Android's modern declarative UI toolkit</span><span class="pm">Android Developers<em>developer.android.com ↗</em></span></a></li>
+          <li><a href="https://developer.android.com/training/data-storage/room" target="_blank" rel="noopener noreferrer"><span class="pt">Save data in a local database using Room</span><span class="pm">Android Developers<em>developer.android.com ↗</em></span></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <nav class="proj-next mono" aria-label="Project navigation">
+      <a href="../index.html#work">← All projects</a>
+      <a class="next-title" href="asr.html">Next: 1 Bit Speech Recognition →</a>
+    </nav>
+
+  </main>
+
+  <footer class="foot mono">
+    <span>© 2026 Gunjan</span>
+    <span class="foot-status">[ open to product-driven work ]</span>
+    <span>Local time <b id="clock">00:00:00</b></span>
+  </footer>
+
+  <script src="../main.js?v=1.16.0" defer></script>
+</body>
+</html>

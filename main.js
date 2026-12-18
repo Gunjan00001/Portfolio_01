@@ -1261,7 +1261,7 @@
   function initProjects() {
     $$('.project-toggle').forEach(btn => {
       btn.addEventListener('click', () => {
-        const card = btn.closest('.project');
+        const card = btn.closest('.project, .side-item');
         if (!card) return;
         const open = card.classList.toggle('open');
         btn.setAttribute('aria-expanded', String(open));

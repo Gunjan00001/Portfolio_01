@@ -184,17 +184,26 @@ Results (frozen v1.0.0): 10 of 14 true changes found across six development scen
 References: VGGT (arXiv:2503.11651), DINOv2 (arXiv:2304.07193), SAM 2 (arXiv:2408.00714), Qwen3 VL 32B Instruct model card.
 
 -------------------------------------------------------------------------------
-P.04 Mini OS Kernel Simulator
-Page: https://gunjan00001.github.io/Portfolio_01/projects/mini-os-kernel.html
-Repo: https://github.com/Gunjan00001/Mini-OS-Kernel-Simulator
-Tags: Systems, Rust
+P.04 RootsSecure (NRI Plot Sentinel)
+Page: https://gunjan00001.github.io/Portfolio_01/projects/rootssecure.html
+Org: https://github.com/RootsSecure
+Repos: https://github.com/RootsSecure/algo_main (Python edge and cloud platform)
+       https://github.com/RootsSecure/app (Kotlin Android command center)
+Tags: Edge AI, Android, Security
 
-In plain words: a small operating system kernel that lives in your terminal. You can watch processes get scheduled, memory get paged and deadlocks get resolved, one simulated tick at a time.
-A deterministic tick based discrete event simulator in Rust: processes have state, burst time, priority and memory needs; one tick advances the simulation. Covers process management, CPU scheduling (SRTF and algorithm comparisons with coloured Gantt charts), memory and paging, synchronization demos with real OS threads only where genuine concurrency is the lesson, IPC, and deadlock handling with Banker's algorithm. Colour switches off when output is piped or NO_COLOR is set; screenshots are generated from real terminal transcripts; CI and a Dockerfile included. Educational simulator, not a bootable OS.
-References: Operating Systems: Three Easy Pieces, The Little Book of Semaphores, Linux kernel scheduler documentation.
+In plain words: a land owner living abroad cannot watch an empty plot in India every day. RootsSecure turns a Raspberry Pi camera into a local sentinel that spots suspicious activity, and sends a phone alert with photo proof to an Android command center that keeps working even without internet.
+Idea: RootsSecure is a digital watchtower for NRI plot owners, covering live feeds, historical incident timelines and algorithmic threat triage for physical real estate. The rule is evaluate locally first and escalate only when it matters: a Raspberry Pi edge node watches the camera feed, filters normal motion, and real alerts travel as small structured JSON messages over MQTT so the system stays useful on weak rural mobile networks. The phone side is a local first Android command center in Kotlin that connects directly to the camera node, caches alerts offline and keeps listening in the background.
+Method:
+- Edge sensing on a Raspberry Pi (algo_main): a MOG2 motion gate drops static frames, then quantised INT8 NCNN YOLO models detect objects such as JCB machines, tractors and humans. The edge Logic Engine requires sustained confidence, the 5 frame rule, before escalating, so birds or shadows do not become false alarms.
+- MQTT telemetry: an MQTT broker (paho-mqtt in the edge repo) streams structured low latency JSON. The Android app looks for a broker on the Raspberry Pi local Wi Fi hotspot at 192.168.4.1:1883, listening on sentinel/+/alerts for security events and sentinel/+/heartbeat for hourly hardware health such as CPU temperature and battery level.
+- Local first Android command center (app): Clean Architecture with Jetpack Compose UI driven by MVVM and StateFlow, a pure domain layer for severity and connection rules, and a data layer where HiveMQ holds a local socket to the Pi and Room caches alerts for offline review. A persistent background service keeps fetching alerts even when the screen is off or the app is closed.
+- Python platform, simulation and live camera bridge: algo_main ships a background service that persists threats to local SQLite, a Kivy control interface, and a desktop simulation mode that bypasses MQTT and generates sample telemetry every 10 seconds for UI testing. On Android, native Kotlin classes such as LiveCameraActivity.kt are launched through PyJNIus Intents from Python to open the live camera view.
+Stack: Python 3.12, OpenCV MOG2, NCNN YOLO INT8, paho-mqtt, Kotlin, Jetpack Compose, MVVM, StateFlow, Clean Architecture, Room, HiveMQ MQTT client, SQLite, Kivy, PyJNIus, Raspberry Pi.
+Status: two MIT licensed public repos under the RootsSecure organisation, algo_main (Python 3.12 with a GitHub Actions CI workflow) and app (Kotlin), started and last updated in April 2026. Edge vision combines a MOG2 motion gate, INT8 NCNN YOLO detection and the 5 frame rule. The Android app stays local first: alerts work over the Pi local Wi Fi hotspot without internet, no data leaves the property to Google, AWS or another cloud. A persistent background service and Room cache keep alerts available offline, and a 1080p photo arrives with AI reasoning such as a JCB machine detected for more than five minutes.
+Reading: MQTT (mqtt.org), OpenCV MOG2 background subtraction tutorial, NCNN, HiveMQ MQTT client, Jetpack Compose, Android Room.
 
 -------------------------------------------------------------------------------
-SIDE BUILDS AND WEEKEND PROJECTS (compact entries on the site)
+SIDE BUILDS AND WEEKEND PROJECTS (short 1 or 2 line summaries on the site, each with expandable Details)
 -------------------------------------------------------------------------------
 
 CICR Inventory Hub (Full stack, robotics club tool)
@@ -204,12 +213,15 @@ Repo: https://github.com/Gunjan00001/cicr_inventory
 The official inventory and hardware allocation platform for the Creative and Innovation Cell in Robotics vault. It tracks a 54 item robotics catalog with a 500 unit limit, live stock counts, reservations, issue requests, borrow and return logs, approvals and full transaction history. Student signup is restricted to @mail.jiit.ac.in and held PENDING until admin approval; RBAC separates students, admins and two locked master superadmins; the backend refuses to start without JWT_SECRET; atomic SQL concurrency guards on available_quantity stop double borrowing; request de-duplication, submit locks and optimistic one click approvals keep the flow fast; Redis sessions, read and write database split, 30 s API response cache, 15 s memory cache and BullMQ email queue handle speed and mail; the React free Vite frontend adds a Three.js vault view and CanvasFX themes including a 60 FPS physics Sakura engine. Current release v2.8.0, live and used by the club.
 Stack: Vite, Three.js, Node.js / Express, Supabase PostgreSQL, Redis, BullMQ, Nodemailer, JWT + RBAC, Vercel + Render.
 
-RootsSecure, NRI Plot Sentinel (Edge AI, Android, hackathon build)
-Org: https://github.com/RootsSecure
-Edge and cloud platform: https://github.com/RootsSecure/algo_main
-Android command center: https://github.com/RootsSecure/app
-A plot security system for NRI owners split across two public repos. algo_main is the Python edge and cloud platform: Raspberry Pi camera nodes run computer vision locally to detect threats such as illegal earth moving and escalate structured alerts, with live feeds, historical incident timelines and algorithmic threat triage. app is a local first Kotlin Android command center with Jetpack Compose and MVVM, JWT login to the backend, live alerts and telemetry from the camera nodes, and instant notifications with photo proof and AI reasoning.
-Stack: Python, Kotlin, Jetpack Compose, MVVM, YOLO, Raspberry Pi, MQTT, FastAPI.
+Amazon ML Challenge 2026 (Machine Learning, Entity Resolution, weekend build)
+Repo: https://github.com/Gunjan00001/amazon-hackathon
+Business entity resolution at precision heavy macro F0.5. An end to end matching pipeline: blocking and candidate generation, char 3 TF-IDF features plus RapidFuzz signals, LightGBM and XGBoost benchmarked on sampled labelled pairs, per country and singleton calibration, and a validated calibrated test submission. Status v2.0.0 submitted: public leaderboard macro F0.5 = 0.811; adopted local matcher reaches 0.8577 held out full candidate against a 0.8488 baseline; validator PASS; multilingual embedding features on a Colab T4 were tested and rejected by their gate. Docs in docs/RESULTS.md and docs/HANDOVER.md.
+Stack: Python, pandas, pyarrow, scikit-learn, LightGBM, XGBoost, RapidFuzz, pytest, Git LFS.
+
+Mini OS Kernel Simulator (Systems, Rust, weekend build)
+Repo: https://github.com/Gunjan00001/Mini-OS-Kernel-Simulator
+A deterministic tick based discrete event simulator in Rust: process tables, SRTF and algorithm comparisons with coloured Gantt charts, memory maps, paging, synchronisation demos, IPC, Banker's algorithm deadlock demos and a kernel dashboard. Real OS threads appear only where sync demos need genuine concurrency. Ships with CI and a Dockerfile. An educational simulator, not a bootable OS.
+Stack: Rust, Cargo, discrete event simulation, terminal UI.
 
 Market Watch (Web, fintech weekend build)
 Repo: https://github.com/Gunjan00001/live-stock-dashboard
@@ -235,7 +247,7 @@ More public projects: 15+ public projects in total are on GitHub at https://gith
 - https://gunjan00001.github.io/Portfolio_01/projects/asr.html
 - https://gunjan00001.github.io/Portfolio_01/projects/schluesselbild.html
 - https://gunjan00001.github.io/Portfolio_01/projects/scene-change-3d.html
-- https://gunjan00001.github.io/Portfolio_01/projects/mini-os-kernel.html
+- https://gunjan00001.github.io/Portfolio_01/projects/rootssecure.html
 - https://gunjan00001.github.io/Portfolio_01/llms.txt
 - https://gunjan00001.github.io/Portfolio_01/llms-full.txt
 - https://gunjan00001.github.io/Portfolio_01/sitemap.xml

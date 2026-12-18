@@ -30,7 +30,7 @@ Related docs: [`FLOW.md`](FLOW.md) (flow diagram) · [`../README.md`](../README.
 │  ├─ asr.html                 P.01 1 Bit Speech Recognition (both approaches)
 │  ├─ schluesselbild.html      P.02 Schlüsselbild
 │  ├─ scene-change-3d.html     P.03 3D Scene Change Detection
-│  └─ mini-os-kernel.html      P.04 Mini OS Kernel Simulator
+│  └─ rootssecure.html         P.04 RootsSecure (NRI Plot Sentinel)
 ├─ style.css                  tokens, layout, CSS animations, @font-face, project page styles
 ├─ main.js                    rAF scheduler, hero WebGL robot, all interactions, cache registration
 ├─ sw.js                      service worker: cache-first shell + assets, 48 h TTL, auto-refresh
@@ -303,7 +303,7 @@ site scope.
 
 | Setting | Value |
 |---|---|
-| Cache name | `portfolio-1.15.0` (bump with every release) |
+| Cache name | `portfolio-1.16.0` (bump with every release) |
 | Maximum age | `MAX_AGE_MS = 48 * 60 * 60 * 1000` (48 hours) per cached entry |
 | Entry timestamp | response header `x-sw-stored` = epoch ms when stored |
 | Precached shell (14 entries) | `./`, `index.html`, four `projects/*.html`, `style.css?v=…`, `main.js?v=…`, `assets/room.svg`, five `assets/fonts/*.woff2` |
@@ -324,14 +324,14 @@ site scope.
 4. Registration uses `updateViaCache: 'none'` and calls `registration.update()` on each load, so
    a changed `sw.js` is picked up at the next visit.
 
-**Release invalidation:** bumping `CACHE` (e.g. `portfolio-1.15.0` becomes `portfolio-1.16.0`) and the
+**Release invalidation:** bumping `CACHE` (e.g. `portfolio-1.16.0` becomes `portfolio-1.17.0`) and the
 `?v=` precache values together with the page links makes the new worker download fresh files and
 drop old caches on activate, so a deploy appears on the next visit instead of waiting up to 48 h.
 Without a release, every entry still expires and refreshes automatically after 48 hours, and
 GitHub Pages' HTTP cache default (`max-age=600` + ETag) revalidates HTML every 10 minutes.
 
 **Tested locally** (127.0.0.1 is a secure context): worker active in root scope, cache
-`portfolio-1.15.0` with 14 entries, fresh entries kept their timestamps across a reload (cache
+`portfolio-1.16.0` with 14 entries, fresh entries kept their timestamps across a reload (cache
 hit), an entry aged to 49 h was refetched and restamped on the next reload, and project pages
 were controlled by the same root worker.
 

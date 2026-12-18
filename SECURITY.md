@@ -1,6 +1,6 @@
 # SECURITY.md
 
-Security posture and the checks run on this portfolio (last reviewed 2026-12-19, release 1.15.0).
+Security posture and the checks run on this portfolio (last reviewed 2026-12-19, release 1.16.0).
 
 ## What this site is
 
@@ -32,7 +32,7 @@ GitHub, LinkedIn, X, arXiv, Hugging Face, NIST, ISO and other references. No inb
 * **Zero third party runtime requests**: Fraunces and IBM Plex Mono (latin subsets) are self
   hosted as woff2 in `assets/fonts/`; no CDN, no analytics, no remote scripts. This also removes
   Google Fonts from the privacy boundary.
-* **External links**: every `target="_blank"` link carries `rel="noopener noreferrer"` (39 links).
+* **External links**: every `target="_blank"` link carries `rel="noopener noreferrer"` (46 links).
 * **No dangerous sinks**: `main.js` contains no `eval`, `new Function`, `innerHTML`, `outerHTML`,
   `insertAdjacentHTML`, `document.write`, `fetch`, `XMLHttpRequest`, `localStorage`,
   `sessionStorage`, `document.cookie` or `window.open`. Dynamic text is written with
@@ -60,7 +60,7 @@ GitHub, LinkedIn, X, arXiv, Hugging Face, NIST, ISO and other references. No inb
 | JS sink scan (`eval`, `innerHTML`, `document.write`, `fetch`, XHR, storage, cookies, `window.open`) | None found |
 | Inline event handler scan in all HTML | None found |
 | Insecure `http://` href or src scan | None found |
-| `target="_blank"` without `noopener noreferrer` | None (all 39 links hardened) |
+| `target="_blank"` without `noopener noreferrer` | None (all 46 links hardened) |
 | CSP present on every page | Yes (5 of 5), tested in Chrome with zero site violations; `worker-src 'self'` allows the same-origin service worker |
 | Service worker scope | Root scope, same-origin GET only, 14 precached entries, 48 h TTL expiry refresh verified |
 | Third party requests at runtime | Zero (font files served from `assets/fonts/`) |
