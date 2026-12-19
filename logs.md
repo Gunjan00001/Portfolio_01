@@ -366,3 +366,9 @@ rewrite old entries. Format: `## YYYY-MM-DD HH:MM — <summary>` then Files / Wh
 - **Research sources:** `ASR_1bit` release v2.1.0 (2026-12-18) + current README (pushed 2026-12-19); Qwen repo unchanged. No invented numbers; resume PDF untouched.
 - **Updated facts:** v2.1.0 LFS + release assets + checksums; optional word LSTM ~76 MB; one command macOS/Linux/Windows launch; /app + / demo + /app?transport=http; default ffn2bit_robust_v3 2.345/2.423% with noise matrix and unmet gate caveat; two pass finalize 2.46/2.73 and 2.58/2.74; accurate partials 7.80%; Silero VAD v6; micro batching default 8; serving cache on by default RTF 0.021/0.020, 3.22/3.26 GB peak GPU, uncached 1.02–1.23 and ~20× slower caveat; PyAV/soundfile upload decode; raw mic/AEC-NS-AGC/downmix/mic chooser; trigram 2.49%, word LSTM 2.577%; Qwen stage 0 unchanged.
 - **Why:** owner said the ASR project has new versions, so update it.
+
+
+## 2026-12-19 — v1.20.6: remove bracket text from RootsSecure title
+
+- **Files:** `index.html` (project card title + ItemList name `RootsSecure`; `?v=1.20.6`), `projects/rootssecure.html` (title/OG/Twitter/LD name/h1 `RootsSecure`, keywords NRI plot owners; `?v=1.20.6`), `projects/scene-change-3d.html` (next link `Next: RootsSecure →`; `?v=1.20.6`), `projects/asr.html`, `schluesselbild.html`, `404.html` (`?v=1.20.6`), `sw.js` (`portfolio-1.20.6`, `?v=1.20.6`), `README.md`, `llms.txt`, `llms-full.txt`, `docs/ARCHITECTURE.md`, `docs/flow.svg` (v1.20.6), `SECURITY.md` (release 1.20.6), `docs/AUDIT-2026-12-18.md` (Addendum 19), `DECISIONS.md`, `logs.md`. Tag `1.20.6`.
+- **Why:** owner asked to remove the bracket text from the RootsSecure title.

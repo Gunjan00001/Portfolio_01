@@ -173,7 +173,7 @@ Results (frozen v1.0.0): 10 of 14 true changes found across six development scen
 References: VGGT (arXiv:2503.11651), DINOv2 (arXiv:2304.07193), SAM 2 (arXiv:2408.00714), Qwen3 VL 32B Instruct model card.
 
 -------------------------------------------------------------------------------
-P.04 RootsSecure (NRI Plot Sentinel)
+P.04 RootsSecure
 Page: https://gunjan00001.github.io/projects/rootssecure.html
 Org: https://github.com/RootsSecure
 Repos: https://github.com/RootsSecure/algo_main (Python edge and cloud platform)
@@ -270,7 +270,7 @@ P.03 3D Scene Change Detection
 - Two phone clips of the same small indoor/tabletop space -> VGGT 1B produces camera information, depth maps and point clouds per clip -> align both into one shared 3D coordinate frame -> DINOv2 large region features match objects across time (stayed, moved, new, missing) -> Qwen3 VL 32B Instruct (8B fallback) labels matched objects and a template writes a short sentence; SAM 2 masks optional and off by default -> change record = type (moved/added/removed), label, sentence, 3D location -> 3D viewer anchors changes in space and evaluation scripts grade with ground truth/SceneDiff adapter.
 - Orchestration: one command runs locally or on a cluster submits and polls its own GPU job. SceneDiff: 0.0000 obj/sc AP; 13 of 20 validation pairs unprocessable, rest no true positives; perfect ground truth masks only 0.1147 via adapter (adapter not left cause; tuned to small tabletop scenes). Dev 10/14 true changes (71.4% recall) with 4 extras; held out 2/5.
 
-P.04 RootsSecure (NRI Plot Sentinel)
+P.04 RootsSecure
 - Edge (algo_main): Raspberry Pi camera frames -> MOG2 motion gate drops static frames -> INT8 NCNN YOLO detects JCB machines, tractors and humans -> Logic Engine 5 frame sustained confidence rule -> structured JSON alert with 1080p photo proof and AI reasoning -> paho-mqtt publishes on sentinel/+/alerts through local broker 192.168.4.1:1883; hourly hardware health (CPU temperature, battery) on sentinel/+/heartbeat.
 - Android (app): HiveMQ local socket -> domain layer severity/connection rules -> Room offline alert cache + persistent background service (keeps listening screen off or app closed) -> MVVM/StateFlow to Jetpack Compose command center for live feeds, alerts, proof and telemetry.
 - Python companion (algo_main): background service persists threats to SQLite, Kivy control UI, PyJNIus launches native LiveCameraActivity.kt; desktop simulation bypasses MQTT and emits sample telemetry every 10s for UI tests. Local first: phone talks to Pi Wi Fi hotspot, no third party cloud, internet not required on same network. Both repos MIT (April 2026).
