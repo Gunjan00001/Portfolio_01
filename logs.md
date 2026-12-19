@@ -318,3 +318,9 @@ rewrite old entries. Format: `## YYYY-MM-DD HH:MM — <summary>` then Files / Wh
 
 - **Files:** `index.html` (stat note `B.Tech ECE` → `B.Tech ECM`, `?v=1.19.1`), `404.html`, `projects/asr.html`, `schluesselbild.html`, `scene-change-3d.html`, `rootssecure.html` (`?v=1.19.1`), `sw.js` (cache `portfolio-1.19.1`, `?v=1.19.1`, 16 entries), `README.md`, `llms.txt`, `llms-full.txt` (full degree annotated `(ECM)`), `docs/ARCHITECTURE.md`, `docs/flow.svg` (v1.19.1, `B.Tech ECM`), `SECURITY.md` (release 1.19.1), `docs/AUDIT-2026-12-18.md` (Addendum 11), `DECISIONS.md`, `logs.md`. Tag `1.19.1`.
 - **Why:** owner said the degree is ECM and asked to check the resume; resume PDF reads B.Tech in Electronics and Computer Engineering, 2024 to 2028, so full name kept and short form corrected to ECM.
+
+
+## 2026-12-19 — v1.19.2: add Arduino, ESP32, Simulations to Robotics & Edge AI
+
+- **Files:** `index.html` (bench group 01 adds Arduino, ESP32 after Raspberry Pi and Simulations before Spatial computing; Person JSON-LD knowsAbout adds Arduino, ESP32, Simulations; `?v=1.19.2`), `404.html`, `projects/asr.html`, `schluesselbild.html`, `scene-change-3d.html`, `rootssecure.html` (`?v=1.19.2`), `sw.js` (cache `portfolio-1.19.2`, `?v=1.19.2`, 16 entries), `README.md`, `llms.txt`, `llms-full.txt`, `docs/ARCHITECTURE.md`, `docs/flow.svg` (v1.19.2), `SECURITY.md` (release 1.19.2), `docs/AUDIT-2026-12-18.md` (Addendum 12), `DECISIONS.md`, `logs.md`. Tag `1.19.2`.
+- **Why:** owner asked to add Arduino, ESP32 and Simulations to Robotics & Edge AI.
