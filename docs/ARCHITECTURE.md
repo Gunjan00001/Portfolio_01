@@ -75,26 +75,23 @@ see section 7).
 ```
 body[data-accent="ochre"]
 ├─ .skip                      skip to #work link (first focusable)
-├─ .progress                  fixed 2px scroll progress hairline (scaleX)
 ├─ .cursor                    custom cursor dot + ring (fine pointers only)
 ├─ nav.rail                   6 links: top, about, work, bench, why, contact (side rail → bottom pill ≤900px)
 ├─ header.hero#top            .hero-bot (.hero-bot-glow + img.hero-bot-img thruster robot webp),
 │                             .hero-inner (kicker + divider + status, split h1 with data-full="Gunjan Pal",
-│                             scrambled roles, lede, pill CTAs with inline SVG icons), .hero-foot
-│                             (scroll cue + animated line + arrow, location right)
-├─ .ticker-wrap > .ticker     two identical groups, CSS marquee, skews on scroll velocity
+│                             scrambled roles, lede, 3 pill CTAs Projects / Resume / Contact),
+│                             .hero-foot (centered Scroll to explore + line + arrow only)
 ├─ main
-│  ├─ section#about           02 Bench notes: resume synced bio, typewriter line (#nowText), doodle,
-│  │                            stats 04 / 15+ / 03 (B.Tech ECE · 2024 to 2028)
+│  ├─ section#about           02 Bench notes: one resume bio paragraph, typewriter line (#nowText),
+│  │                            doodle, stats 04 / 15+ / 03 (B.Tech ECE · 2024 to 2028); no secondary paragraph
 │  ├─ section#work            03 Things I've built: 4 main .project-cell cards (.project[data-tilt]) +
 │  │                           6 expandable .side-item weekend builds
-│  ├─ section#bench           04 Bench: 4 resume skill groups (Robotics & Edge AI, Machine Learning,
-│  │                            Computer Vision & Spatial AI, Data & Tools) + .bench-soft Human skills (6 rows)
-│  ├─ section#why             05 Why you should hire me: lede, 4 .why-card, .why-roles leadership strip
-│  │                            (Technical Head CICR, Management Head Dronotics Drone Club, Coordinator JYC)
-│  │                            + .why-roles achievements strip (Droidrun Devsprint 2026, Sky Maneuver)
+│  ├─ section#bench           04 Bench: 4 resume skill groups (skill names only, right notes removed) +
+│  │                            4 Coursera certificate links in Machine Learning + .bench-soft Human skills (6 rows)
+│  ├─ section#why             05 Why you should hire me: 4 .why-card (no lede), .why-roles leadership strip
+│  │                            (one-line role names only) + achievements strip (one-line, no notes)
 │  └─ section#contact         06 Contact: heading, magnetic copy button (#copyEmail), mailto, socials
-│                              (GitHub, LinkedIn, Resume PDF, X), 7,500+ LinkedIn inline note
+│                              GitHub, LinkedIn + (7,500+ connections) bracket, Resume PDF, X; no standalone note
 ├─ footer.foot                copyright, status text, live local clock (#clock)
 ├─ .toast                     aria-live status for copy feedback
 └─ script[src="main.js?v=…" defer]
@@ -116,7 +113,7 @@ All four main project pages share the same structure and load `../style.css?v=�
 5. `footer.foot` with clock.
 
 `main.js` is defensive: modules whose elements are absent simply return, so the same script runs
-on project pages (progress, reveals, cursor, clock, placeholder guard, CSP-safe behaviour) without
+on project pages (cursor, clock, placeholder guard, CSP-safe behaviour) without
 the hero bot, rail, counters or copy button.
 
 ### 3.3 Not found page (`404.html`)
@@ -128,8 +125,9 @@ referrer meta as content pages. GitHub Pages serves it automatically for unknown
 ## 4. CSS architecture (`style.css`)
 
 Order: `@font-face` (self hosted) → `@property --accent` → `:root` tokens → accent channels (reset
-base → tokens → utilities → layer backgrounds → cursor → rail → hero → ticker → sections → about →
-work → bench → why → contact → footer/toast → project pages → responsive → reduced motion).
+base → tokens → utilities → layer backgrounds → cursor → rail → hero → sections → about →
+work → bench → why → contact → footer/toast → project pages → responsive → reduced motion). Native
+scrollbar is hidden with CSS while scrolling stays functional; selection uses a translucent accent.
 
 * **Tokens:** base `--bg #0a0b0d`, `--bg2 #101319`, `--ink #e9e8e4`, `--muted #8b9199`, `--line
   #1a1e25`, `--line2 #282e38`; accents `--ochre #d4a15f`, `--sage #9cbd9f`, `--heather #b1a3c6`,
@@ -139,20 +137,20 @@ work → bench → why → contact → footer/toast → project pages → respon
   JS mirrors the visible section onto `body[data-accent]` → `--accent`, animated because
   `--accent` is registered with `@property` (`syntax: '<color>'`, `inherits: true`).
 * **Hero backdrop:** `.hero` paints the graded `assets/space-cupola.webp` (cover, centre 44%,
-  bottom in portrait) and `.hero::before` adds the lighter readability scrim (dark left to clear
-  right + vertical vignette + soft left radial shade). `.hero-bot` holds `.hero-bot-glow` (soft
-  `--thruster` radial glow, blur 18px, opacity + transform pulse) and the transparent
-  `assets/robot.webp` thruster cutout at z-index 1; content sits at z-index 2. Hero CTA buttons
-  are pills: filled ink primary with play SVG and outlined ghost with arrow SVG. `.hero-foot` is
-  scroll cue + line + arrow left and `Delhi, India · 28.61° N, 77.21° E` right (hidden in portrait /
-  short landscape). Layers: rail 20, toast 90, cursor 80, progress 70, hero bot 1, hero inner 2.
-* **Reveals are visible by default:** `.reveal` has no hidden base state; JS adds `.in` once on
-  intersection and `.reveal.in` plays the `reveal-in` keyframes (opacity + translateY only). This
-  keeps every section readable without JS or scroll events (full-page screenshot agents, crawlers).
-* **Only transform and opacity animate** in CSS: ticker marquee, letter rise, caret blink, ping
-  rings removed, cover scanner band, reveal-in keyframes, hero name parallax vars, `bot-float`,
-  `thruster-pulse` (opacity + transform), `bot-hop`, accent/colour transitions on hover.
-  `will-change` only on the few long lived layers.
+  bottom in portrait) and `.hero::before` adds the lighter readability scrim. `.hero-bot` holds
+  `.hero-bot-glow` (soft `--thruster` radial glow, blur 18px, pulse) and the transparent
+  `assets/robot.webp` thruster cutout at z-index 1; content sits at z-index 2. Hero CTA buttons:
+  filled ink Projects pill with play SVG, outlined Resume pill with document SVG (opens
+  `resume.pdf`), outlined Contact pill with chat SVG. `.hero-foot` is a centered Scroll to explore
+  cue + line + arrow only (no location/HUD). Layers: rail 20, toast 90, cursor 80, hero bot 1,
+  hero inner 2.
+* **No scroll-reveal animation:** there is no `.reveal` CSS or JS; every section renders
+  immediately for no-JS visitors, full-page screenshots and crawlers. No ticker, progress hairline,
+  ghost-number scroll drift or HUD exists. Section labels are plain (no small number) and each
+  `data-num` ghost number (02–05) is anchored at the same offset under its header hairline.
+* **Only transform and opacity animate** in CSS: letter rise, caret blink, cover scanner band,
+  hero name parallax vars, `bot-float`, `thruster-pulse` (opacity + transform), `bot-hop`, accent/
+  colour transitions on hover. `will-change` only on the few long lived layers.
 * **Responsive contract:**
   | Range | Behaviour |
   |---|---|
@@ -164,17 +162,18 @@ work → bench → why → contact → footer/toast → project pages → respon
   | ≤520 / ≤360px | stacked bench notes, tighter paddings, smaller hero name |
   | `(hover: none)` or ≤640px | project spec sheet becomes a static block inside the cover, hover-only effects disabled |
   | `(pointer: coarse)` | larger tap targets |
-  | `prefers-reduced-motion: reduce` | all CSS animation/transition durations ≈ 0; reveals visible; cursor hidden; cover scanner hidden; progress hidden |
+  | `prefers-reduced-motion: reduce` | all CSS animation/transition durations ≈ 0; content visible; cursor hidden; cover scanner hidden; bot float/glow disabled |
 * **Hero art swap:** replace `assets/robot.webp` (keeping width/height/`aspect-ratio` in sync) and/or
   `assets/space-cupola.webp` and keep the `.hero::before` scrim dark enough for copy contrast.
-  `--thruster` is the single hero-only cool glow token in `:root` and `COLORS.md`.
+  `--thruster` is the single hero-only cool glow token in `:root` and `COLORS.md`. Hero footer is
+  centered `Scroll to explore` only; CTAs are three pills (Projects, Resume, Contact).
 
 ## 5. JavaScript architecture (`main.js`)
 
 One IIFE, strict mode, no globals, no network or storage access. Sections in file order:
-constants/helpers → scheduler → `splitName` → `initScramble` → `initHeroBot` → reveals → counters →
-nav → cursor → tilt → magnet → scroll fx → typist → projects → copy → clock → placeholders →
-cache (`initCache`) → boot sequence.
+constants/helpers → scheduler → `splitName` → `initScramble` → `initHeroBot` → counters → nav →
+cursor → tilt → magnet → typist → projects → copy → clock → placeholders → cache (`initCache`) →
+boot sequence. No reveal observer, scroll fx, ticker or progress code exists.
 
 ### 5.1 Scheduler
 
@@ -202,20 +201,15 @@ function frame(now) {
 | Counters | count-up tween running | started once by IntersectionObserver |
 | Scramble | role letters still locking in | stops and removes itself |
 | Typist | About section visible | types, holds, deletes, loops, pauses offscreen |
-| Ticker skew / scroll fx / resize | dirty flag set | one shot |
 
 ### 5.2 Observers and events
 
-* Reveal IO (`threshold 0.1`, `rootMargin -6%`): adds `.in` once, unobserves. Elements are visible
-  by default, so a missed observer callback never hides content.
 * Counter IO (`threshold 0.5` on each `.count`): starts tween once.
 * Nav IO (`rootMargin -45% 0px -50% 0px`): active rail link + `body[data-accent]` from
   `section.dataset.accent`.
 * Hero IO (`threshold 0`): toggles `.is-paused` on the hero bot (pauses the CSS float) and
   keeps the `visible` flag used by `initHeroBot` so offscreen pointer moves do not wake the loop.
 * Typist IO on `#about`: toggles `visible`.
-* `scroll` (passive): `scrollDirty = true`, computes ticker skew target from delta, `wake()`.
-* `resize` (passive): resize dirty + scroll dirty, `wake()`.
 * `pointermove` on `window` (passive): normalized pointer position relative to the hero drives the
   robot tilt targets and hero name parallax (skipped while the hero is offscreen). Secondary
   pointermove listener tracks cumulative movement for the active press.
@@ -280,7 +274,7 @@ site scope.
 
 | Setting | Value |
 |---|---|
-| Cache name | `portfolio-1.18.1` (bump with every release) |
+| Cache name | `portfolio-1.19.0` (bump with every release) |
 | Maximum age | `MAX_AGE_MS = 48 * 60 * 60 * 1000` (48 hours) per cached entry |
 | Entry timestamp | response header `x-sw-stored` = epoch ms when stored |
 | Precached shell (16 entries) | `./`, `index.html`, `resume.pdf`, four `projects/*.html`, `style.css?v=…`, `main.js?v=…`, `assets/robot.webp`, `assets/space-cupola.webp`, five `assets/fonts/*.woff2` |
@@ -301,14 +295,14 @@ site scope.
 4. Registration uses `updateViaCache: 'none'` and calls `registration.update()` on each load, so
    a changed `sw.js` is picked up at the next visit.
 
-**Release invalidation:** bumping `CACHE` (e.g. `portfolio-1.18.1` becomes `portfolio-1.19.0`) and the
+**Release invalidation:** bumping `CACHE` (e.g. `portfolio-1.19.0` becomes `portfolio-1.20.0`) and the
 `?v=` precache values together with the page links makes the new worker download fresh files and
 drop old caches on activate, so a deploy appears on the next visit instead of waiting up to 48 h.
 Without a release, every entry still expires and refreshes automatically after 48 hours, and
 GitHub Pages' HTTP cache default (`max-age=600` + ETag) revalidates HTML every 10 minutes.
 
 **Tested locally** (127.0.0.1 is a secure context): worker active in root scope, cache
-`portfolio-1.18.1` with 16 entries, fresh entries kept their timestamps across a reload (cache
+`portfolio-1.19.0` with 16 entries, fresh entries kept their timestamps across a reload (cache
 hit), an entry aged to 49 h was refetched and restamped on the next reload, and project pages
 were controlled by the same root worker.
 
@@ -318,7 +312,6 @@ were controlled by the same root worker.
 |---|---|---|
 | `splitName` | `.hero-name[data-split]` | splits text into `.letter` spans with `--i` delay; adds `aria-label` |
 | `initScramble` | `[data-scramble]` | decodes final string from random glyphs over ~1.5 s; skips under reduced motion |
-| `initReveal` | `.reveal` | adds `.in` once at 10% visibility to play `reveal-in`; base state stays visible |
 | `initCounters` | `.count[data-to]` | easeOutExpo count-up (1.5 s), zero padded with `data-pad` |
 | `initNav` | `.rail a[data-target]`, sections | active link + body accent from visible section |
 | `initTypist` | `#nowText` | types, holds 1.7 s, deletes, cycles phrases; pauses when About offscreen |
@@ -330,7 +323,6 @@ were controlled by the same root worker.
 | `initCopy` | `#copyEmail[data-email]`, `.toast` | clipboard + fallback, toast 2.6 s, label "✓ copied" 2.2 s |
 | `initClock` | `#clock` | local `HH:MM:SS`, `setInterval` 1 s |
 | `initPlaceholders` | `a[aria-disabled="true"]` | prevents default jump on placeholder links |
-| scroll fx | `.progress`, `.sec-head`, `.ticker` | progress scaleX; ghost number `--num-y`; ticker skew `--skew` from scroll delta; timeline removed |
 | parallax | `.hero-name` | translate ±14/±8 px opposite pointer (`--hx`, `--hy`) |
 
 ## 9. Accessibility
@@ -406,8 +398,9 @@ Checklist for every change (also in `AGENTS.md`):
 3. Secret pattern scan (working tree + `git log -p --all`); JS sink scan; inline handler scan;
    `http://` link scan; `noopener noreferrer` coverage.
 4. Local browser pass: console clean (ignore extension blob noise); thruster robot + graded cupola
-   render with soft thruster glow; pointer tilts robot and drifts hero name; tap hops robot; pill
-   CTA buttons navigate; Resume link opens resume.pdf; no HUD; project and side build Details toggles; copy email toast; rail active + accent morph;
+   render with soft thruster glow; pointer tilts robot and drifts hero name; tap hops robot; three
+   pills Projects/Resume/Contact work; resume opens PDF; no HUD, ticker, progress or reveal animation;
+   section numbers aligned; one-line roles; Coursera links; contact bracket; project/side Details toggles; copy email toast; rail active + accent morph;
    reduced motion path (still robot, no animations).
 5. Responsive overflow audit: all pages at 320, 375, 425, 768, 1024, 1440 (plus 1920 / 844x390
    spot checks): `documentElement.scrollWidth <= clientWidth`; portrait phones and tablets show

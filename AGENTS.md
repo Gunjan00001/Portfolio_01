@@ -28,8 +28,8 @@ No framework, no build step, no npm. Everything is `index.html` + `style.css` + 
    - Pause on `document.hidden`; the hero robot CSS float pauses while the hero is offscreen.
    - Listeners are `{ passive: true }`; pointer work is batched into the rAF loop; don't read
      layout (`getBoundingClientRect`) inside per-frame loops.
-   - Scroll reveals stay visible by default (`.reveal` has no hidden base state); `.in` only plays
-     the enter animation, so no-JS visitors and full-page screenshot agents see every section.
+   - No scroll reveal animations, ticker, scroll progress hairline or ghost-number drift: all content
+     renders immediately so no-JS visitors and full-page screenshot agents see every section.
    - Hero robot is the local WebP cutout with thruster jets (`assets/robot.webp`) tilted with CSS
      custom properties (`--rx`/`--ry`/`--tx`/`--ty`) plus a soft `--thruster` glow; no WebGL, no
      shader, no three.js, no HUD.
@@ -106,7 +106,7 @@ No framework, no build step, no npm. Everything is `index.html` + `style.css` + 
 | `projects/*.html` | Four main project pages (plain words, method, stack, results, reading); compact weekend build entries for the rest live in `index.html`. |
 | `style.css` | Tokens, layout, CSS animations. |
 | `sw.js` | Service worker: same-origin cache-first shell + assets, 48 hour TTL, auto-refresh, offline fallback. |
-| `main.js` | rAF scheduler, hero bot pointer tilt + thruster glow + tap hop, hero name parallax, scramble, typewriter, counters, tilt, magnetic button, cursor, ticker skew, nav/accent observer, copy-email, clock, cache registration. |
+| `main.js` | rAF scheduler, hero bot pointer tilt + thruster glow + tap hop, hero name parallax, scramble, typewriter, counters, tilt, magnetic button, cursor, nav/accent observer, copy-email, clock, cache registration. |
 | `assets/fonts/*.woff2` | Self hosted Fraunces + IBM Plex Mono latin subsets (zero external requests). |
 | `assets/robot.webp` | Hero robot cutout with thruster jets (transparent WebP, 908x903, ~105 KB). |
 | `assets/space-cupola.webp` | Hero backdrop: graded space station cupola over a bright Earth horizon with warm lights (1672x941, ~144 KB). |
@@ -128,24 +128,7 @@ No framework, no build step, no npm. Everything is `index.html` + `style.css` + 
 
 ## Verify before claiming done
 
-Open `index.html` directly (file://). Check: no console errors (ignore injected browser extension noise), hero
-robot is the local floating webp robot cutout with thruster jets (`assets/robot.webp`) over the graded space
-station cupola backdrop (`assets/space-cupola.webp`) under the `.hero::before` scrim, with a soft
-`--thruster` glow and slow pulse; moving the pointer tilts the robot (CSS `--rx`/`--ry`/`--tx`/`--ty`)
-and drifts the hero name opposite, tapping the hero (not links/buttons) adds `.is-happy` and hops
-the robot via CSS transform, the idle float/thruster pulse pause offscreen, no HUD/WebGL/canvas/
-shader exists, the CTA buttons are a filled cream pill and outlined ghost pill, the hero foot shows
-scroll cue plus `Delhi, India · 28.61° N, 77.21° E`, role scramble, letter stagger, counters
-once-only (04, 15+, 03), project tilt + Details toggles, weekend build Details toggles, copy email
-toast, rail active state + accent morph (6 sections), no page background grid, reduced-motion (still
-robot, no animations), self hosted fonts load, hero starts at the top on phones/tablets with the
-robot in its reserved band and shrinks onto the right in short landscape. Also check a no-scroll
-full-page capture shows every `.reveal` section (no opacity 0), the Resume link opens `resume.pdf`
-(200), root-hosted robots.txt / llms.txt / sitemap.xml / security.txt respond 200 on
-https://gunjan00001.github.io/, a bad URL renders 404.html, and og:image resolves to assets/og.jpg.
-Validate the JSON-LD blocks parse, `llms-full.txt` names every project and includes resume facts,
-CSP causes no site violations, service worker registers and precaches 16 entries (48 h TTL expiry
-refresh tested), and re-run the checks in SECURITY.md.
+Open `index.html` directly (file://). Check: no console errors (ignore injected browser extension noise), browser title is `Gunjan Pal Portfolio`, no native scrollbar visible but page scrolls, no ticker bar, no progress hairline, no HUD, no scroll-reveal classes/animations; hero is the local thruster robot cutout (`assets/robot.webp`) over the graded cupola (`assets/space-cupola.webp`) with soft thruster glow + pulse; pointer tilt updates `--rx/--ry` and drifts the hero name, tap outside links/buttons adds `.is-happy` and hops the robot; three pill CTAs: filled Projects → `#work`, outlined Resume → `resume.pdf` (new tab), outlined Contact → `#contact`; centered hero footer shows only `Scroll to explore` + line + arrow; selected hero text is translucent; section labels show no small number, and each `data-num` ghost number (02–05) sits aligned to its header hairline with no drift; About has one bio paragraph and no secondary paragraph; Why has no lede, no right-side role/achievement notes, and every role name fits one line; Bench rows show skill names only (no notes) and the Machine Learning group lists four Coursera certificate links; Contact socials show GitHub, LinkedIn with `(7,500+ connections)`, Resume and X with no separate contact note; counter once-only (04, 15+, 03), project/side Details toggles, copy-email toast, rail active + accent morph, reduced motion stills robot/animations, self hosted fonts load, hero fits phones/tablets and short landscape with no overflow. Full-page capture shows every section; Resume link opens `resume.pdf` (200); root-hosted robots.txt / llms.txt / sitemap.xml / security.txt return 200; bad URLs render 404.html; og:image resolves. Validate JSON-LD (including four Coursera credentials), CSP, service worker precache 16 entries, and re-run SECURITY.md checks.
 
 Responsive matrix (no horizontal overflow, no clipped text, comfortable tap targets):
 320x568 · 375x812 · 768x1024 · 1024x768 · 1440x900 · 1920x1080 · 844x390 (short landscape).

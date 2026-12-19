@@ -15,7 +15,7 @@ Education: B.Tech in Electronics and Computer Engineering, Jaypee Institute of I
 Relevant coursework: Machine Learning, Probability and Statistics, Linear Algebra, Computer Vision
 Focus areas: Robotics · Machine Learning · Computer Vision · Edge AI
 Experience: student projects only so far; no industry experience yet. Everything listed here is open source or academic/personal work.
-Portfolio site hero: the floating white robot mascot with glowing cyan smile eyes, blue thruster jets and amber ear lights over the graded space station cupola backdrop showing a bright Earth horizon and warm cockpit lights (local WebP assets assets/robot.webp and assets/space-cupola.webp), with a soft muted cool blue thruster glow under it. Pointer movement tilts the robot through CSS custom properties eased in the single rAF loop while the hero name drifts opposite, a tap outside links and buttons makes the robot hop, the idle float and thruster pulse pause when the hero is offscreen, and reduced motion keeps a still image. No HUD, no WebGL, no shader. The hero uses filled and outlined pill buttons and a minimal footer with scroll cue and location.
+Portfolio site hero: the floating white robot mascot with glowing cyan smile eyes, blue thruster jets and amber ear lights over the graded space station cupola backdrop showing a bright Earth horizon and warm cockpit lights (local WebP assets assets/robot.webp and assets/space-cupola.webp), with a soft muted cool blue thruster glow under it. Pointer movement tilts the robot while the hero name drifts opposite, a tap outside links and buttons makes the robot hop, the idle float and thruster pulse pause offscreen, and reduced motion keeps a still image. Three pill buttons on the landing hero open Projects (#work), the resume PDF (resume.pdf) and Contact (#contact). Centered footer scroll cue only; no HUD, ticker, progress bar, scroll-reveal animation or WebGL/shader.
 Status: open to product-driven work (product-driven work or early career roles in robotics, ML, computer vision or edge AI)
 
 Contact
@@ -63,6 +63,7 @@ Programming
 - Python, C, C++, SQL, NumPy
 
 Machine Learning
+Coursera credentials: Supervised Machine Learning: Regression and Classification (https://www.coursera.org/account/accomplishments/verify/EH9XZWXY2W6C) · Advanced Learning Algorithms (https://www.coursera.org/account/accomplishments/verify/7WWFCTC29ILX) · Unsupervised Learning, Recommenders, Reinforcement Learning (https://www.coursera.org/account/accomplishments/verify/EBHLTHBNWHO7) · Machine Learning Specialization (https://www.coursera.org/account/accomplishments/specialization/Z7IJ25YLXYNC).
 - PyTorch, Transformers, Neural Networks, Model Training, Fine-Tuning, Model Evaluation, Foundation Models, Embeddings, Quantization
 
 Computer Vision and Spatial AI

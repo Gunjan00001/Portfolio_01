@@ -29,6 +29,33 @@ Running record of what was decided and why. Newest on top. Full history in `logs
 
 * The v1.18.0 footer replacement lost the copyright glyph (showed `c 2026 Gunjan Pal` on all six HTML pages). Fixed with `&copy; 2026 Gunjan Pal`, bumped asset queries and SW cache to `1.18.1`; no other changes.
 
+## 2026-12-19 — v1.19.0: remove scroll chrome/ticker/reveal, align single section numbers, trim copy/notes, three hero CTAs, Coursera certs, contact bracket
+
+* **User feedback (20 screenshots + video):** hide scrollbar; remove Delhi/location footer; center
+  scroll cue; stop repeating small numbers + ghost numbers per section and align ghost numbers to
+  the hairline; remove About secondary paragraph and Why lede; fix selected hero text hiding
+  content beneath; make leadership/achievement rows one-liners; remove right-side notes in
+  leadership/achievements and bench; remove ticker bar; browser title just "Gunjan Pal Portfolio";
+  remove work lede and side note; three hero buttons for Projects, one-page resume and contact;
+  remove standalone LinkedIn connections line and put `(7,500+ connections)` after LinkedIn; fix
+  contact fading shown in the video; add four Coursera links in ML.
+* **Ponytail deletions:** removed ticker markup/CSS/JS, progress hairline markup/CSS/JS, reveal
+  observer/animations/CSS/classes, ghost-number scroll drift, dead `.work-lede`/`.side-note`/
+  `.contact-note`/`.role-note`/bench note CSS and markup, and separate contact line. Content is
+  visible by default, JS scheduler only handles counter/tilt/magnet/typist/hero/cursor tasks.
+* **Single numbers:** section labels keep no small number; ghost `data-num` numbers (02–05) are
+  the only section numbers, anchored at `top: .02em` on the header hairline with no transform.
+* **Hero actions:** Projects (`#work`, filled primary), Resume (`resume.pdf`, outlined, new tab
+  noopener), Contact (`#contact`, outlined). Compact mobile spacing keeps all three pills in one
+  row from 320px up; shorter landscape keeps CTA above the nav pill.
+* **Data sync:** four Coursera credentials added to Machine Learning bench, JSON-LD Person
+  `hasCredential`, llms.txt and llms-full.txt. Contact bracket uses verified 7,500+ count from
+  existing profile. Title metadata set to "Gunjan Pal Portfolio".
+* **Why video flicker fixed:** removing reveal keyframes/observer eliminates elements fading
+  out/in when entering view; contact heading/email/socials are always visible with full opacity.
+* **Release:** tag 1.19.0, SW cache `portfolio-1.19.0`, 16 precache entries, `?v=1.19.0`, docs and
+  audit Addendum 10 updated; 51 new-tab links all noopener noreferrer.
+
 ## 2026-12-19 — v1.18.0: resume uploaded and synced, thruster robot over graded cupola, reference-style hero UI
 
 * **Resume:** the owner supplied `D:\Docs\Resume\Waken_Robotics\Gunjan Pal.pdf` (and LaTeX

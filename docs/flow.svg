@@ -38,7 +38,7 @@
   <text x="52" y="64" class="ht">GUNJAN PORTFOLIO · SYSTEM FLOW &amp; ARCHITECTURE</text>
   <text x="52" y="88" class="s">static site on GitHub Pages · zero build step · zero third party runtime requests · docs/FLOW.md + docs/ARCHITECTURE.md</text>
   <rect x="1370" y="44" width="180" height="30" rx="15" fill="#101319" stroke="#d4a15f" stroke-width="1.5"/>
-  <text x="1460" y="64" text-anchor="middle" class="t" style="fill:#d4a15f">v1.18.1 · main</text>
+  <text x="1460" y="64" text-anchor="middle" class="t" style="fill:#d4a15f">v1.19.0 · main</text>
 
   <!-- ============ ROW 1: clients -> github pages ============ -->
   <rect x="40" y="112" width="330" height="190" class="box"/>
@@ -111,14 +111,14 @@
   <g class="t">
     <text x="418" y="476">Tasks: cursor ring · tilt · magnet · counters</text>
     <text x="418" y="498">       hero bot tilt + name parallax + thruster glow</text>
-    <text x="418" y="520">       ticker skew · progress · ghost numbers</text>
+    <text x="418" y="520">       no scroll fx (no reveal/ticker/progress)</text>
     <text x="418" y="542">       typewriter line (pauses offscreen)</text>
-    <text x="418" y="564">Observers: reveal · counters · nav + accent</text>
+    <text x="418" y="564">Observers: counters · nav + accent · typist</text>
     <text x="418" y="586">           hero visibility (pause float, skip pointer)</text>
     <text x="418" y="608">Events: pointermove (window) → tilt targets + name parallax</text>
     <text x="418" y="630">        tap &lt; 6px → hop · links skipped · native anchors</text>
     <text x="418" y="652">        clipboard copy → toast · live clock</text>
-    <text x="418" y="674">Scramble roles · hero name letters · reveal</text>
+    <text x="418" y="674">Scramble roles · hero name letters</text>
   </g>
 
   <path d="M826,520 L870,520" class="flow-o"/>
@@ -133,7 +133,7 @@
   <rect x="894" y="452" width="384" height="30" class="chip"/><text x="906" y="472" class="t">initHeroBot: pointer nx / ny → CSS custom properties</text>
   <text x="906" y="496" class="t">--rx / --ry tilt, --tx / --ty drift, --hx / --hy name</text>
   <text x="906" y="518" class="t">one rAF task eases targets then returns false to sleep</text>
-  <text x="906" y="540" class="t">thruster glow pulse + bot-float + pill CTAs + location foot</text>
+  <text x="906" y="540" class="t">thruster glow pulse + bot-float + 3 pill CTAs + centered scroll foot</text>
   <text x="896" y="572" class="t">idle float: CSS bot-float transform only, 5.5 s</text>
   <text x="896" y="594" class="t">IntersectionObserver pauses float when hero offscreen</text>
   <text x="896" y="616" class="t">tap under 6 px outside links / buttons → bot-hop class</text>
@@ -156,7 +156,7 @@
   <text x="1338" y="584" class="s">.is-happy plays bot-hop 0.85 s</text>
   <text x="1338" y="610" class="s">native navigation works</text>
   <text x="1338" y="636" class="t">scroll:</text>
-  <text x="1338" y="656" class="s">progress, ticker skew, numbers</text>
+  <text x="1338" y="656" class="s">no scroll fx; static numbers</text>
 
   <path d="M916,694 L916,730" class="flow-o"/>
   <text x="926" y="716" class="s">composited over backdrop</text>
@@ -166,9 +166,9 @@
   <rect x="40" y="734" width="6" height="186" rx="3" fill="#d4a15f"/>
   <text x="64" y="760" class="h">Page flow · index.html (single page, section rail on desktop / pill on mobile)</text>
   <g class="t">
-    <rect x="64" y="776" width="160" height="54" class="chip"/><text x="76" y="798">01 Signal</text><text x="76" y="816" class="s">hero robot + CTAs</text>
+    <rect x="64" y="776" width="160" height="54" class="chip"/><text x="76" y="798">01 Signal</text><text x="76" y="816" class="s">robot + 3 pill CTAs</text>
     <path d="M226,803 L242,803" class="flow"/>
-    <rect x="246" y="776" width="170" height="54" class="chip"/><text x="258" y="798">Ticker strip</text><text x="258" y="816" class="s">marquee, skews on scroll</text>
+    
     <path d="M418,803 L434,803" class="flow"/>
     <rect x="438" y="776" width="180" height="54" class="chip"/><text x="450" y="798">02 Bench notes</text><text x="450" y="816" class="s">bio · typist · stats 04/05/03</text>
     <path d="M620,803 L636,803" class="flow"/>

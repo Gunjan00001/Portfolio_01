@@ -23,7 +23,7 @@ There is **no page background grid** (removed in v1.2.0). The background is flat
 | Robotics / Hero / Work / Ochre pages | `--ochre` | `#d4a15f` | ≈ 8.3 : 1 | Hero name dot and role line, Work section, P.02 & P.06 accents, side build accents, nav default |
 | ML / About / Sage pages | `--sage` | `#9cbd9f` | ≈ 9.4 : 1 | About section, doodle arrow, typist line, P.01 accent, ML bench group, hero status text, side build accents |
 | Vision / Bench / Heather pages | `--heather` | `#b1a3c6` | ≈ 8.2 : 1 | Bench section accent, Computer Vision & Spatial AI bench group, P.05 accent, side build accents |
-| Contact / Clay pages | `--clay` | `#cd8a72` | ≈ 6.9 : 1 | Contact accent, Data & Tools bench group, P.03, P.04 accents, the 7,500+ LinkedIn note number, side build accents |
+| Contact / Clay pages | `--clay` | `#cd8a72` | ≈ 6.9 : 1 | Contact accent, Data & Tools bench group, P.03, P.04 accents, side build accents |
 
 Hero-only token:
 
@@ -56,7 +56,8 @@ Favicon stroke: `#d4a15f`; favicon tile fill `#0a0b0d` (URL encoded `%230a0b0d`)
   and is restricted to the hero robot hover effect.
 - Large areas are always `--bg`, `--bg2`, `--ink` (or the approved hero image assets).
 - Accent tinted surfaces use `color-mix(in srgb, var(--c) N%, transparent)` with N ≤ 16%.
-- Text on an accent fill (toast, selection) is `--bg`.
+- Text on an accent fill (toast) is `--bg`. Text selection uses `color-mix(in srgb, var(--accent) 36%, transparent)` with ink text so content underneath stays readable.
+- Hero footer uses centered muted scroll cue only (no location line); the native scrollbar is hidden via CSS while scrolling stays functional.
 - **Forbidden (looks neon):** saturated hues, accent coloured `box-shadow` or `drop-shadow`
   glows, pure white or pure black, opacity stacked accents that blow out to bright colour.
 - Keep `--muted` for 11 px and up; small labels stay uppercase with letter spacing.

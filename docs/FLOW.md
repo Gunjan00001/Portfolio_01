@@ -39,16 +39,16 @@ flowchart TD
     end
     subgraph SCHED["main.js · one rAF scheduler"]
       S1["wake() → frame(dt) → tasks[] → sleeps when idle"]
-      S2["VisibilityObservers: reveal, counters, nav, hero"]
+      S2["Observers: counters, nav + accent, typist, hero visibility"]
       S3["Pointer events: tilt targets, tap < 6px hop"]
-      S4["Scroll effects: progress, ticker skew, ghost numbers"]
+      S4["No scroll fx: no reveal, ticker, progress, ghost drift"]
       S5["Copy email → toast · live clock · typewriter"]
     end
     subgraph HERO["Hero robot · thruster WebP + graded cupola + CSS transform"]
       U["assets/robot.webp cutout with thruster jets over graded space-cupola.webp"]
       M["initHeroBot: pointer tilt --rx / --ry, drift --tx / --ty, name --hx / --hy"]
       R["one rAF task eases targets · sleeps when settled · skipped offscreen"]
-      L["thruster glow pulse + bot-float · pill CTAs · scroll/location foot"]
+      L["thruster glow pulse + bot-float · 3 pills Projects/Resume/Contact · centered scroll foot"]
       Q["tap < 6 px outside links → .is-happy CSS hop · reduced motion static"]
     end
     subgraph CACHE["Cache limiter · sw.js · 48 h"]
@@ -66,7 +66,7 @@ flowchart TD
   end
 
   subgraph JOURNEY["Page flow · index.html"]
-    J1["01 Signal: thruster robot + pill CTAs"] --> J2["Ticker"] --> J3["02 Bench notes"] --> J4["03 Things I've built"] --> J5["04 Bench"] --> J6["05 Why hire me"] --> J7["06 Contact + footer"]
+    J1["01 Signal: thruster robot + 3 pill CTAs"] --> J3["02 Bench notes"] --> J4["03 Things I've built"] --> J5["04 Bench"] --> J6["05 Why hire me"] --> J7["06 Contact + footer"]
   end
 
   subgraph AGENT["Agent and SEO layer"]
@@ -115,7 +115,7 @@ flowchart TD
 1. Parse helpers, reduced-motion and fine-pointer checks; grab the hero element.
 2. Hero name is split into staggered letters (aria-label from data-full "Gunjan Pal") and
    `initHeroBot` wires the robot tilt, name parallax and tap hop (it returns early under reduced motion; there is no HUD).
-3. Observers and modules register: reveals, counters, nav + accent, typewriter, role scramble,
+3. Observers and modules register: counters, nav + accent, typewriter, role scramble,
    custom cursor, card tilt, magnetic button, project toggles, copy email, clock, placeholder
    links.
 4. `wake()` schedules the single `requestAnimationFrame` loop. Every task returns whether it is
@@ -132,8 +132,9 @@ flowchart TD
    `.hero-bot-glow`) are compositor only CSS animations; an IntersectionObserver toggles
    `.is-paused` so both stop while the hero is offscreen.
 4. No canvas, WebGL context or shader exists: the thruster robot is `assets/robot.webp` over the
-   graded `assets/space-cupola.webp` and the `.hero::before` scrim. Hero CTAs are filled/outlined
-   pill buttons with inline SVG icons; the foot shows scroll cue + location.
+   graded `assets/space-cupola.webp` and the `.hero::before` scrim. Hero CTAs are three pill
+   buttons (Projects, Resume PDF, Contact) with inline SVG icons; the centered foot shows only the
+   scroll cue + line + arrow.
 5. Under `prefers-reduced-motion: reduce` the bot image and thruster glow animations are disabled
    and JS skips tilt and hop entirely, leaving a still robot.
 
@@ -149,17 +150,17 @@ flowchart TD
   and parallax targets to neutral.
 
 ### 5. Scroll and observer flows
-* `scroll` sets `scrollDirty` and wakes the loop: the progress hairline updates `scaleX`, section
-  ghost numbers get `--num-y`, and the ticker gets a velocity skew target that decays back to 0.
-* IntersectionObservers add `.in` once to play the reveal-in animation (elements stay visible by
-  default), run count-up stats, set the active rail
-  link plus `body[data-accent]` (accent colour morph via `@property`), pause/resume hero
-  rendering and the typewriter line when About leaves the viewport.
+* No scroll-linked effects exist: no ticker, progress hairline, ghost-number drift or scroll
+  reveal animation. Every section is visible immediately; the native scrollbar is hidden with CSS.
+* IntersectionObservers run count-up stats, set the active rail link plus `body[data-accent]`
+  (accent colour morph via `@property`), pause/resume the hero float/thruster pulse offscreen
+  and pause the typewriter line when About leaves the viewport.
 
 ### 6. Navigation and content flows
-* Index sections: `01 Signal` → ticker → `02 Bench notes` (resume synced) → `03 Things I've built`
-  → `04 Bench` (resume skill groups + trimmed human skills) → `05 Why hire me` (four cards +
-  leadership strip + achievements strip) → `06 Contact` (socials with Resume PDF) → footer.
+* Index pages flow: `01 Signal` (three pill CTAs) → `02 Bench notes` (one bio paragraph) →
+  `03 Things I've built` (no lede) → `04 Bench` (skill names only + Coursera cert links + trimmed
+  human skills) → `05 Why hire me` (four cards, no lede, one-line leadership + achievements) →
+  `06 Contact` (socials with `LinkedIn (7,500+ connections)`, Resume PDF, X; no note line) → footer.
 * Project cards: hover/focus shows the spec sheet (Problem / Approach / Stack) and a scanner
   sweep; Details toggles `aria-expanded` and expands outcome, chips and repo link; the title
   opens the project page.

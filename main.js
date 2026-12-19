@@ -226,26 +226,6 @@
   }
 
   /* ------------------------------------------------------------
-     Scroll reveals
-     ------------------------------------------------------------ */
-  function initReveal() {
-    const els = $$('.reveal');
-    if (reduce || !('IntersectionObserver' in window)) {
-      els.forEach(el => el.classList.add('in'));
-      return;
-    }
-    const io = new IntersectionObserver(entries => {
-      for (const e of entries) {
-        if (e.isIntersecting) {
-          e.target.classList.add('in');
-          io.unobserve(e.target);
-        }
-      }
-    }, { threshold: 0.1, rootMargin: '0px 0px -6% 0px' });
-    els.forEach(el => io.observe(el));
-  }
-
-  /* ------------------------------------------------------------
      Stat counters — count up once when seen
      ------------------------------------------------------------ */
   function initCounters() {
@@ -488,70 +468,6 @@
   }
 
   /* ------------------------------------------------------------
-     Scroll-linked effects: progress hairline + ghost number drift
-     ------------------------------------------------------------ */
-  const progressEl = $('.progress');
-  const secHeads = $$('.sec-head');
-  const ticker = $('.ticker');
-  let scrollDirty = true;
-  let lastScrollY = window.scrollY || 0;
-  let tickTarget = 0, tickCur = 0;
-
-  function updateScrollFx() {
-    const sy = window.scrollY || document.documentElement.scrollTop || 0;
-    const vh = window.innerHeight || 0;
-
-    if (progressEl) {
-      const max = Math.max(1, document.documentElement.scrollHeight - vh);
-      progressEl.style.transform = `scaleX(${clamp(sy / max, 0, 1).toFixed(4)})`;
-    }
-    for (let i = 0; i < secHeads.length; i++) {
-      const el = secHeads[i];
-      const r = el.getBoundingClientRect();
-      const p = clamp((vh - r.top) / (vh + r.height), 0, 1) - 0.5;
-      el.style.setProperty('--num-y', reduce ? '0px' : (p * -90).toFixed(1) + 'px');
-    }
-  }
-
-  addEventListener('scroll', () => {
-    scrollDirty = true;
-    const sy = window.scrollY || document.documentElement.scrollTop || 0;
-    const dy = sy - lastScrollY;
-    lastScrollY = sy;
-    if (ticker && !reduce) tickTarget = clamp(dy * 0.32, -5, 5);
-    wake();
-  }, passive);
-
-  addEventListener('resize', () => {
-    scrollDirty = true;
-    lastScrollY = window.scrollY || 0;
-    wake();
-  }, passive);
-
-  tasks.push(() => {
-    if (!scrollDirty) return false;
-    scrollDirty = false;
-    updateScrollFx();
-    return false;
-  });
-
-  // ticker leans into fast scrolling, then eases back to level
-  tasks.push(dt => {
-    if (!ticker || reduce) return false;
-    if (Math.abs(tickCur) < 0.01 && Math.abs(tickTarget) < 0.01) return false;
-    const k = 1 - Math.exp(-dt * 12);
-    tickCur += (tickTarget - tickCur) * k;
-    tickTarget *= Math.exp(-dt * 7);
-    if (Math.abs(tickCur) < 0.02 && Math.abs(tickTarget) < 0.02) {
-      tickCur = 0; tickTarget = 0;
-      ticker.style.setProperty('--skew', '0deg');
-      return false;
-    }
-    ticker.style.setProperty('--skew', tickCur.toFixed(2) + 'deg');
-    return true;
-  });
-
-  /* ------------------------------------------------------------
      About typewriter line — types, holds, deletes, loops.
      Pauses automatically while the About section is offscreen.
      ------------------------------------------------------------ */
@@ -719,7 +635,6 @@
   /* ------------------------------------------------------------
      Boot
      ------------------------------------------------------------ */
-  initReveal();
   initCounters();
   initNav();
   initHeroBot();
@@ -733,5 +648,4 @@
   initClock();
   initPlaceholders();
   initCache();
-  wake(); // pick up initial scrollDirty (progress hairline + ghost numbers)
 })();

@@ -66,7 +66,7 @@ More public projects (15+ in total): https://github.com/Gunjan00001?tab=reposito
 
 ## Hero animation
 
-The home page hero uses two local WebP images: the graded space station cupola backdrop with Earth horizon and warm cockpit lights (assets/space-cupola.webp) and the floating white robot mascot with glowing cyan smile eyes, blue thruster jets and amber ear lights (assets/robot.webp). A soft muted cool blue thruster glow sits under the robot. Moving the pointer tilts the robot through CSS custom properties eased in the shared rAF loop while the hero name drifts the opposite way, a tap outside links and buttons makes the robot hop, the idle float and thruster pulse pause while the hero is offscreen, and reduced motion keeps a still image. No HUD, no WebGL, no shader. The hero uses filled and outlined pill buttons and a minimal footer with scroll cue and location. Code for the site: https://github.com/Gunjan00001/gunjan00001.github.io
+The home page hero uses two local WebP images: the graded space station cupola backdrop with a bright Earth horizon and warm cockpit lights (assets/space-cupola.webp) and the floating white robot mascot with glowing cyan smile eyes, blue thruster jets and amber ear lights (assets/robot.webp). A soft muted cool blue thruster glow pulses under it. Moving the pointer tilts the robot while the hero name drifts opposite; tapping outside links and buttons makes it hop. Three pill buttons on the landing hero go to Projects (#work), the one-page resume PDF (resume.pdf) and Contact (#contact). The footer shows only a centered Scroll to explore cue. No HUD, ticker, progress bar, scroll-reveal animation or WebGL/shader. Code for the site: https://github.com/Gunjan00001/gunjan00001.github.io
 
 ## Skills
 
@@ -76,6 +76,7 @@ From the resume:
 Python, C, C++, SQL, NumPy
 
 ### Machine Learning
+Coursera credentials: Supervised Machine Learning: Regression and Classification (https://www.coursera.org/account/accomplishments/verify/EH9XZWXY2W6C), Advanced Learning Algorithms (https://www.coursera.org/account/accomplishments/verify/7WWFCTC29ILX), Unsupervised Learning, Recommenders, Reinforcement Learning (https://www.coursera.org/account/accomplishments/verify/EBHLTHBNWHO7), Machine Learning Specialization (https://www.coursera.org/account/accomplishments/specialization/Z7IJ25YLXYNC).
 PyTorch, Transformers, Neural Networks, Model Training, Fine-Tuning, Model Evaluation, Foundation Models, Embeddings, Quantization
 
 ### Computer Vision and Spatial AI
