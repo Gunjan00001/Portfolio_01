@@ -11,7 +11,8 @@ No framework, no build step, no npm. Everything is `index.html` + `style.css` + 
 2. **Stay dependency-free.** No frameworks, no bundlers, no npm. **Zero third party requests at
    runtime:** Fraunces and IBM Plex Mono (latin subsets) are self hosted as woff2 files in
    `assets/fonts/` and declared with `@font-face` at the top of `style.css`. Icons/covers are
-   inline SVG.
+   inline SVG; the hero robot and cupola backdrop are local WebP assets (`assets/robot.webp`,
+   `assets/space-cupola.webp`).
 3. **Site layout.** Main page = `index.html` + `style.css` + `main.js` (shared by all pages).
    Each featured project has its own page in `projects/*.html` that links `../style.css` and
    `../main.js` (no per page JS). The other public projects are compact `.side-item` entries in
@@ -24,18 +25,21 @@ No framework, no build step, no npm. Everything is `index.html` + `style.css` + 
    - All JS motion runs through the single rAF scheduler (`wake()` / `tasks[]` in `main.js`).
      Never add a second `requestAnimationFrame` loop or a `setInterval` for animation.
    - Loop must stay asleep when idle (returns `false` when nothing is animating / hero offscreen).
-   - Pause on `document.hidden`; GL draws only while the hero is on screen.
+   - Pause on `document.hidden`; the hero robot CSS float pauses while the hero is offscreen.
    - Listeners are `{ passive: true }`; pointer work is batched into the rAF loop; don't read
      layout (`getBoundingClientRect`) inside per-frame loops.
-   - DPR capped at 2. Shader is raw GLSL, no three.js.
+   - Scroll reveals stay visible by default (`.reveal` has no hidden base state); `.in` only plays
+     the enter animation, so no-JS visitors and full-page screenshot agents see every section.
+   - Hero robot is the local WebP cutout (`assets/robot.webp`) tilted with CSS custom properties
+     (`--rx`/`--ry`/`--tx`/`--ty`); no WebGL, no shader, no three.js.
    - Everything visible must respect `prefers-reduced-motion: reduce` (JS checks `reduce`; CSS
      override at end of `style.css`).
-   - Keep the WebGL fallback: if context/shader fails, `hero.classList.add('no-gl')` + CSS glow.
 6. **Accessibility is non-negotiable.** Real semantic HTML, `aria-label` on split hero name,
    `aria-expanded` on project toggles, `aria-live` toast, `:focus-visible` styles, skip link,
    contrast of `--ink`/`--muted` on `--bg`.
 7. **Content placeholders are marked `<!-- TODO: resume -->` in `index.html`.** A single
-   find-all on that marker lists everything awaiting real resume data.
+   find-all on that marker lists everything awaiting real resume data. The Resume social link is
+   absent until a PDF exists; the TODO comment marks where to add it (and `/resume.pdf`).
 8. **Uploading the resume → update workflow:** read resume → replace every `<!-- TODO: resume -->`
    block (bio, stats, hard skills, human skills, contact links, name/email) → keep structure and
    class names → remove the TODO marker only once real data is in → sync `llms.txt`,
@@ -73,7 +77,7 @@ No framework, no build step, no npm. Everything is `index.html` + `style.css` + 
     page (`index.html`: Person + ProfilePage + ItemList graph; project pages:
     `SoftwareSourceCode`), `llms.txt`, `llms-full.txt`, `sitemap.xml` (add a `<url>` for any new
     page) and `robots.txt` (must stay open: never block crawlers). Keep the canonical URL
-    `https://gunjan00001.github.io/Portfolio_01/...` accurate on every page. All visible facts
+    `https://gunjan00001.github.io/...` accurate on every page. All visible facts
     must exist as real HTML text (no text baked into images, no JS only content). Never state
     experience, numbers or results the owner does not have; see SECURITY.md and the resume rule.
 15. **Security baseline (do not weaken).**
@@ -95,19 +99,22 @@ No framework, no build step, no npm. Everything is `index.html` + `style.css` + 
 | File | Purpose |
 |---|---|
 | `index.html` | Main page content + structure. |
+| `404.html` | Branded GitHub Pages not found page (noindex, no JS, root absolute CSS path). |
 | `projects/*.html` | Four main project pages (plain words, method, stack, results, reading); compact weekend build entries for the rest live in `index.html`. |
 | `style.css` | Tokens, layout, CSS animations. |
 | `sw.js` | Service worker: same-origin cache-first shell + assets, 48 hour TTL, auto-refresh, offline fallback. |
-| `main.js` | rAF scheduler, WebGL GLSL hero robot (raymarched SDF, optics tracking, blink, click nod), scramble, typewriter, counters, tilt, magnetic button, cursor, ticker skew, nav/accent observer, copy-email, clock. |
+| `main.js` | rAF scheduler, hero bot pointer tilt + tap hop, hero name parallax, scramble, typewriter, counters, tilt, magnetic button, cursor, ticker skew, nav/accent observer, copy-email, clock, cache registration. |
 | `assets/fonts/*.woff2` | Self hosted Fraunces + IBM Plex Mono latin subsets (zero external requests). |
-| `assets/room.svg` | Landing backdrop: hand drawn sunset studio room (replaceable with the owner's reference image). |
+| `assets/robot.webp` | Hero robot cutout (transparent WebP, 951x899, ~100 KB). |
+| `assets/space-cupola.webp` | Hero backdrop: space station cupola overlooking Earth (1672x941, ~138 KB). |
+| `assets/og.jpg` | Open Graph / Twitter share card (1200x630 JPEG, cupola + robot + name). |
 | `AGENTS.md` | These rules. |
 | `DECISIONS.md` | Chosen approach + what was deliberately skipped. |
 | `COLORS.md` | Palette tokens, role→hue mapping, usage rules. |
 | `logs.md` | Append-only change log. **Required on every edit.** |
 | `README.md` | Visitor-facing overview: features, tech, run/deploy, docs index. |
 | `robots.txt` | Open to all crawlers + AI agents; points to the sitemap. |
-| `sitemap.xml` | All 7 page URLs. |
+| `sitemap.xml` | All 5 page URLs (home + four main project pages). |
 | `llms.txt` · `llms-full.txt` | Compact + full plain text of the profile and projects for AI agents. |
 | `SECURITY.md` | Threat model, controls, checks run and residual risks. |
 | `.well-known/security.txt` | RFC 9116 disclosure contact (bump `Expires` yearly). |
@@ -118,18 +125,21 @@ No framework, no build step, no npm. Everything is `index.html` + `style.css` + 
 ## Verify before claiming done
 
 Open `index.html` directly (file://). Check: no console errors (ignore injected browser extension noise), hero
-robot C-01 (raymarched 3D all white robot with pearl grey joints and muted colour accents:
-heather bezels, clay ear rings/waist/soles, ochre bolts/antenna/core ring, sage glowing lens eyes,
-on a transparent canvas over the sunset room
-backdrop; head, body and both lens eyes follow the pointer; HUD yaw/pitch changes; drag orbits
-360 degrees including the back; tap or click makes it nod and wave, with no pulse ring or
-bloom burst), role scramble, letter stagger, counters once-only (04, 05, 03), project tilt +
-expand, copy email toast, rail active state + accent morph (6 sections), no page background
-grid, reduced-motion, self hosted fonts load, hero starts at the top on phones and tablets with
-no dead space, hero renders sharp at its native resolution baseline and only flexes 0.82x to
-1.12x before throttling to 32 fps. Validate the JSON-LD blocks parse,
-`llms-full.txt` names every project, CSP causes no site violations, service worker registers and precaches
-(48 h TTL expiry refresh tested), and re-run the checks in SECURITY.md.
+robot is the local floating webp robot cutout (`assets/robot.webp`) over the space station cupola
+backdrop (`assets/space-cupola.webp`) under the `.hero::before` scrim; moving the pointer tilts
+the robot (CSS `--rx`/`--ry`/`--tx`/`--ty`) and drifts the hero name opposite, the HUD reads
+`OPTICS · TILT X ±NN° · Y ±NN°`, tapping the hero (not links/buttons) adds `.is-happy` and hops
+the robot via CSS transform, the idle float pauses when the hero is offscreen, there is no WebGL
+canvas or shader, role scramble, letter stagger, counters once-only (04, 15+, 03), project tilt +
+Details toggles, weekend build Details toggles, copy email toast, rail active state + accent morph
+(6 sections), no page background grid, reduced-motion (still robot, no animations), self hosted
+fonts load, hero starts at the top on phones and tablets with no dead space, the robot sits in a
+reserved band on portrait screens and on the right in short landscape. Also check a no-scroll full-page capture shows every .reveal section (no opacity 0),
+there is no dead resume link, root-hosted robots.txt / llms.txt / sitemap.xml / security.txt respond
+200 on https://gunjan00001.github.io/, a bad URL renders 404.html, and og:image resolves to
+assets/og.jpg. Validate the JSON-LD blocks parse, `llms-full.txt` names every project, CSP causes no
+site violations, service worker registers and precaches 15 entries (48 h TTL expiry refresh tested),
+and re-run the checks in SECURITY.md.
 
 Responsive matrix (no horizontal overflow, no clipped text, comfortable tap targets):
 320x568 · 375x812 · 768x1024 · 1024x768 · 1440x900 · 1920x1080 · 844x390 (short landscape).

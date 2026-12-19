@@ -170,14 +170,17 @@ a, button { touch-action: manipulation; }
   padding-inline: var(--pad);
 }
 
-/* scroll reveal --------------------------------------------------- */
-.reveal {
-  opacity: 0;
-  transform: translate3d(0, 22px, 0);
-  transition: opacity .8s var(--ease), transform .8s var(--ease);
-  transition-delay: var(--d, 0s);
+/* scroll reveal: visible by default so no-JS and full-page agents see every section.
+   JS adds .in when an element enters the viewport, which runs the rise animation once. */
+.reveal { opacity: 1; transform: none; }
+.reveal.in {
+  animation: reveal-in .8s var(--ease) both;
+  animation-delay: var(--d, 0s);
 }
-.reveal.in { opacity: 1; transform: none; }
+@keyframes reveal-in {
+  from { opacity: 0; transform: translate3d(0, 22px, 0); }
+  to { opacity: 1; transform: none; }
+}
 
 /* custom cursor (accent ring, native cursor stays) ----------------- */
 .cursor { display: none; }
@@ -268,14 +271,14 @@ a, button { touch-action: manipulation; }
   padding: clamp(5.5rem, 13vh, 9rem) var(--pad) clamp(5rem, 12vh, 7rem);
   overflow: hidden;
   background-color: var(--bg);
-  background-image: url('assets/room.svg');
+  background-image: url('assets/space-cupola.webp');
   background-size: cover;
-  background-position: center 58%;
+  background-position: center center;
   background-repeat: no-repeat;
   touch-action: pan-y;
 }
 
-/* readability scrim over the sunset studio backdrop */
+/* readability scrim over the space station cupola backdrop */
 .hero::before {
   content: "";
   position: absolute;
@@ -283,29 +286,46 @@ a, button { touch-action: manipulation; }
   z-index: 0;
   pointer-events: none;
   background:
-    linear-gradient(90deg, rgba(10, 11, 13, .97) 0%, rgba(10, 11, 13, .93) 26%, rgba(10, 11, 13, .62) 48%, rgba(10, 11, 13, .22) 72%, rgba(10, 11, 13, .42) 100%),
-    linear-gradient(180deg, rgba(10, 11, 13, .62) 0%, rgba(10, 11, 13, 0) 28%, rgba(10, 11, 13, 0) 66%, rgba(10, 11, 13, .72) 100%);
+    linear-gradient(90deg, rgba(10, 11, 13, .96) 0%, rgba(10, 11, 13, .9) 24%, rgba(10, 11, 13, .58) 46%, rgba(10, 11, 13, .16) 68%, rgba(10, 11, 13, .12) 86%, rgba(10, 11, 13, .42) 100%),
+    linear-gradient(180deg, rgba(10, 11, 13, .58) 0%, rgba(10, 11, 13, 0) 24%, rgba(10, 11, 13, 0) 68%, rgba(10, 11, 13, .66) 100%);
 }
 
-#scope {
+.hero-bot {
   position: absolute;
-  inset: 0;
+  top: 50%;
+  right: clamp(1rem, 5vw, 6rem);
+  z-index: 1;
+  width: clamp(20rem, 40vw, 36rem);
+  aspect-ratio: 951 / 899;
+  pointer-events: none;
+  transform-origin: 50% 55%;
+  transform: translate3d(0, -50%, 0) perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translate3d(var(--tx, 0px), var(--ty, 0px), 0);
+  filter: drop-shadow(0 28px 42px rgba(0, 0, 0, .42));
+  will-change: transform;
+}
+.hero-bot-img {
+  display: block;
   width: 100%;
   height: 100%;
-  display: block;
-  z-index: 1;
-  pointer-events: none;
+  object-fit: contain;
+  animation: bot-float 5.5s ease-in-out infinite;
+  will-change: transform;
+  user-select: none;
+  -webkit-user-drag: none;
 }
-
-.hero.no-gl::after {
-  content: "";
-  position: absolute;
-  inset: 18% -10% 2% 38%;
-  z-index: 1;
-  background: radial-gradient(48% 52% at 52% 52%, color-mix(in srgb, var(--ink) 13%, transparent), transparent 70%), radial-gradient(40% 45% at 50% 60%, color-mix(in srgb, var(--sage) 12%, transparent), transparent 75%);
-  filter: blur(30px);
-  pointer-events: none;
+.hero-bot.is-paused .hero-bot-img { animation-play-state: paused; }
+@keyframes bot-float {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-1deg); }
+  50% { transform: translate3d(0, -10px, 0) rotate(1.2deg); }
 }
+@keyframes bot-hop {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  22% { transform: translate3d(-4px, -18px, 0) rotate(-4deg); }
+  46% { transform: translate3d(4px, 0, 0) rotate(3deg); }
+  68% { transform: translate3d(-2px, -7px, 0) rotate(-2deg); }
+  100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+}
+.hero.is-happy .hero-bot-img { animation: bot-hop .85s var(--ease); }
 
 .hero-inner { position: relative; z-index: 2; width: 100%; max-width: var(--maxw); margin-inline: auto; }
 
@@ -844,23 +864,16 @@ a, button { touch-action: manipulation; }
 @media (max-width: 760px) {
   .side-list { grid-template-columns: 1fr; }
 }
-.contact-note { margin-top: 1.25rem; display: flex; flex-wrap: wrap; align-items: center; gap: .6rem .95rem; font-size: 12.5px; letter-spacing: .04em; color: var(--muted); }
-.contact-badge {
-  display: inline-flex;
-  align-items: center;
-  padding: .5rem .95rem;
-  border: 1px solid color-mix(in srgb, var(--clay) 55%, var(--line2));
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--clay) 11%, transparent);
-  color: var(--clay);
-  font-size: 12.5px;
-  letter-spacing: .1em;
-  text-transform: uppercase;
-  font-weight: 500;
+.contact-note { margin-top: 1.15rem; font-size: 12.5px; letter-spacing: .04em; color: var(--muted); }
+.contact-note a {
+  color: var(--ink);
   text-decoration: none;
-  transition: background-color .3s ease, color .3s ease, border-color .3s ease;
+  border-bottom: 1px solid color-mix(in srgb, var(--clay) 45%, transparent);
+  padding-bottom: 2px;
+  transition: color .3s ease, border-color .3s ease;
 }
-.contact-badge:hover { color: var(--ink); border-color: var(--clay); background: color-mix(in srgb, var(--clay) 18%, transparent); }
+.contact-note a b { color: var(--clay); font-weight: 600; font-size: 1.12em; letter-spacing: .06em; }
+.contact-note a:hover { color: var(--clay); border-color: var(--clay); }
 
 /* ============ 05 · WHY HIRE ME ============ */
 .why-lede {
@@ -1281,6 +1294,15 @@ a, button { touch-action: manipulation; }
   .hero-cta { margin-top: 1rem; }
 }
 
+/* Landscape phones: keep the robot small on the right and tighten the copy column */
+@media (max-height: 600px) and (orientation: landscape) {
+  .hero { min-height: 0; justify-content: flex-start; padding-top: 1.45rem; padding-bottom: 4.6rem; background-position: center 45%; }
+  .hero-inner { max-width: 58%; margin-inline: 0; }
+  .hero-bot { top: 42%; right: .75rem; width: min(30vw, 12.5rem); transform: translate3d(0, -50%, 0) perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translate3d(var(--tx, 0px), var(--ty, 0px), 0); }
+  .hero-roles { font-size: 10px; letter-spacing: .1em; }
+  .hero-lede { font-size: .86rem; line-height: 1.55; }
+  .hero-cta { margin-top: .85rem; }
+}
 /* Large desktop monitors: wider layout and slightly larger body text */
 @media (min-width: 1700px) {
   :root { --maxw: 96rem; }
@@ -1289,17 +1311,24 @@ a, button { touch-action: manipulation; }
 
 /* Portrait phones and tablets: trim the hero to its content so there is no dead
    space above the fold; the robot peeks up under the controls instead. */
-@media (max-width: 900px), (orientation: portrait) and (max-width: 1024px) {
+@media (orientation: portrait) and (max-width: 1024px) {
   .hero {
     min-height: 0;
     justify-content: flex-start;
     padding-top: 2.3rem;
-    padding-bottom: 4.7rem;
+    padding-bottom: clamp(11rem, 26vw, 14.5rem);
     background-position: center bottom;
   }
   .hero::before {
     background:
-      linear-gradient(180deg, rgba(10, 11, 13, .97) 0%, rgba(10, 11, 13, .94) 44%, rgba(10, 11, 13, .52) 72%, rgba(10, 11, 13, .6) 100%);
+      linear-gradient(180deg, rgba(10, 11, 13, .95) 0%, rgba(10, 11, 13, .88) 38%, rgba(10, 11, 13, .48) 70%, rgba(10, 11, 13, .34) 100%);
+  }
+  .hero-bot {
+    top: auto;
+    bottom: .4rem;
+    right: 50%;
+    width: clamp(11rem, 27vw, 14.5rem);
+    transform: translateX(50%) perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translate3d(var(--tx, 0px), var(--ty, 0px), 0);
   }
   .hero-spin { display: block; }
   .kicker { margin-bottom: 1.1rem; }
@@ -1311,6 +1340,7 @@ a, button { touch-action: manipulation; }
 /* Phones in portrait: reserve a standing band between the buttons and the ticker for the robot */
 @media (max-width: 640px) and (orientation: portrait) {
   .hero { padding-bottom: 13.75rem; }
+  .hero-bot { width: 11.5rem; bottom: .25rem; }
 }
 
 /* ============ REDUCED MOTION ============ */
@@ -1324,7 +1354,9 @@ a, button { touch-action: manipulation; }
     transition-delay: 0ms !important;
   }
   .reveal { opacity: 1 !important; transform: none !important; }
+  .reveal.in { animation: none !important; }
   .hero-name .letter { animation: none !important; opacity: 1; transform: none; }
+  .hero-bot-img { animation: none !important; }
   .doodle path { stroke-dashoffset: 0 !important; }
   .ticker-track { animation: none !important; }
   .caret { animation: none !important; opacity: 1; }

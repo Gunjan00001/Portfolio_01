@@ -1,6 +1,6 @@
 # SECURITY.md
 
-Security posture and the checks run on this portfolio (last reviewed 2026-12-19, release 1.16.0).
+Security posture and the checks run on this portfolio (last reviewed 2026-12-19, release 1.17.0).
 
 ## What this site is
 
@@ -23,7 +23,7 @@ GitHub, LinkedIn, X, arXiv, Hugging Face, NIST, ISO and other references. No inb
 
 ## Controls in place
 
-* **Content Security Policy** (meta tag on all 5 pages, enforced in browsers):
+* **Content Security Policy** (meta tag on all 6 HTML pages: home, four project pages and the branded 404, enforced in browsers):
   `default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:;
   font-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests`
   `'unsafe-inline'` for styles is required by inline `style` attributes and the `<noscript>`
@@ -48,6 +48,9 @@ GitHub, LinkedIn, X, arXiv, Hugging Face, NIST, ISO and other references. No inb
   `worker-src 'self'`.
 * **Responsible disclosure contact**: `.well-known/security.txt` (RFC 9116) points to the email
   above with an expiry of 2027-12-31. Bump the `Expires` date when it is within a year.
+* **Root-hosted agent files:** `robots.txt`, `llms.txt`, `sitemap.xml` and `.well-known/security.txt`
+  are served from the host root `https://gunjan00001.github.io/`; the site also ships a branded
+  noindex `404.html` and a local Open Graph share card `assets/og.jpg`.
 * **Agent facing files** (`llms.txt`, `llms-full.txt`, `robots.txt`, `sitemap.xml`, JSON-LD) are
   plain text or JSON without executable content.
 
@@ -61,10 +64,10 @@ GitHub, LinkedIn, X, arXiv, Hugging Face, NIST, ISO and other references. No inb
 | Inline event handler scan in all HTML | None found |
 | Insecure `http://` href or src scan | None found |
 | `target="_blank"` without `noopener noreferrer` | None (all 46 links hardened) |
-| CSP present on every page | Yes (5 of 5), tested in Chrome with zero site violations; `worker-src 'self'` allows the same-origin service worker |
-| Service worker scope | Root scope, same-origin GET only, 14 precached entries, 48 h TTL expiry refresh verified |
+| CSP present on every page | Yes (6 of 6 HTML pages), tested in Chrome with zero site violations; `worker-src 'self'` allows the same-origin service worker |
+| Service worker scope | Root scope, same-origin GET only, 15 precached entries, 48 h TTL expiry refresh verified |
 | Third party requests at runtime | Zero (font files served from `assets/fonts/`) |
-| Live headers `curl -sI https://gunjan00001.github.io/Portfolio_01/` | `Strict-Transport-Security: max-age=31556952`, `Content-Type: text/html; charset=utf-8`; HTTP to HTTPS 301 |
+| Live headers `curl -sI https://gunjan00001.github.io/` | `Strict-Transport-Security: max-age=31556952`, `Content-Type: text/html; charset=utf-8`; HTTP to HTTPS 301 |
 | TLS verification (`curl` ssl_verify_result) | 0 (valid), scheme https |
 | Linked external references (arXiv, Hugging Face, ISO, NIST, GitHub, LinkedIn, X) | HTTPS only, opened with `noopener noreferrer` |
 | Automated pentest with Strix (`strix -t . -m quick -n`) | Not run: Docker daemon not available on this machine and no LLM API key configured for the agent. Manual review above used instead. |

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1320" width="1600" height="1320" role="img" aria-labelledby="title desc">
   <title id="title">Gunjan Portfolio — system flow and architecture</title>
-  <desc id="desc">Flow diagram: visitors and AI agents reach GitHub Pages, static HTML/CSS/JS runs in the browser with a single rAF scheduler and a raymarched WebGL robot, and a release pipeline with security and agent layers keeps everything in sync.</desc>
+  <desc id="desc">Flow diagram: visitors and AI agents reach GitHub Pages, static HTML/CSS/JS runs in the browser with a single rAF scheduler and a local WebP robot hero over a space station cupola backdrop, and a release pipeline with security and agent layers keeps everything in sync.</desc>
   <defs>
     <style>
       text { font-family: "IBM Plex Mono", ui-monospace, Consolas, monospace; fill: #e9e8e4; }
@@ -38,7 +38,7 @@
   <text x="52" y="64" class="ht">GUNJAN PORTFOLIO · SYSTEM FLOW &amp; ARCHITECTURE</text>
   <text x="52" y="88" class="s">static site on GitHub Pages · zero build step · zero third party runtime requests · docs/FLOW.md + docs/ARCHITECTURE.md</text>
   <rect x="1370" y="44" width="180" height="30" rx="15" fill="#101319" stroke="#d4a15f" stroke-width="1.5"/>
-  <text x="1460" y="64" text-anchor="middle" class="t" style="fill:#d4a15f">v1.16.0 · main</text>
+  <text x="1460" y="64" text-anchor="middle" class="t" style="fill:#d4a15f">v1.17.0 · main</text>
 
   <!-- ============ ROW 1: clients -> github pages ============ -->
   <rect x="40" y="112" width="330" height="190" class="box"/>
@@ -57,8 +57,8 @@
   <g class="t">
     <rect x="448" y="154" width="210" height="34" class="chip"/><text x="460" y="176">index.html</text>
     <rect x="668" y="154" width="220" height="34" class="chip"/><text x="680" y="176">projects/*.html (4 main project pages)</text>
-    <rect x="898" y="154" width="258" height="34" class="chip"/><text x="910" y="176">style.css + assets/room.svg</text>
-    <rect x="448" y="196" width="220" height="34" class="chip"/><text x="460" y="218">main.js (rAF + GLSL hero)</text>
+    <rect x="898" y="154" width="258" height="34" class="chip"/><text x="910" y="176">style.css + assets/space-cupola.webp</text>
+    <rect x="448" y="196" width="220" height="34" class="chip"/><text x="460" y="218">main.js (rAF + image hero)</text>
     <rect x="678" y="196" width="238" height="34" class="chip"/><text x="690" y="218">assets/fonts/*.woff2 (self hosted)</text>
     <rect x="926" y="196" width="230" height="34" class="chip"/><text x="938" y="218">robots / sitemap / llms / security</text>
     <rect x="448" y="238" width="738" height="34" class="chip"/><text x="460" y="260">docs/ (architecture, flow, audit) · README · AGENTS · DECISIONS · COLORS · SECURITY · logs</text>
@@ -91,7 +91,7 @@
   <text x="86" y="462" class="t">· self hosted fonts (@font-face)</text>
   <text x="86" y="484" class="t">· CSS tokens: bg, ink, 4 accents</text>
   <text x="86" y="506" class="t">· accent morph per section (@property)</text>
-  <text x="86" y="528" class="t">· room.svg backdrop + ::before scrim</text>
+  <text x="86" y="528" class="t">· space-cupola.webp backdrop + ::before scrim</text>
   <text x="86" y="550" class="t">· compositor-only transitions</text>
   <text x="86" y="572" class="t">· breakpoints 900 / 640 / 520 / 360</text>
   <text x="86" y="594" class="t">· portrait hero trims dead space</text>
@@ -110,54 +110,53 @@
   <text x="428" y="442" class="s">visibilitychange cancels the loop on hidden tabs</text>
   <g class="t">
     <text x="418" y="476">Tasks: cursor ring · tilt · magnet · counters</text>
-    <text x="418" y="498">       hero optics + orbit + inertia + HUD</text>
+    <text x="418" y="498">       hero bot tilt + name parallax + HUD</text>
     <text x="418" y="520">       ticker skew · progress · ghost numbers</text>
     <text x="418" y="542">       typewriter line (pauses offscreen)</text>
     <text x="418" y="564">Observers: reveal · counters · nav + accent</text>
-    <text x="418" y="586">           hero visibility (GL render gate)</text>
-    <text x="418" y="608">Events: pointermove (window) · drag &gt; 6px</text>
-    <text x="418" y="630">        tap &lt; 6px → wave + nod · anchors native</text>
+    <text x="418" y="586">           hero visibility (pause float, skip pointer)</text>
+    <text x="418" y="608">Events: pointermove (window) → tilt targets + name parallax</text>
+    <text x="418" y="630">        tap &lt; 6px → hop · links skipped · native anchors</text>
     <text x="418" y="652">        clipboard copy → toast · live clock</text>
     <text x="418" y="674">Scramble roles · hero name letters · reveal</text>
   </g>
 
   <path d="M826,520 L870,520" class="flow-o"/>
-  <text x="848" y="510" text-anchor="middle" class="s">uniforms</text>
+  <text x="848" y="510" text-anchor="middle" class="s">tilt targets</text>
 
-  <!-- WebGL hero -->
+  <!-- Image hero bot -->
   <rect x="874" y="368" width="420" height="326" class="box"/>
   <rect x="874" y="368" width="6" height="326" rx="3" fill="#d4a15f"/>
-  <text x="896" y="394" class="h">Hero C-01 · raw WebGL + GLSL robot</text>
-  <text x="896" y="418" class="t">u_look (pointer) · u_orbit (drag) · u_click</text>
-  <text x="896" y="440" class="t">u_wave (tap) · u_time · u_view (layout)</text>
-  <rect x="894" y="452" width="384" height="30" class="chip"/><text x="906" y="472" class="t">map(p): SDF — head + panel grooves, 2 lens eyes,</text>
-  <text x="906" y="496" class="t">torso, vent slots, back module, arms + claw,</text>
-  <text x="906" y="518" class="t">legs + boots, accents (white / pearl / heather /</text>
-  <text x="906" y="540" class="t">clay / ochre / sage), details; all mirrored</text>
-  <text x="896" y="572" class="t">raymarch 64 → normal → shadow 8 + AO 3</text>
-  <text x="896" y="594" class="t">key + fill + rim lights → filmic tone map → gamma</text>
-  <text x="896" y="616" class="t">premultiplied alpha → transparent canvas over</text>
-  <text x="896" y="638" class="t">CSS room.svg + scrim (no shader background)</text>
-  <text x="896" y="662" class="s">native baseline pixels (≤1.5 DPR, budget) · adaptive</text>
-  <text x="896" y="678" class="s">0.82×–1.12× · then 32 fps throttle · renders only onscreen</text>
+  <text x="896" y="394" class="h">Hero robot · local WebP images + CSS transform</text>
+  <text x="896" y="418" class="t">assets/robot.webp cutout over space-cupola.webp</text>
+  <text x="896" y="440" class="t">scrim gradients keep copy readable; neutral shadow</text>
+  <rect x="894" y="452" width="384" height="30" class="chip"/><text x="906" y="472" class="t">initHeroBot: pointer nx / ny → CSS custom properties</text>
+  <text x="906" y="496" class="t">--rx / --ry tilt, --tx / --ty drift, --hx / --hy name</text>
+  <text x="906" y="518" class="t">one rAF task eases targets then returns false to sleep</text>
+  <text x="906" y="540" class="t">HUD reads OPTICS · TILT X ±NN° · Y ±NN°</text>
+  <text x="896" y="572" class="t">idle float: CSS bot-float transform only, 5.5 s</text>
+  <text x="896" y="594" class="t">IntersectionObserver pauses float when hero offscreen</text>
+  <text x="896" y="616" class="t">tap under 6 px outside links / buttons → bot-hop class</text>
+  <text x="896" y="638" class="t">reduced motion: static image, neutral HUD, no animation</text>
+  <text x="896" y="662" class="s">no WebGL · no canvas · no shader · compositor transforms only</text>
+  <text x="896" y="678" class="s">local WebP art ~100 KB + ~138 KB · bot z-index 1 over scrim</text>
 
   <!-- interaction map -->
   <rect x="1318" y="368" width="226" height="326" class="box"/>
   <rect x="1318" y="368" width="6" height="326" rx="3" fill="#cd8a72"/>
   <text x="1338" y="394" class="h">Interaction map</text>
-  <text x="1338" y="420" class="t">pointer → look:</text>
-  <text x="1338" y="440" class="s">head yaw / pitch / roll, body yaw,</text>
-  <text x="1338" y="456" class="s">pupils + iris rings, camera sway</text>
-  <text x="1338" y="482" class="t">drag &gt; 6 px → orbit:</text>
-  <text x="1338" y="502" class="s">full 360° yaw + pitch ±0.5,</text>
-  <text x="1338" y="518" class="s">inertia on release, capture</text>
-  <text x="1338" y="544" class="t">tap / click → nod + wave</text>
-  <text x="1338" y="564" class="s">right arm raised 1.5 s</text>
-  <text x="1338" y="590" class="t">links / buttons:</text>
-  <text x="1338" y="610" class="s">no capture under threshold →</text>
-  <text x="1338" y="626" class="s">native navigation works</text>
-  <text x="1338" y="652" class="t">scroll:</text>
-  <text x="1338" y="672" class="s">progress, ticker skew, numbers</text>
+  <text x="1338" y="420" class="t">pointer → tilt targets:</text>
+  <text x="1338" y="440" class="s">--rx / --ry ±deg, --tx / --ty px,</text>
+  <text x="1338" y="456" class="s">hero name drifts opposite</text>
+  <text x="1338" y="482" class="t">rAF smoothing:</text>
+  <text x="1338" y="502" class="s">1 - exp(-dt * 8), sleeps once</text>
+  <text x="1338" y="518" class="s">targets settle; pointer leave resets</text>
+  <text x="1338" y="544" class="t">tap / click → hop:</text>
+  <text x="1338" y="564" class="s">press under 6 px, skip a / button,</text>
+  <text x="1338" y="584" class="s">.is-happy plays bot-hop 0.85 s</text>
+  <text x="1338" y="610" class="s">native navigation works</text>
+  <text x="1338" y="636" class="t">scroll:</text>
+  <text x="1338" y="656" class="s">progress, ticker skew, numbers</text>
 
   <path d="M916,694 L916,730" class="flow-o"/>
   <text x="926" y="716" class="s">composited over backdrop</text>
@@ -167,7 +166,7 @@
   <rect x="40" y="734" width="6" height="186" rx="3" fill="#d4a15f"/>
   <text x="64" y="760" class="h">Page flow · index.html (single page, section rail on desktop / pill on mobile)</text>
   <g class="t">
-    <rect x="64" y="776" width="160" height="54" class="chip"/><text x="76" y="798">01 Signal</text><text x="76" y="816" class="s">hero C-01 + CTAs</text>
+    <rect x="64" y="776" width="160" height="54" class="chip"/><text x="76" y="798">01 Signal</text><text x="76" y="816" class="s">hero robot + CTAs</text>
     <path d="M226,803 L242,803" class="flow"/>
     <rect x="246" y="776" width="170" height="54" class="chip"/><text x="258" y="798">Ticker strip</text><text x="258" y="816" class="s">marquee, skews on scroll</text>
     <path d="M418,803 L434,803" class="flow"/>
@@ -205,7 +204,7 @@
     <text x="64" y="1092">sitemap.xml</text>
     <text x="170" y="1092" class="s">5 URLs · lastmod · referenced from robots.txt</text>
     <text x="64" y="1118">llms.txt</text>
-    <text x="170" y="1118" class="s">compact profile, status "open to product-driven work", skills, 5 projects, hero note</text>
+    <text x="170" y="1118" class="s">compact profile, status "open to product-driven work", skills, 15+ public projects, hero note</text>
     <text x="64" y="1144">llms-full.txt</text>
     <text x="170" y="1144" class="s">complete readable profile + every skill + Why + all 5 project write-ups + papers</text>
     <text x="64" y="1170">Sync rule</text>

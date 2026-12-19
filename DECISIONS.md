@@ -2,6 +2,49 @@
 
 Running record of what was decided and why. Newest on top. Full history in `logs.md`.
 
+## 2026-12-19 — v1.17.0 follow-up: reveal visibility, dead resume link, root user site, share card and 404
+
+* **Reveal visibility audit finding:** default hidden reveal states make full-page screenshot
+  agents, link-preview bots and no-JS readers see blank sections. Fixed by deleting the hidden
+  base state (`.reveal` visible by default) and making `.in` play a keyframes animation instead of
+  transitioning from hidden; a missed observer callback can never hide content again.
+* **Resume audit finding:** dead `href="#" aria-disabled` Resume link removed until a PDF exists;
+  TODO comment retained. No resume file was available in the repo or attachments.
+* **Root host audit finding:** agent files lived under `/Portfolio_01/` while agents check the host
+  root. Renamed the GitHub repo to `Gunjan00001/gunjan00001.github.io` (one shot user site), updated
+  local `origin`, and migrated canonical/OG/JSON-LD/llms/sitemap/robots/security/doc URLs to
+  `https://gunjan00001.github.io/`. Old `/Portfolio_01/` paths now 404 (GitHub Pages does not
+  redirect project paths); external references must use the root URL.
+* **Parser quirks:** plain email in JSON-LD; local 1200x630 `assets/og.jpg` wired into
+  `og:image` and Twitter large card on all five content pages; `llms.txt` gains `When to use`;
+  branded `404.html` added; docs and counts synced (6 HTML pages including 404 for CSP).
+* **Parallel execution:** delegated share-card creation, 404 page creation and repo rename/Pages
+  activation to separate subagents while the core reveal/resume/meta/URL changes were applied.
+
+## 2026-12-19 — v1.17.0: new robot cutout and space cupola backdrop replace the WebGL hero; contact pill becomes an inline note
+
+* **User steer:** replace the existing hero robot with the attached hovering robot image, use the
+  attached space station cupola image as the new background, and fix the 7,500+ LinkedIn pill
+  which looked out of place.
+* **Asset pipeline (local, dependency free):** the robot reference was cut out from its dark
+  studio background using a fitted polynomial background model, flood fill at distance 22, largest
+  connected component (drops the glow ring and halo) and a feathered, decontaminated alpha edge;
+  cropped to 951x899 and saved as `assets/robot.webp` (~100 KB). The cupola reference was
+  converted to `assets/space-cupola.webp` (1672x941, ~138 KB). `assets/room.svg` was deleted.
+* **Hero implementation (ponytail: delete the shader, reuse the rAF scheduler):** removed the
+  entire WebGL/GLSL raymarcher and orbit code from `main.js` (1385 to 753 lines) instead of
+  layering an image on top. New `initHeroBot` uses CSS custom properties for pointer tilt and name
+  parallax, one rAF task that sleeps when settled, tap-to-hop CSS keyframes, HUD tilt text, an
+  IntersectionObserver to pause the float offscreen, and a reduced-motion early return. CSS
+  handles idle float (`bot-float`) and hop (`bot-hop`) with transform only. Short landscape and
+  portrait get their own robot placement and padding rules.
+* **Contact note:** the bordered pill looked out of place (it was the only pill in the section),
+  so 7,500+ LinkedIn connections is now an inline clay number and subtle underlined link that
+  matches the surrounding mono note.
+* **Cache/docs:** cache `portfolio-1.17.0`, precache 15 entries, `?v=1.17.0`; AGENTS animation
+  contract and COLORS hero sections rewritten; README, SECURITY, ARCHITECTURE, FLOW, flow.svg,
+  llms files synced; audit Addendum 6 added.
+
 ## 2026-12-19 — v1.16.0: RootsSecure replaces Mini OS as main P.04, weekend builds become 1 to 2 liners with expandable Details, Amazon added, 7,500+ badge
 
 * **User steer:** add amazon-hackathon to Weekend builds; shorten those entries to 1 or 2 liners

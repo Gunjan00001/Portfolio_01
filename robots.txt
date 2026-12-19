@@ -43,4 +43,4 @@ Allow: /
 User-agent: cohere-ai
 Allow: /
 
-Sitemap: https://gunjan00001.github.io/Portfolio_01/sitemap.xml
+Sitemap: https://gunjan00001.github.io/sitemap.xml

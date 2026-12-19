@@ -17,9 +17,10 @@ flowchart TD
   end
 
   subgraph PAGES["GitHub Pages · static CDN · HTTPS + HSTS"]
-    H["index.html"]
+    H["index.html (served from host root /)"]
+    NF["404.html branded not found · assets/og.jpg share card"]
     PR["projects/*.html · 4 main project pages"]
-    CSS["style.css + assets/room.svg"]
+    CSS["style.css + assets/space-cupola.webp + robot.webp"]
     JS["main.js"]
     F["assets/fonts/*.woff2 · self hosted"]
     D["docs/ + README + AGENTS + DECISIONS + COLORS + SECURITY + logs"]
@@ -32,39 +33,39 @@ flowchart TD
       T1["Semantic DOM · skip link · aria"]
       T2["CSP + referrer meta · self hosted fonts"]
       T3["Tokens + @property accent morph"]
-      T4["Hero backdrop: room.svg + ::before scrim"]
+      T4["Hero backdrop: space-cupola.webp + ::before scrim"]
       T5["Responsive breakpoints · reduced motion"]
     end
     subgraph SCHED["main.js · one rAF scheduler"]
       S1["wake() → frame(dt) → tasks[] → sleeps when idle"]
       S2["VisibilityObservers: reveal, counters, nav, hero"]
-      S3["Pointer events: look, drag > 6px, tap < 6px"]
+      S3["Pointer events: tilt targets, tap < 6px hop"]
       S4["Scroll effects: progress, ticker skew, ghost numbers"]
       S5["Copy email → toast · live clock · typewriter"]
     end
-    subgraph HERO["Hero C-01 · raw WebGL + GLSL"]
-      U["Uniforms: u_look, u_orbit, u_click, u_wave, u_time, u_view"]
-      M["map(p): SDF robot, materials 1-8"]
-      R["raymarch 64 → normal → shadow 8 + AO 3"]
-      L["key + fill + rim lights → tone map → premultiplied alpha"]
-      Q["Native baseline res · adaptive 0.82x-1.12x · 32 fps throttle"]
+    subgraph HERO["Hero robot · local WebP images + CSS transform"]
+      U["assets/robot.webp cutout over assets/space-cupola.webp backdrop"]
+      M["initHeroBot: pointer tilt --rx / --ry, drift --tx / --ty, name --hx / --hy"]
+      R["one rAF task eases targets · sleeps when settled · skipped offscreen"]
+      L["HUD: OPTICS · TILT X ±NN° · Y ±NN°"]
+      Q["tap < 6 px outside links → .is-happy CSS hop · reduced motion static"]
     end
     subgraph CACHE["Cache limiter · sw.js · 48 h"]
-      C1["install: precache 14 shell files, stamp x-sw-stored, skipWaiting"]
+      C1["install: precache 15 shell files, stamp x-sw-stored, skipWaiting"]
       C2["fetch: cache-first while < 48 h · expired → network refresh"]
       C3["offline: stale copy · new release: bump CACHE + ?v= → old cache deleted"]
     end
 
   subgraph UI["Interaction map"]
-      I1["pointermove → head yaw / pitch / roll, body, pupils"]
-      I2["drag > 6px → 360° orbit + inertia"]
-      I3["tap / click → nod + wave right arm"]
-      I4["anchors + buttons native · project toggle aria-expanded"]
-    end
+      I1["pointermove → robot tilt + hero name parallax"]
+      I2["rAF eases CSS vars, sleeps when settled"]
+      I3["tap < 6px outside links / buttons → CSS hop"]
+      I4["anchors + buttons native · project/side toggle aria-expanded"]
+  end
   end
 
   subgraph JOURNEY["Page flow · index.html"]
-    J1["01 Signal: C-01 + CTAs"] --> J2["Ticker"] --> J3["02 Bench notes"] --> J4["03 Things I've built"] --> J5["04 Bench"] --> J6["05 Why hire me"] --> J7["06 Contact + footer"]
+    J1["01 Signal: robot + CTAs"] --> J2["Ticker"] --> J3["02 Bench notes"] --> J4["03 Things I've built"] --> J5["04 Bench"] --> J6["05 Why hire me"] --> J7["06 Contact + footer"]
   end
 
   subgraph AGENT["Agent and SEO layer"]
@@ -102,16 +103,17 @@ flowchart TD
 ## The flows in words
 
 ### 1. Visitor request flow
-1. The browser requests `https://gunjan00001.github.io/Portfolio_01/` (GitHub Pages, HTTPS + HSTS).
-2. HTML, CSS, JS, the SVG backdrop and five woff2 fonts come from the same origin. Nothing else is
-   fetched — no CDN, no analytics, no API.
-3. `style.css` paints the room backdrop and scrim, then the document; `main.js` boots from its
-   `<script defer>` tag.
+1. The browser requests `https://gunjan00001.github.io/` (GitHub Pages user site, HTTPS + HSTS);
+   `robots.txt`, `llms.txt`, `sitemap.xml` and `.well-known/security.txt` are at the host root.
+2. HTML, CSS, JS, the two WebP hero images and five woff2 fonts come from the same origin. Nothing
+   else is fetched — no CDN, no analytics, no API.
+3. `style.css` paints the space cupola backdrop and scrim and loads the robot cutout, then the
+   document; `main.js` boots from its `<script defer>` tag.
 
 ### 2. Runtime boot (main.js)
 1. Parse helpers, reduced-motion and fine-pointer checks; grab the hero element.
-2. Hero name is split into staggered letters, the raymarch scope is initialised (or the `no-gl`
-   fallback is applied and the canvas removed).
+2. Hero name is split into staggered letters and `initHeroBot` wires the robot tilt, name
+   parallax, tap hop and HUD (under reduced motion it only writes the neutral HUD).
 3. Observers and modules register: reveals, counters, nav + accent, typewriter, role scramble,
    custom cursor, card tilt, magnetic button, project toggles, copy email, clock, placeholder
    links.
@@ -120,36 +122,34 @@ flowchart TD
    cancels the frame on hidden tabs and wakes on return.
 
 ### 3. One hero frame
-1. JS smooths the pointer direction (`look`) unless the user is dragging.
-2. Click state yields `u_click` age (for the nod) and `u_wave` angle (right arm wave, 1.5 s);
-   orbit yaw/pitch come from the drag state plus release inertia.
-3. Adaptive quality: an EMA of frame time adjusts the multiplier between 0.82x and 1.12x of the
-   native baseline every 40 frames; at the floor it enables a ~32 fps throttle rather than
-   blurring. Resolution is CSS pixels x min(DPR, 1.5), capped by a 1.5M / 0.95M pixel budget.
-4. The fragment shader (`FRAG`) raymarches `map(p)` (64 steps, hit epsilon 0.0012): robot rotated
-   by `u_orbit`, body yawed by `u_look`, head yawed/pitched/rolled toward the pointer, arms swaying
-   at idle and the right arm rotating about the shoulder by `u_wave`. Materials: 1 white shell,
-   2 pearl joints, 3 glass lenses, 4 sage glow, 5 ochre glow, 6 soft sage smile, 7 heather,
-   8 clay.
-5. On a hit: normal (4 taps), 8-step soft shadow, 3-tap AO, key/fill/rim lighting, environment
-   reflection, filmic tone map, gamma 2.2, premultiplied alpha. Misses return transparent pixels,
-   so the CSS backdrop and scrim show through.
-6. The canvas only renders while the hero intersects the viewport and the tab is visible.
+1. `pointermove` stores a normalized target for the robot tilt and hero name parallax; the loop
+   stays asleep while nothing changes.
+2. The single `initHeroBot` rAF task eases the CSS custom properties on `#heroBot` (`--rx`,
+   `--ry`, `--tx`, `--ty`) and `.hero-name` (`--hx`, `--hy`) with `1 - exp(-dt * 8)`, updates
+   the HUD when its text changes, and returns false once settled.
+3. The robot idle float is a compositor only CSS transform animation (`bot-float`); an
+   IntersectionObserver toggles `.is-paused` so it stops while the hero is offscreen.
+4. No canvas, WebGL context or shader exists: the robot is `assets/robot.webp` over
+   `assets/space-cupola.webp` and the `.hero::before` scrim.
+5. Under `prefers-reduced-motion: reduce` the bot image animation is disabled and JS skips tilt
+   and hop entirely, leaving a still robot and neutral HUD.
 
-### 4. Pointer, drag and tap (the hero CTA contract)
-* `pointerdown` on the hero records a press; it does **not** capture the pointer yet.
-* `pointermove` (window-level) updates the pointer position for tracking and, once the press has
-  moved more than 6 px, starts orbit mode, captures the pointer and rotates the robot.
-* `pointerup`: if a drag happened, capture is released and inertia continues the spin; if not
-  (press < 6 px), the robot nods and waves. Because nothing is captured before the threshold, a
-  normal click on "See the work", "Get in touch" or any inner link stays a native anchor click.
-* Touch drags keep vertical page scrolling (`touch-action: pan-y`); horizontal drags orbit.
-* Leaving the window resets to the slow idle scan.
+### 4. Pointer and tap (the hero CTA contract)
+* `pointerdown` on the hero records a press only when the target is not inside `a, button`; it
+  never captures the pointer.
+* `pointermove` (window level) drives the tilt and parallax targets while the hero is visible.
+  Cumulative press movement is tracked so a drag does not count as a tap.
+* `pointerup` under 6 px of movement adds `.is-happy` to the hero for 900 ms; CSS plays
+  `bot-hop` (transform keyframes only). Links and buttons inside the hero keep native clicks,
+  and touch drags keep vertical page scrolling (`touch-action: pan-y`).
+* `pointercancel` drops the press without hopping; `pointerleave` on the document resets tilt
+  and parallax targets to neutral.
 
 ### 5. Scroll and observer flows
 * `scroll` sets `scrollDirty` and wakes the loop: the progress hairline updates `scaleX`, section
   ghost numbers get `--num-y`, and the ticker gets a velocity skew target that decays back to 0.
-* IntersectionObservers reveal elements once (`.in`), run count-up stats, set the active rail
+* IntersectionObservers add `.in` once to play the reveal-in animation (elements stay visible by
+  default), run count-up stats, set the active rail
   link plus `body[data-accent]` (accent colour morph via `@property`), pause/resume hero
   rendering and the typewriter line when About leaves the viewport.
 
@@ -180,7 +180,7 @@ GitHub Pages builds → verify the live site returns 200 with the new assets.
 1. On HTTPS or localhost `main.js → initCache()` registers `sw.js` at root scope
    (`../sw.js` from project pages), with `updateViaCache: 'none'` and an immediate
    `registration.update()`.
-2. `install` fetches the 14 precache entries (home, 4 project pages, CSS, JS, room.svg, 5 fonts)
+2. `install` fetches the 15 precache entries (home, index.html, 4 project pages, CSS, JS, robot.webp, space-cupola.webp, 5 fonts)
    with `cache: 'reload'`, stamps each with `x-sw-stored`, and calls `skipWaiting()`.
    `activate` deletes old `portfolio-*` caches and claims clients.
 3. Each same-origin GET navigation or static asset is served **cache-first** while its

@@ -2,9 +2,10 @@
 
 > Third year engineering student (B.Tech, 6th semester) working across robotics, machine learning, applied AI and forward deployed engineering. Builds public projects: low bit speech recognition, an XR privacy demo, 3D scene change detection, and a Rust kernel simulator. Runs a hand written portfolio whose hero is C-01, a raymarched white and black robot that follows the cursor, with studio lighting and a wave on click.
 
-Site: https://gunjan00001.github.io/Portfolio_01/
+Site: https://gunjan00001.github.io/
 Language: en
 Status: open to product-driven work
+When to use: reach out for early career or product-driven roles in robotics, machine learning, applied AI or forward deployed engineering, open source collaborations, or feedback on the work. Email gunjanp520@gmail.com or connect on LinkedIn (7,500+ connections).
 
 ## Profile
 
@@ -39,10 +40,10 @@ I'm a third year engineering student who doesn't stop at a demo. I find out what
 ## Projects (4 main projects, weekend builds, 15+ public projects on GitHub)
 
 Main projects, each with its own plain language page:
-- [1 Bit Speech Recognition](https://gunjan00001.github.io/Portfolio_01/projects/asr.html): one project, two approaches. Approach A (Wav2Vec2 Conformer, v2.0.0): six deployable weight packs (~6.5 GB, LFS plus release mirror, SHA 256 verified), FP32 1.93% WER at 2.37 GB, 2 bit FFN 2.58% at 1.13 GB (about 52% smaller), compression winner 2.74% below 1 GB (989 MB), robust v3 noise profile 2.423% streaming; honest caveat packed inference ~20x slower, no speedup claimed. Approach B (Qwen3 ASR): Stage 0 gate passed (v0.2.0), fp16 streaming anchors 2.24 clean / 4.61 other at 320 ms, target +1.5 absolute, Stage 1 BitLinear + QAT next; R2T2 is a benchmark bar only. Repos: https://github.com/Gunjan00001/ASR_1bit and https://github.com/Gunjan00001/ASR-1-bit-qwen-R2T2-approach
-- [Schlüsselbild](https://gunjan00001.github.io/Portfolio_01/projects/schluesselbild.html): encrypted pages revealed only through a Meta Quest 3 passthrough AR overlay; AES 256 GCM ciphertext printed as segmented QR codes; Unity and C# MVP v0.7.0, 111/111 EditMode tests byte compatible with the Python oracle. Repo: https://github.com/Gunjan00001/Schl-sselbild
-- [3D Scene Change Detection](https://gunjan00001.github.io/Portfolio_01/projects/scene-change-3d.html): two phone clips of one room in, labelled 3D changes out; VGGT 1B, DINOv2 large, Qwen3 VL 32B, optional SAM 2. 10 of 14 dev changes (71.4%), 2 of 5 held out, SceneDiff 0.0000 AP documented. Repo: https://github.com/Gunjan00001/Humanoid
-- [RootsSecure (NRI Plot Sentinel)](https://gunjan00001.github.io/Portfolio_01/projects/rootssecure.html): edge AI and Android plot sentinel for NRI plot owners. Raspberry Pi edge node with MOG2 motion gate, INT8 NCNN YOLO detection (JCB machines, tractors, humans) and a 5 frame sustained confidence rule; MQTT JSON alerts plus hourly hardware heartbeat; local first Kotlin Android command center with Jetpack Compose, MVVM, Clean Architecture, HiveMQ local socket, Room offline cache, background service and 1080p photo proof with AI reasoning. Two MIT licensed repos: https://github.com/RootsSecure/algo_main and https://github.com/RootsSecure/app (org https://github.com/RootsSecure)
+- [1 Bit Speech Recognition](https://gunjan00001.github.io/projects/asr.html): one project, two approaches. Approach A (Wav2Vec2 Conformer, v2.0.0): six deployable weight packs (~6.5 GB, LFS plus release mirror, SHA 256 verified), FP32 1.93% WER at 2.37 GB, 2 bit FFN 2.58% at 1.13 GB (about 52% smaller), compression winner 2.74% below 1 GB (989 MB), robust v3 noise profile 2.423% streaming; honest caveat packed inference ~20x slower, no speedup claimed. Approach B (Qwen3 ASR): Stage 0 gate passed (v0.2.0), fp16 streaming anchors 2.24 clean / 4.61 other at 320 ms, target +1.5 absolute, Stage 1 BitLinear + QAT next; R2T2 is a benchmark bar only. Repos: https://github.com/Gunjan00001/ASR_1bit and https://github.com/Gunjan00001/ASR-1-bit-qwen-R2T2-approach
+- [Schlüsselbild](https://gunjan00001.github.io/projects/schluesselbild.html): encrypted pages revealed only through a Meta Quest 3 passthrough AR overlay; AES 256 GCM ciphertext printed as segmented QR codes; Unity and C# MVP v0.7.0, 111/111 EditMode tests byte compatible with the Python oracle. Repo: https://github.com/Gunjan00001/Schl-sselbild
+- [3D Scene Change Detection](https://gunjan00001.github.io/projects/scene-change-3d.html): two phone clips of one room in, labelled 3D changes out; VGGT 1B, DINOv2 large, Qwen3 VL 32B, optional SAM 2. 10 of 14 dev changes (71.4%), 2 of 5 held out, SceneDiff 0.0000 AP documented. Repo: https://github.com/Gunjan00001/Humanoid
+- [RootsSecure (NRI Plot Sentinel)](https://gunjan00001.github.io/projects/rootssecure.html): edge AI and Android plot sentinel for NRI plot owners. Raspberry Pi edge node with MOG2 motion gate, INT8 NCNN YOLO detection (JCB machines, tractors, humans) and a 5 frame sustained confidence rule; MQTT JSON alerts plus hourly hardware heartbeat; local first Kotlin Android command center with Jetpack Compose, MVVM, Clean Architecture, HiveMQ local socket, Room offline cache, background service and 1080p photo proof with AI reasoning. Two MIT licensed repos: https://github.com/RootsSecure/algo_main and https://github.com/RootsSecure/app (org https://github.com/RootsSecure)
 
 Weekend builds and experiments (short 1 or 2 line summaries on the site, each opens Details for the full description, stack and links):
 - CICR Inventory Hub: official inventory and hardware allocation platform for the Creative and Innovation Cell in Robotics vault. v2.8.0 live at https://cicrinventory.vercel.app/: 54 item catalog, 500 unit limit, atomic SQL double borrow guards, JWT and RBAC institutional auth with approval queues, Redis sessions and caches, BullMQ email queue, Vite + Three.js + CanvasFX frontend. LinkedIn post: https://lnkd.in/p/g3u96jhd | Repo: https://github.com/Gunjan00001/cicr_inventory
@@ -56,7 +57,7 @@ More public projects (15+ in total): https://github.com/Gunjan00001?tab=reposito
 
 ## Hero animation
 
-The home page hero is C-01, an interactive raymarched 3D robot drawn by a raw WebGL GLSL fragment shader over a sunset studio backdrop: all white shell with pearl grey joints and colour accents (heather violet lens bezels and collar ring, muted clay ear rings, waist band and boot soles, ochre bolt dots, antenna tip and chest core ring, sage glowing iris rings, pupils, chest light and smile), big panelled sphere head, two matching camera lens eyes with black glass, a small smile, antenna, armoured torso, jointed arms with claw fingers and chunky legs with boots, plus surface details: brow ridges, cheek vents, chest and back vent slots, collar trim, forehead sensor ring with a sage dot, shoulder badge rings with ochre bolts, heather arm bands, thigh bands and ankle rings, clay knee pads, toe caps and heel guards, ochre boot side bolts and waist studs, and a back module with three coloured LEDs plus a rear head hatch. It turns its head, body and pupils toward the cursor anywhere on the page; drag to orbit it a full 360 degrees to see the back, legs and head; tap or click to make it nod and wave its right arm. Code for the site: https://github.com/Gunjan00001/Portfolio_01
+The home page hero uses two local WebP images: a space station cupola backdrop showing Earth through panoramic windows (assets/space-cupola.webp) and a floating white robot mascot cutout with glowing cyan smile eyes, antenna, small arm and amber ear lights (assets/robot.webp). Moving the pointer tilts the robot through CSS custom properties eased in the shared rAF loop while the hero name drifts the opposite way, the HUD reads OPTICS · TILT X ±NN° · Y ±NN°, tapping the hero outside links and buttons makes the robot hop, the idle float pauses while the hero is offscreen, and reduced motion keeps a still image. No WebGL or shader. Code for the site: https://github.com/Gunjan00001/gunjan00001.github.io
 
 ## Skills
 
@@ -73,7 +74,7 @@ LLM agents, RAG (hybrid retrieval, citations), evals (golden sets, refusal paths
 Discovery to deployment, containers (Docker, Kubernetes), infrastructure (cloud, on prem, air gapped), observability, customer engineering (runbooks, handover, training), n8n automation (workflow orchestration, integrations), Rust, C#, Python.
 
 ### Human skills
-Accountability, responsibility, taking ownership, public speaking, technical communication, mentoring, collaboration, customer empathy, adaptability, time management, leadership, event management.
+Accountability, responsibility, taking ownership, public speaking, technical communication, mentoring, collaboration, customer empathy, adaptability, time management, leadership, event management, practical AI leverage.
 
 ### Leadership and clubs
 - Head of CICR (Creative and Innovation Cell in Robotics), the robotics club
@@ -82,6 +83,6 @@ Accountability, responsibility, taking ownership, public speaking, technical com
 
 ## Full text
 
-- Complete plain text of the whole site: https://gunjan00001.github.io/Portfolio_01/llms-full.txt
-- Sitemap: https://gunjan00001.github.io/Portfolio_01/sitemap.xml
-- Repo docs: https://github.com/Gunjan00001/Portfolio_01
+- Complete plain text of the whole site: https://gunjan00001.github.io/llms-full.txt
+- Sitemap: https://gunjan00001.github.io/sitemap.xml
+- Repo docs: https://github.com/Gunjan00001/gunjan00001.github.io

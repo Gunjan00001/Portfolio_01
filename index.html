@@ -10,17 +10,23 @@
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="author" content="Gunjan">
   <meta name="robots" content="index,follow">
-  <link rel="canonical" href="https://gunjan00001.github.io/Portfolio_01/">
-  <meta property="og:url" content="https://gunjan00001.github.io/Portfolio_01/">
+  <link rel="canonical" href="https://gunjan00001.github.io/">
+  <meta property="og:url" content="https://gunjan00001.github.io/">
   <meta property="og:site_name" content="Gunjan">
-  <meta name="twitter:card" content="summary">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Gunjan · Robotics · ML · AI · Engineering Student">
+  <meta name="twitter:image" content="https://gunjan00001.github.io/assets/og.jpg">
   <meta name="color-scheme" content="dark">
   <meta property="og:title" content="Gunjan · Robotics · ML · AI · Engineering Student">
   <meta property="og:description" content="Third year engineering student building robot arms, speech and vision models, and applied AI systems. Open to product-driven work.">
   <meta property="og:type" content="website">
+  <meta property="og:image" content="https://gunjan00001.github.io/assets/og.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Gunjan portfolio: floating white robot mascot over a space station cupola above Earth">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230a0b0d'/%3E%3Cpath d='M6 36C18 36 20 22 30 26S44 44 58 28' fill='none' stroke='%23d4a15f' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=1.16.0">
+  <link rel="stylesheet" href="style.css?v=1.17.0">
   <noscript><style>.reveal { opacity: 1 !important; transform: none !important; }</style></noscript>
   <script type="application/ld+json">
 {
@@ -28,18 +34,18 @@
   "@graph": [
     {
       "@type": "ProfilePage",
-      "@id": "https://gunjan00001.github.io/Portfolio_01/#page",
-      "url": "https://gunjan00001.github.io/Portfolio_01/",
+      "@id": "https://gunjan00001.github.io/#page",
+      "url": "https://gunjan00001.github.io/",
       "name": "Gunjan · Robotics, ML, AI, Engineering Student",
       "inLanguage": "en",
       "isPartOf": {
         "@type": "WebSite",
-        "@id": "https://gunjan00001.github.io/Portfolio_01/#website",
-        "url": "https://gunjan00001.github.io/Portfolio_01/",
+        "@id": "https://gunjan00001.github.io/#website",
+        "url": "https://gunjan00001.github.io/",
         "name": "Gunjan Portfolio"
       },
       "mainEntity": {
-        "@id": "https://gunjan00001.github.io/Portfolio_01/#person"
+        "@id": "https://gunjan00001.github.io/#person"
       },
       "hasPart": [
         {
@@ -49,25 +55,25 @@
             {
               "@type": "ListItem",
               "position": 1,
-              "url": "https://gunjan00001.github.io/Portfolio_01/projects/asr.html",
+              "url": "https://gunjan00001.github.io/projects/asr.html",
               "name": "1 Bit Speech Recognition"
             },
             {
               "@type": "ListItem",
               "position": 2,
-              "url": "https://gunjan00001.github.io/Portfolio_01/projects/schluesselbild.html",
+              "url": "https://gunjan00001.github.io/projects/schluesselbild.html",
               "name": "Schlüsselbild"
             },
             {
               "@type": "ListItem",
               "position": 3,
-              "url": "https://gunjan00001.github.io/Portfolio_01/projects/scene-change-3d.html",
+              "url": "https://gunjan00001.github.io/projects/scene-change-3d.html",
               "name": "3D Scene Change Detection"
             },
             {
               "@type": "ListItem",
               "position": 4,
-              "url": "https://gunjan00001.github.io/Portfolio_01/projects/rootssecure.html",
+              "url": "https://gunjan00001.github.io/projects/rootssecure.html",
               "name": "RootsSecure (NRI Plot Sentinel)"
             }
           ]
@@ -77,18 +83,18 @@
     },
     {
       "@type": "WebSite",
-      "@id": "https://gunjan00001.github.io/Portfolio_01/#website",
-      "url": "https://gunjan00001.github.io/Portfolio_01/",
+      "@id": "https://gunjan00001.github.io/#website",
+      "url": "https://gunjan00001.github.io/",
       "name": "Gunjan Portfolio",
       "inLanguage": "en"
     },
     {
       "@type": "Person",
-      "@id": "https://gunjan00001.github.io/Portfolio_01/#person",
+      "@id": "https://gunjan00001.github.io/#person",
       "name": "Gunjan",
       "alternateName": "Gunjan Pal",
-      "url": "https://gunjan00001.github.io/Portfolio_01/",
-      "email": "mailto:gunjanp520@gmail.com",
+      "url": "https://gunjan00001.github.io/",
+      "email": "gunjanp520@gmail.com",
       "jobTitle": "Engineering Student (Robotics, Machine Learning, AI)",
       "description": "Third year engineering student (B.Tech, 6th semester) working across robotics, machine learning, applied AI and forward deployed engineering. Builds public open source projects including low bit speech recognition, an XR privacy demo, 3D scene change detection and a Rust kernel simulator. Open to product-driven work.",
       "knowsAbout": [
@@ -197,7 +203,9 @@
 
   <!-- ============ 01 · HERO ============ -->
   <header class="hero" id="top" data-accent="ochre">
-    <canvas id="scope" aria-hidden="true"></canvas>
+    <div class="hero-bot" id="heroBot" aria-hidden="true">
+      <img class="hero-bot-img" src="assets/robot.webp" width="951" height="899" alt="" decoding="async" fetchpriority="high">
+    </div>
     <div class="hero-inner">
       <p class="kicker mono">
         <span><b>01</b> / Signal</span>
@@ -215,13 +223,13 @@
         <a class="btn-line" href="#work">See the work <span aria-hidden="true">↘</span></a>
         <a class="btn-line ghost" href="#contact">Get in touch</a>
       </div>
-      <p class="hero-spin mono" aria-hidden="true">↻ drag the robot to spin it, tap it to make it wave</p>
+      <p class="hero-spin mono" aria-hidden="true">↻ move to tilt the robot, tap it to say hi</p>
     </div>
     <div class="hero-foot mono" aria-hidden="true">
       <span>Scroll to explore</span>
       <span class="hero-foot-line"></span>
-      <span class="hero-hud" id="heroHud">OPTICS · YAW +00° · PITCH +00°</span>
-      <span class="hero-spin-hint">Drag the robot to rotate</span>
+      <span class="hero-hud" id="heroHud">OPTICS · TILT X +00° · Y +00°</span>
+      <span class="hero-spin-hint">Move the pointer to tilt the robot</span>
     </div>
   </header>
 
@@ -730,11 +738,10 @@
           <li><a href="https://github.com/Gunjan00001" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
           <li><a href="https://www.linkedin.com/in/gunjan-pal-796093284/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li>
           <li><a href="https://x.com/Gunjanpaljii" target="_blank" rel="noopener noreferrer">X ↗</a></li>
-          <!-- TODO: resume: link the PDF resume -->
-          <li><a href="#" aria-disabled="true">Resume ↓</a></li>
+          <!-- TODO: resume: add a Resume link here once the PDF is supplied and uploaded as /resume.pdf -->
         </ul>
 
-        <p class="contact-note mono reveal" style="--d:.24s"><a class="contact-badge" href="https://www.linkedin.com/in/gunjan-pal-796093284/" target="_blank" rel="noopener noreferrer">7,500+ connections on LinkedIn ↗</a><span>always glad to talk shop, share work or hear feedback.</span></p>
+        <p class="contact-note mono reveal" style="--d:.24s"><a class="contact-link" href="https://www.linkedin.com/in/gunjan-pal-796093284/" target="_blank" rel="noopener noreferrer"><b>7,500+</b> connections on LinkedIn ↗</a><span> · always glad to talk shop, share work or hear feedback.</span></p>
       </div>
     </section>
 
@@ -748,6 +755,6 @@
 
   <div class="toast mono" role="status" aria-live="polite"></div>
 
-  <script src="main.js?v=1.16.0" defer></script>
+  <script src="main.js?v=1.17.0" defer></script>
 </body>
 </html>
