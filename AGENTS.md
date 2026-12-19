@@ -66,15 +66,19 @@ No framework, no build step, no npm. Everything is `index.html` + `style.css` + 
     accent hues and no accent coloured `box-shadow` / `drop-shadow` / `filter` glows. Hero art
     must stay muted and earth toned; no neon overlays. `--thruster` is a single muted cool blue
     hero-only token (`COLORS.md`) for the soft jet glow, not an accent hue.
-13. **Project pages (`projects/*.html`).** Four main projects each have a page with: a "plain
-    words" lede, "The idea" prose, "How it works" numbered steps, "Stack" list (reuse
-    `.bench-list`), "Results / status" facts, "Reading" links with real URLs, and next/back
-    navigation. Every fact traces to the project's repo README; never invent numbers. Template:
-    `projects/asr.html` (a single project page can cover multiple approaches and repos, like the
-    1 bit speech project). Other public work (weekend builds, club tools, hackathon repos) lives as
-    compact `.side-item` entries in the Work section with a 1 or 2 line summary that opens on
-    Details to the full description, stack line and links, plus a 15+ public projects on GitHub line. Keep the Projects stat in
-    `index.html`, `llms.txt`, `llms-full.txt`, `README.md` and the JSON-LD `ItemList` in sync.
+13. **Project pages (`projects/*.html`).** Four main projects each have a page with six sections: a
+    "plain words" lede, "01 The idea" prose, "02 System design & data flow" (a `.flow-chain`
+    stage list of what happens and how data moves, plus a `.design-map` of inputs, components,
+    artifacts/trust boundary, outputs and failure gates), "03 Method" numbered steps, "04 Stack"
+    (reuse `.bench-list`), "05 Results / status" facts, "06 Reading" links with real URLs, and
+    next/back navigation. Every fact traces to the project's repo README; never invent numbers.
+    Template: `projects/asr.html` (a single project page can cover multiple approaches and repos,
+    like the 1 bit speech project). Other public work (weekend builds, club tools, hackathon repos)
+    lives as compact `.side-item` entries in the Work section with a 1 or 2 line summary that
+    opens on Details to the full description, stack line and links, plus a 15+ public projects on
+    GitHub line. Keep the Projects stat in `index.html`, `llms.txt`, `llms-full.txt`,
+    `README.md` and the JSON-LD `ItemList` in sync.
+
 14. **Agent friendly (keep in sync).** AI recruiter and search agents must be able to read the
     whole profile without JavaScript. When content changes, update: the JSON-LD block in each
     page (`index.html`: Person + ProfilePage + ItemList graph; project pages:
@@ -128,7 +132,7 @@ No framework, no build step, no npm. Everything is `index.html` + `style.css` + 
 
 ## Verify before claiming done
 
-Open `index.html` directly (file://). Check: no console errors (ignore injected browser extension noise), browser title is `Gunjan Pal Portfolio`, no native scrollbar visible but page scrolls, no ticker bar, no progress hairline, no HUD, no scroll-reveal classes/animations; hero is the local thruster robot cutout (`assets/robot.webp`) over the graded cupola (`assets/space-cupola.webp`) with soft thruster glow + pulse; pointer tilt updates `--rx/--ry` and drifts the hero name, tap outside links/buttons adds `.is-happy` and hops the robot; three pill CTAs: filled Projects → `#work`, outlined Resume → `resume.pdf` (new tab), outlined Contact → `#contact`; centered hero footer shows only `Scroll to explore` + line + arrow; selected hero text is translucent; section labels show no small number, and each `data-num` ghost number (02–05) sits aligned to its header hairline with no drift; About has one bio paragraph and no secondary paragraph; Why has no lede, no right-side role/achievement notes, and every role name fits one line; Bench rows show skill names only (no notes) and the Machine Learning group lists four Coursera certificate links; Contact socials show GitHub, LinkedIn with `(7,500+ connections)`, Resume and X with no separate contact note; counter once-only (04, 15+, 03), project/side Details toggles, copy-email toast, rail active + accent morph, reduced motion stills robot/animations, self hosted fonts load, hero fits phones/tablets and short landscape with no overflow. Full-page capture shows every section; Resume link opens `resume.pdf` (200); root-hosted robots.txt / llms.txt / sitemap.xml / security.txt return 200; bad URLs render 404.html; og:image resolves. Validate JSON-LD (including four Coursera credentials), CSP, service worker precache 16 entries, and re-run SECURITY.md checks.
+Open `index.html` directly (file://). Check: no console errors (ignore injected browser extension noise), browser title is `Gunjan Pal Portfolio`, no native scrollbar visible but page scrolls, no ticker bar, no progress hairline, no HUD, no scroll-reveal classes/animations; hero is the local thruster robot cutout (`assets/robot.webp`) over the graded cupola (`assets/space-cupola.webp`) with soft thruster glow + pulse; pointer tilt updates `--rx/--ry` and drifts the hero name, tap outside links/buttons adds `.is-happy` and hops the robot; three pill CTAs: filled Projects → `#work`, outlined Resume → `resume.pdf` (new tab), outlined Contact → `#contact`; centered hero footer shows only `Scroll to explore` + line + arrow; selected hero text is translucent; section labels show no small number, and each `data-num` ghost number (02–05) sits aligned to its header hairline with no drift; About has one bio paragraph and no secondary paragraph; Why has no lede, no right-side role/achievement notes, and every role name fits one line; Bench rows show skill names only (no notes) and the Machine Learning group lists four Coursera certificate links; Contact socials show GitHub, LinkedIn with `(7,500+ connections)`, Resume and X with no separate contact note; counter once-only (04, 15+, 03), project/side Details toggles, copy-email toast, rail active + accent morph, reduced motion stills robot/animations, self hosted fonts load, hero fits phones/tablets and short landscape with no overflow. Full-page capture shows every section; Resume link opens `resume.pdf` (200); root-hosted robots.txt / llms.txt / sitemap.xml / security.txt return 200; bad URLs render 404.html; og:image resolves. Also open each of the four project pages and check six sections in order (The idea, System design & data flow with `.flow-chain` stages + `.design-map` rows, Method, Stack, Results, Reading), the hero lede speaks about problems and how without naming the college, no horizontal overflow at 320/375/768/1024/1440, project stack notes still styled via `.leader`/`.note`. Validate JSON-LD (including four Coursera credentials), CSP, service worker precache 16 entries, and re-run SECURITY.md checks.
 
 Responsive matrix (no horizontal overflow, no clipped text, comfortable tap targets):
 320x568 · 375x812 · 768x1024 · 1024x768 · 1440x900 · 1920x1080 · 844x390 (short landscape).

@@ -26,7 +26,7 @@
   <meta name="twitter:image" content="https://gunjan00001.github.io/assets/og.jpg">
   <meta name="color-scheme" content="dark">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230a0b0d'/%3E%3Cpath d='M6 36C18 36 20 22 30 26S44 44 58 28' fill='none' stroke='%23d4a15f' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="../style.css?v=1.19.2">
+  <link rel="stylesheet" href="../style.css?v=1.20.0">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -92,7 +92,34 @@
     </section>
 
     <section class="proj-sec">
-      <p class="proj-sec-label mono"><b>02</b> Method</p>
+      <p class="proj-sec-label mono"><b>02</b> System design &amp; data flow</p>
+      <div>
+        <h2>From two phone clips to a change list</h2>
+        <div class="prose">
+          <p>The pipeline is a linear batch system repeated for each pair of clips: reconstruct both moments into one shared 3D frame, match objects across time, name the changes, then render and grade them. A thin orchestration layer lets one command run locally or hand the job to a cluster GPU queue.</p>
+        </div>
+        <ol class="flow-chain">
+          <li><span>Stage 01</span><strong>Clip pair</strong>Two phone videos of the same small indoor or tabletop space, filmed before and after a physical change.</li>
+          <li><span>Stage 02</span><strong>Per clip geometry</strong>VGGT 1B turns each clip into camera information, depth maps and 3D point clouds.</li>
+          <li><span>Stage 03</span><strong>Shared coordinate frame</strong>Reconstructions from both clips are aligned into one 3D coordinate frame so positions from moment A and moment B can be compared directly.</li>
+          <li><span>Stage 04</span><strong>Object matching</strong>DINOv2 large region features compare object regions across the two captures to see what stayed put, what moved and what is new or missing.</li>
+          <li><span>Stage 05</span><strong>Change naming</strong>Qwen3 VL 32B Instruct, with 8B fallback, labels matched objects; a template turns each change into a short sentence. SAM 2 masks are optional and off by default.</li>
+          <li><span>Stage 06</span><strong>Change records</strong>Each output record carries the change type (moved, added or removed), an object label, a natural language sentence and a 3D location.</li>
+          <li><span>Stage 07</span><strong>Viewer and grading</strong>The 3D viewer places every change at its location; evaluation scripts compare output with ground truth, including the SceneDiff adapter, and docs keep both wins and losses.</li>
+        </ol>
+        <div class="design-map">
+          <div class="design-row"><p class="design-label mono">Inputs</p><p><strong>Two clips:</strong> phone video A and phone video B of the same small indoor space. Optional SAM 2 masks can be enabled; evaluation runs also take paired validation clips and ground truth changes.</p></div>
+          <div class="design-row"><p class="design-label mono">Core stack</p><p><strong>Geometry:</strong> VGGT 1B reconstruction. <strong>Matching:</strong> DINOv2 large features. <strong>Naming:</strong> Qwen3 VL 32B Instruct (8B fallback) plus sentence template. <strong>Optional segmentation:</strong> SAM 2. <strong>Inspection:</strong> interactive 3D viewer.</p></div>
+          <div class="design-row"><p class="design-label mono">Orchestration</p><p><strong>One command pipeline:</strong> local runs execute the stages in order; on a cluster the same entry point submits the GPU job and polls its own run until artifacts come back. Frozen release v1.0.0 defines the published pipeline.</p></div>
+          <div class="design-row"><p class="design-label mono">Outputs</p><p><strong>Change list:</strong> moved, added or removed records with label, sentence and 3D point. <strong>Inspection:</strong> a 3D viewer that anchors each change in the reconstructed space, plus evaluation reports.</p></div>
+          <div class="design-row"><p class="design-label mono">Failure gates</p><p><strong>SceneDiff benchmark:</strong> 0.0000 obj/sc AP; 13 of 20 validation pairs could not be processed and the rest had no true positives. Even perfect ground truth masks scored only 0.1147 through the adapter, so the adapter is not the cause: this pipeline is tuned for small tabletop scenes.</p></div>
+          <div class="design-row"><p class="design-label mono">Reported results</p><p><strong>Development:</strong> 10 of 14 true changes found across six scenes (71.4% recall) with 4 extras. <strong>Held out pair:</strong> 2 of 5 changes. All limits are published on purpose.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="proj-sec">
+      <p class="proj-sec-label mono"><b>03</b> Method</p>
       <div>
         <h2>How it works</h2>
         <ol class="steps">
@@ -117,7 +144,7 @@
     </section>
 
     <section class="proj-sec">
-      <p class="proj-sec-label mono"><b>03</b> Stack</p>
+      <p class="proj-sec-label mono"><b>04</b> Stack</p>
       <div>
         <h2>Tools that did the work</h2>
         <ul class="bench-list">
@@ -132,7 +159,7 @@
     </section>
 
     <section class="proj-sec">
-      <p class="proj-sec-label mono"><b>04</b> Results</p>
+      <p class="proj-sec-label mono"><b>05</b> Results</p>
       <div>
         <h2>What came out of it</h2>
         <ul class="facts">
@@ -146,7 +173,7 @@
     </section>
 
     <section class="proj-sec">
-      <p class="proj-sec-label mono"><b>05</b> Reading</p>
+      <p class="proj-sec-label mono"><b>06</b> Reading</p>
       <div>
         <h2>Research this builds on</h2>
         <ul class="papers">
@@ -171,6 +198,6 @@
     <span>Local time <b id="clock">00:00:00</b></span>
   </footer>
 
-  <script src="../main.js?v=1.19.2" defer></script>
+  <script src="../main.js?v=1.20.0" defer></script>
 </body>
 </html>

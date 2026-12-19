@@ -26,7 +26,7 @@
   <meta name="twitter:image" content="https://gunjan00001.github.io/assets/og.jpg">
   <meta name="color-scheme" content="dark">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230a0b0d'/%3E%3Cpath d='M6 36C18 36 20 22 30 26S44 44 58 28' fill='none' stroke='%23d4a15f' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="../style.css?v=1.19.2">
+  <link rel="stylesheet" href="../style.css?v=1.20.0">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -99,7 +99,35 @@
     </section>
 
     <section class="proj-sec">
-      <p class="proj-sec-label mono"><b>02</b> Method</p>
+      <p class="proj-sec-label mono"><b>02</b> System design &amp; data flow</p>
+      <div>
+        <h2>Three tiers from plot camera to phone screen</h2>
+        <div class="prose">
+          <p>RootsSecure is split into a local sensing tier on a Raspberry Pi, an MQTT transport tier over the Pi's local Wi Fi hotspot, and an Android command center with a Python desktop companion. The system evaluates on site first and only escalates compact JSON messages that pass the confidence rule.</p>
+        </div>
+        <ol class="flow-chain">
+          <li><span>Stage 01</span><strong>Camera capture</strong>A Raspberry Pi camera watches the plot continuously; each frame enters the local edge vision pipeline.</li>
+          <li><span>Stage 02</span><strong>Motion gate</strong>MOG2 background subtraction drops static frames to save compute and memory; only frames with motion move forward.</li>
+          <li><span>Stage 03</span><strong>Detect and validate</strong>INT8 NCNN YOLO models detect JCB machines, tractors and humans; the Logic Engine requires sustained confidence, the 5 frame rule, before accepting an event.</li>
+          <li><span>Stage 04</span><strong>Alert packaging</strong>An accepted event becomes a structured JSON alert with a 1080p photo proof and AI reasoning attached for the phone view.</li>
+          <li><span>Stage 05</span><strong>MQTT transport</strong>paho-mqtt publishes alerts on <code>sentinel/+/alerts</code> through the local broker at <code>192.168.4.1:1883</code>; hourly hardware health (CPU temperature, battery level) goes on <code>sentinel/+/heartbeat</code>.</li>
+          <li><span>Stage 06</span><strong>Android data layer</strong>HiveMQ keeps a local socket to the Pi, the domain layer classifies severity and connection state, and Room caches alerts for offline review.</li>
+          <li><span>Stage 07</span><strong>Command center UI</strong>MVVM and StateFlow drive the Jetpack Compose dashboard for live feeds, alerts, visual proof and telemetry; a persistent background service keeps listening while the screen is off or the app is closed.</li>
+          <li><span>Stage 08</span><strong>Python companion</strong>algo_main persists threats to SQLite and drives a Kivy control UI; PyJNIus launches the native <code>LiveCameraActivity.kt</code> view. A desktop simulation mode bypasses MQTT and emits sample telemetry every 10 seconds for UI testing.</li>
+        </ol>
+        <div class="design-map">
+          <div class="design-row"><p class="design-label mono">Inputs</p><p><strong>Edge:</strong> live camera frames on the Raspberry Pi. <strong>Transport:</strong> security event JSON on <code>sentinel/+/alerts</code> and hourly health JSON on <code>sentinel/+/heartbeat</code>. <strong>Desktop tooling:</strong> simulated sample telemetry when no broker is present.</p></div>
+          <div class="design-row"><p class="design-label mono">Edge node (algo_main)</p><p><strong>Pipeline:</strong> Raspberry Pi camera, OpenCV MOG2 motion gate, INT8 NCNN YOLO detection for JCB machines, tractors and humans, 5 frame sustained confidence Logic Engine, paho-mqtt publisher and local broker on the Pi hotspot.</p></div>
+          <div class="design-row"><p class="design-label mono">Android app (app)</p><p><strong>Clean Architecture:</strong> Jetpack Compose UI with MVVM and StateFlow, pure domain rules for severity and connection, HiveMQ MQTT socket, Room offline cache and a persistent background service. Native Kotlin classes such as <code>LiveCameraActivity.kt</code> open the live camera view.</p></div>
+          <div class="design-row"><p class="design-label mono">Privacy boundary</p><p><strong>Local first:</strong> the phone talks straight to the Raspberry Pi over the local Wi Fi hotspot; no data goes to Google, AWS or another cloud provider, and internet is not required for alerts while on the same network as the Pi.</p></div>
+          <div class="design-row"><p class="design-label mono">Failure handling</p><p><strong>Fewer false alarms:</strong> the motion gate ignores static frames and the 5 frame rule rejects birds or shadows that do not persist. <strong>Missed screen time:</strong> alerts still arrive with the screen off or the app closed because the background service owns the socket.</p></div>
+          <div class="design-row"><p class="design-label mono">Status</p><p><strong>Two MIT licensed repos:</strong> algo_main (Python 3.12 with GitHub Actions CI) and app (Kotlin), started and last updated in April 2026. Both sides read the same JSON alert contract over MQTT.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="proj-sec">
+      <p class="proj-sec-label mono"><b>03</b> Method</p>
       <div>
         <h2>How it works across the two repos</h2>
         <ol class="steps">
@@ -124,7 +152,7 @@
     </section>
 
     <section class="proj-sec">
-      <p class="proj-sec-label mono"><b>03</b> Stack</p>
+      <p class="proj-sec-label mono"><b>04</b> Stack</p>
       <div>
         <h2>Tools that did the work</h2>
         <ul class="bench-list">
@@ -140,7 +168,7 @@
     </section>
 
     <section class="proj-sec">
-      <p class="proj-sec-label mono"><b>04</b> Results / status</p>
+      <p class="proj-sec-label mono"><b>05</b> Results / status</p>
       <div>
         <h2>Where the project stands</h2>
         <ul class="facts">
@@ -154,7 +182,7 @@
     </section>
 
     <section class="proj-sec">
-      <p class="proj-sec-label mono"><b>05</b> Reading</p>
+      <p class="proj-sec-label mono"><b>06</b> Reading</p>
       <div>
         <h2>Docs and references behind it</h2>
         <ul class="papers">
@@ -181,6 +209,6 @@
     <span>Local time <b id="clock">00:00:00</b></span>
   </footer>
 
-  <script src="../main.js?v=1.19.2" defer></script>
+  <script src="../main.js?v=1.20.0" defer></script>
 </body>
 </html>

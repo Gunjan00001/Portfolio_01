@@ -165,8 +165,9 @@ flowchart TD
   sweep; Details toggles `aria-expanded` and expands outcome, chips and repo link; the title
   opens the project page.
 * Work also lists a lighter weekend builds list of six `.side-item` entries with 1 or 2 line summaries and expandable Details (CICR Inventory Hub with LinkedIn post, Amazon ML Challenge 2026, Market Watch, Cloud Student Attendance System, Mini Linux Shell, Mini OS Kernel Simulator) and a 15+ public projects on GitHub line.
-* Project pages (4): plain-words lede → The idea → How it works (numbered steps) → Stack →
-  Results / status → Reading (real papers) → next / all projects.
+* Project pages (4): plain-words lede → The idea → System design & data flow (`.flow-chain`
+  stages + `.design-map` inputs, components, artifacts, outputs, boundaries) → How it works
+  (numbered steps) → Stack → Results / status → Reading (real papers) → next / all projects.
 
 ### 7. Agent and crawler flow
 Crawlers and AI agents hit `robots.txt` (all allowed, explicit AI bot entries) and `sitemap.xml`,

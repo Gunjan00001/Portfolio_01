@@ -36,7 +36,7 @@ Leadership and clubs
 
 Hero line
 "Robotics / Machine Learning / Computer Vision / Edge AI"
-"I'm a third year engineering student building systems that leave the screen: robot arms that move precisely, models that hold up under real tests, and AI tools built close to the people who use them."
+"I take machine learning out of the notebook and onto real hardware. I compress and evaluate speech models until they run on edge devices, turn two phone clips of a room into a 3D list of what changed, and ship computer vision that survives real compute and memory limits. I own the loop from data and evaluation to deployment."
 
 About (bench notes)
 "I'm a third year Electronics and Computer Engineering student at JIIT Noida, working where software meets the physical world: debugging training runs, building vision and robotics systems on real hardware, and sitting with the people who will use a tool to make sure it actually fits their day.
@@ -253,6 +253,27 @@ A teaching grade Linux shell in C++17 that implements the mechanisms itself: for
 Stack: C++17, POSIX system calls, Linux /proc, CMake, GitHub Actions CI.
 
 More public projects: 15+ public projects in total are on GitHub at https://github.com/Gunjan00001?tab=repositories (vision restoration, multi object tracking, aerial perception, entity resolution, course recommender and more open source repos).
+
+===============================================================================
+SYSTEM DESIGN AND DATA FLOW (section 02 of every main project page)
+===============================================================================
+
+P.01 1 Bit Speech Recognition
+- Approach A (packed Wav2Vec2 Conformer): audio input from microphone, uploads or browser frames via AudioWorklet -> packed 2 bit / near binary weights expanded to FP32 before each linear layer inside the Wav2Vec2 Conformer encoder -> token logits and CTC decode with optional word LSTM rescorer -> transcription page (live partials, final transcript, copy, download) and streaming demo with bounded stateful context over WebSocket -> ./start.sh builds the venv, fetches weights from Git LFS or the release mirror, checks SHA256SUMS and starts the local server -> evaluation loop ablates FFN/attention blocks, per channel scaling and decoding choices to freeze six packs.
+- Approach B (Qwen3 ASR): 320 ms audio chunks -> vLLM server on a T4 GPU running Qwen3 ASR 0.6B/1.7B with Qwen3 ForcedAligner 0.6B available -> Stage 0 reproduces fp16 streaming baselines and freezes anchors 2.24 clean / 4.61 other, target +1.5 absolute -> gate passed in v0.2.0 -> Stage 1 swaps to BitLinear style layers and QAT toward {-1, +1} weights with ternary fallback -> stage work on per stage branches; runs, evaluation reports and configs stay in artifacts/docs; R2T2 is a benchmark bar only (no R2T2 code or weights). Packed inference is about 20x slower than FP32 because codes expand at run time; no speedup claimed.
+
+P.02 Schlüsselbild
+- Author side: secret typed in the in world keypad on the Create screen -> AES 256 GCM encrypts on device -> ciphertext split into segmented QR pages, viewed in app or exported as PNG.
+- Viewer side: Quest 3 passthrough camera watches the page -> ZXing decodes every visible QR fragment -> app waits for the full fragment set -> AES 256 GCM decrypts on the headset -> Decoded screen draws plaintext as a spatial panel over the paper. All crypto and display stay on the headset; page carries only ciphertext fragments; no backend or account. 111/111 EditMode tests run against Python oracle Kitsune byte compatible both ways; v0.7.0 MVP, real hardware scan/controller confirmation pending; proof of concept not hardened product.
+
+P.03 3D Scene Change Detection
+- Two phone clips of the same small indoor/tabletop space -> VGGT 1B produces camera information, depth maps and point clouds per clip -> align both into one shared 3D coordinate frame -> DINOv2 large region features match objects across time (stayed, moved, new, missing) -> Qwen3 VL 32B Instruct (8B fallback) labels matched objects and a template writes a short sentence; SAM 2 masks optional and off by default -> change record = type (moved/added/removed), label, sentence, 3D location -> 3D viewer anchors changes in space and evaluation scripts grade with ground truth/SceneDiff adapter.
+- Orchestration: one command runs locally or on a cluster submits and polls its own GPU job. SceneDiff: 0.0000 obj/sc AP; 13 of 20 validation pairs unprocessable, rest no true positives; perfect ground truth masks only 0.1147 via adapter (adapter not left cause; tuned to small tabletop scenes). Dev 10/14 true changes (71.4% recall) with 4 extras; held out 2/5.
+
+P.04 RootsSecure (NRI Plot Sentinel)
+- Edge (algo_main): Raspberry Pi camera frames -> MOG2 motion gate drops static frames -> INT8 NCNN YOLO detects JCB machines, tractors and humans -> Logic Engine 5 frame sustained confidence rule -> structured JSON alert with 1080p photo proof and AI reasoning -> paho-mqtt publishes on sentinel/+/alerts through local broker 192.168.4.1:1883; hourly hardware health (CPU temperature, battery) on sentinel/+/heartbeat.
+- Android (app): HiveMQ local socket -> domain layer severity/connection rules -> Room offline alert cache + persistent background service (keeps listening screen off or app closed) -> MVVM/StateFlow to Jetpack Compose command center for live feeds, alerts, proof and telemetry.
+- Python companion (algo_main): background service persists threats to SQLite, Kivy control UI, PyJNIus launches native LiveCameraActivity.kt; desktop simulation bypasses MQTT and emits sample telemetry every 10s for UI tests. Local first: phone talks to Pi Wi Fi hotspot, no third party cloud, internet not required on same network. Both repos MIT (April 2026).
 
 ===============================================================================
 5. SITE MAP

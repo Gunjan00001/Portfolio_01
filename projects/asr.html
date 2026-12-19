@@ -26,7 +26,7 @@
   <meta name="twitter:image" content="https://gunjan00001.github.io/assets/og.jpg">
   <meta name="color-scheme" content="dark">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230a0b0d'/%3E%3Cpath d='M6 36C18 36 20 22 30 26S44 44 58 28' fill='none' stroke='%23d4a15f' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="../style.css?v=1.19.2">
+  <link rel="stylesheet" href="../style.css?v=1.20.0">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -98,7 +98,41 @@
     </section>
 
     <section class="proj-sec">
-      <p class="proj-sec-label mono"><b>02</b> Method</p>
+      <p class="proj-sec-label mono"><b>02</b> System design &amp; data flow</p>
+      <div>
+        <h2>How both speech pipelines are wired</h2>
+        <div class="prose">
+          <p>Both approaches take audio in and produce a transcript plus measured word error rate, but they run in different environments. <strong>Approach A</strong> is a local inference pipeline around packed Wav2Vec2 Conformer weights: artifacts are fetched and verified, loaded into a browser facing server, and decoded with CTC. <strong>Approach B</strong> is a GPU research loop around Qwen3 ASR where baselines and evaluation anchors are fixed before any quantisation stage is allowed to advance.</p>
+        </div>
+        <h3 class="approach-h">Approach A · Packed Wav2Vec2 Conformer data flow</h3>
+        <ol class="flow-chain">
+          <li><span>Stage 01</span><strong>Audio input</strong>Microphone capture, uploaded recordings or live browser audio frames passed from an AudioWorklet.</li>
+          <li><span>Stage 02</span><strong>Packed runtime</strong>2 bit or near binary weights are expanded back to FP32 before each linear layer inside the Wav2Vec2 Conformer encoder.</li>
+          <li><span>Stage 03</span><strong>CTC decode</strong>Encoder outputs become token logits; the CTC decoder turns them into text, and an optional word LSTM rescorer can refine output.</li>
+          <li><span>Stage 04</span><strong>Browser surface</strong>The transcription page shows live partials then the final transcript with copy and download; the research streaming demo keeps a bounded stateful context over its WebSocket.</li>
+          <li><span>Stage 05</span><strong>Weights and launcher</strong><code>./start.sh</code> builds the virtual environment, fetches missing packs from Git LFS or the release mirror, checks SHA256SUMS and starts the local server.</li>
+          <li><span>Stage 06</span><strong>Evaluation loop</strong>Test clean WER and ablations over FFN blocks, attention blocks, per channel scaling and decoding choices are logged; winning settings become the six frozen packs.</li>
+        </ol>
+        <h3 class="approach-h">Approach B · Qwen3 ASR stage gated loop</h3>
+        <ol class="flow-chain">
+          <li><span>Stage 01</span><strong>Streaming audio</strong>Audio arrives in 320 ms chunks at a vLLM server on a T4 GPU running Qwen3 ASR 0.6B and 1.7B, with Qwen3 ForcedAligner 0.6B available for alignment.</li>
+          <li><span>Stage 02</span><strong>Locked baselines</strong>Stage 0 reproduces fp16 streaming baselines and freezes anchors at 2.24 WER clean and 4.61 other, with a target of +1.5 absolute.</li>
+          <li><span>Stage 03</span><strong>Stage gate</strong>Stage 0 passed in v0.2.0. No next stage starts until its gate clears with recorded numbers.</li>
+          <li><span>Stage 04</span><strong>Stage 1 training</strong>Linear layers move to BitLinear style layers and quantisation aware training aims at near binary {−1, +1} weights with a ternary fallback.</li>
+          <li><span>Stage 05</span><strong>Artifacts and branches</strong>Training runs, evaluation reports and configs live in artifacts and docs; stage work stays on per stage branches and only gated work reaches main.</li>
+        </ol>
+        <div class="design-map">
+          <div class="design-row"><p class="design-label mono">Inputs</p><p><strong>Audio only:</strong> uploaded recordings and microphone frames for Approach A; 320 ms audio chunks for Approach B. No text prompt or external API is part of either inference path.</p></div>
+          <div class="design-row"><p class="design-label mono">Components</p><p><strong>Approach A:</strong> PyTorch runtime, packed Wav2Vec2 Conformer encoder, CTC decoder, optional word LSTM scorer, local server and browser UI. <strong>Approach B:</strong> vLLM streaming server, Qwen3 ASR models, evaluation harness, BitLinear layers and QAT training scripts.</p></div>
+          <div class="design-row"><p class="design-label mono">Artifacts</p><p><strong>Weights on disk:</strong> six deployable packs (~6.5 GB total) through Git LFS and release mirrors, an optional FP32 reference and an optional ~76 MB word LSTM checkpoint, all checked against SHA256SUMS. Approach B keeps evaluation reports and stage artifacts beside its code.</p></div>
+          <div class="design-row"><p class="design-label mono">Outputs</p><p><strong>User facing:</strong> live partials, final transcript, copy and download. <strong>Research facing:</strong> per setting WER tables, ablation logs and stage gate reports.</p></div>
+          <div class="design-row"><p class="design-label mono">Boundaries</p><p><strong>Honest limits:</strong> packed inference is about 20× slower than FP32 because codes are expanded at run time, so no speedup is claimed. Approach B uses R2T2 only as a published benchmark bar; no R2T2 code or weights are used.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="proj-sec">
+      <p class="proj-sec-label mono"><b>03</b> Method</p>
       <div>
         <h2>How both approaches work</h2>
         <h3 class="approach-h">Approach A · Wav2Vec2 Conformer packed weight packs</h3>
@@ -132,7 +166,7 @@
           </li>
           <li>
             <h3>Stage 1: BitLinear and QAT</h3>
-            <p>Next stage swaps linear layers for BitLinear style layers and trains with quantization aware training so the model adapts to {-1, +1} weights with a ternary fallback. Stage work lands on per stage branches; main only advances when a gate passes.</p>
+            <p>Next stage swaps linear layers for BitLinear style layers and trains with quantization aware training so the model adapts to {−1, +1} weights with a ternary fallback. Stage work lands on per stage branches; main only advances when a gate passes.</p>
           </li>
           <li>
             <h3>Keep the rules visible</h3>
@@ -143,7 +177,7 @@
     </section>
 
     <section class="proj-sec">
-      <p class="proj-sec-label mono"><b>03</b> Stack</p>
+      <p class="proj-sec-label mono"><b>04</b> Stack</p>
       <div>
         <h2>Tools that did the work</h2>
         <ul class="bench-list">
@@ -160,7 +194,7 @@
     </section>
 
     <section class="proj-sec">
-      <p class="proj-sec-label mono"><b>04</b> Results</p>
+      <p class="proj-sec-label mono"><b>05</b> Results</p>
       <div>
         <h2>What came out of it</h2>
         <ul class="facts">
@@ -174,7 +208,7 @@
     </section>
 
     <section class="proj-sec">
-      <p class="proj-sec-label mono"><b>05</b> Reading</p>
+      <p class="proj-sec-label mono"><b>06</b> Reading</p>
       <div>
         <h2>Research both approaches build on</h2>
         <ul class="papers">
@@ -202,6 +236,6 @@
     <span>Local time <b id="clock">00:00:00</b></span>
   </footer>
 
-  <script src="../main.js?v=1.19.2" defer></script>
+  <script src="../main.js?v=1.20.0" defer></script>
 </body>
 </html>

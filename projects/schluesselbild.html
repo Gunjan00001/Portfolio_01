@@ -26,7 +26,7 @@
   <meta name="twitter:image" content="https://gunjan00001.github.io/assets/og.jpg">
   <meta name="color-scheme" content="dark">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230a0b0d'/%3E%3Cpath d='M6 36C18 36 20 22 30 26S44 44 58 28' fill='none' stroke='%23d4a15f' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="../style.css?v=1.19.2">
+  <link rel="stylesheet" href="../style.css?v=1.20.0">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -92,7 +92,33 @@
     </section>
 
     <section class="proj-sec">
-      <p class="proj-sec-label mono"><b>02</b> Method</p>
+      <p class="proj-sec-label mono"><b>02</b> System design &amp; data flow</p>
+      <div>
+        <h2>Encode on one device, reveal on the headset</h2>
+        <div class="prose">
+          <p>Schlüsselbild is an offline two sided flow with no backend. The author side turns a typed secret into an encrypted, segmented QR page; the viewer side points a Quest 3 at that page, collects the ciphertext fragments, decrypts the message on the headset and places the plaintext above the paper in 3D space.</p>
+        </div>
+        <ol class="flow-chain">
+          <li><span>Stage 01</span><strong>Author input</strong>The secret is typed into the in world keypad on the Create screen inside the Unity app.</li>
+          <li><span>Stage 02</span><strong>Encrypt on device</strong>AES 256 GCM authenticates and encrypts the secret inside the app; the plaintext is never written onto the printed page.</li>
+          <li><span>Stage 03</span><strong>Split and export</strong>Ciphertext is split into segmented QR code pages that can be viewed in the app and exported as a PNG for printing or on screen display.</li>
+          <li><span>Stage 04</span><strong>Passthrough capture</strong>On Quest 3 the forward facing passthrough camera watches the page and ZXing decodes every visible QR fragment.</li>
+          <li><span>Stage 05</span><strong>Full set gate</strong>The app waits until the full set of fragments for the page has been collected; a partial scan leaves only unreadable ciphertext.</li>
+          <li><span>Stage 06</span><strong>Decrypt and overlay</strong>AES 256 GCM decrypts on the headset and the Decoded screen draws the plaintext as a spatial panel floating over the physical page.</li>
+        </ol>
+        <div class="design-map">
+          <div class="design-row"><p class="design-label mono">Inputs</p><p><strong>Author side:</strong> plaintext secret from the in world keypad. <strong>Viewer side:</strong> a printed or displayed page of segmented QR ciphertext and live passthrough camera frames from the Quest 3.</p></div>
+          <div class="design-row"><p class="design-label mono">Components</p><p><strong>Unity app:</strong> Home, Create, Scan, Decoded and Settings screens; AES 256 GCM encryption and decryption; segmented QR generator; ZXing decoder; passthrough camera feed; spatial overlay renderer.</p></div>
+          <div class="design-row"><p class="design-label mono">Trust boundary</p><p><strong>All crypto stays on the headset:</strong> encryption, fragment reassembly, authentication, decryption and plaintext display run on the Quest 3. The paper or page carries only ciphertext fragments; no backend or account is part of the flow.</p></div>
+          <div class="design-row"><p class="design-label mono">Gates</p><p><strong>Wrong or incomplete input:</strong> incomplete fragment sets wait for more scans, and GCM authentication refuses ciphertext that does not decrypt cleanly. One QR code alone reveals nothing useful.</p></div>
+          <div class="design-row"><p class="design-label mono">Verification and build</p><p><strong>Test harness:</strong> the Unity EditMode suite runs against the original Python reference Kitsune, with byte compatible results in both directions. The project builds to a Quest 3 APK; scanning and controller clicks on real hardware remain to be confirmed.</p></div>
+          <div class="design-row"><p class="design-label mono">Status and limits</p><p><strong>v0.7.0 feature complete MVP:</strong> a privacy proof of concept you can hold in your hand, not a hardened security product. No production key management, attestation or audit claims are made.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="proj-sec">
+      <p class="proj-sec-label mono"><b>03</b> Method</p>
       <div>
         <h2>How it works</h2>
         <ol class="steps">
@@ -117,7 +143,7 @@
     </section>
 
     <section class="proj-sec">
-      <p class="proj-sec-label mono"><b>03</b> Stack</p>
+      <p class="proj-sec-label mono"><b>04</b> Stack</p>
       <div>
         <h2>Tools that did the work</h2>
         <ul class="bench-list">
@@ -132,7 +158,7 @@
     </section>
 
     <section class="proj-sec">
-      <p class="proj-sec-label mono"><b>04</b> Status</p>
+      <p class="proj-sec-label mono"><b>05</b> Status</p>
       <div>
         <h2>Where it stands today</h2>
         <ul class="facts">
@@ -146,7 +172,7 @@
     </section>
 
     <section class="proj-sec">
-      <p class="proj-sec-label mono"><b>05</b> Reading</p>
+      <p class="proj-sec-label mono"><b>06</b> Reading</p>
       <div>
         <h2>References this builds on</h2>
         <ul class="papers">
@@ -170,6 +196,6 @@
     <span>Local time <b id="clock">00:00:00</b></span>
   </footer>
 
-  <script src="../main.js?v=1.19.2" defer></script>
+  <script src="../main.js?v=1.20.0" defer></script>
 </body>
 </html>

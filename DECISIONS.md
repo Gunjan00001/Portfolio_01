@@ -29,6 +29,28 @@ Running record of what was decided and why. Newest on top. Full history in `logs
 
 * The v1.18.0 footer replacement lost the copyright glyph (showed `c 2026 Gunjan Pal` on all six HTML pages). Fixed with `&copy; 2026 Gunjan Pal`, bumped asset queries and SW cache to `1.18.1`; no other changes.
 
+## 2026-12-19 — v1.20.0: system design & data flow section per project; hero lede speaks to problems not college
+
+* **User request:** every detailed project breakdown should give a full system design and data
+  flow (what happens and how); hero lede should not name the college/student status, rather what
+  problem is solved and how.
+* **Structure:** added `02 System design & data flow` to all four main project pages, shifting
+  Method/Stack/Results/Reading to 03–06. Two reusable patterns (no new files or JS):
+  `ol.flow-chain` stage cards for step-by-step movement and `.design-map` key/value rows for
+  inputs, components, artifacts/trust boundary, outputs, failure gates and status. Both are
+  plain HTML text, responsive (3-column grid desktop, vertical arrow timeline under 760px), and
+  reuse existing tokens/fonts. CSS `.leader`/`.note` restored for project stack lists.
+* **Fact sourcing:** only facts already in each repo README/existing page (model names, ports,
+  topics, gates, metrics, layers, limitations); no new numbers invented. ASR covers both
+  approaches separately; RootsSecure combines edge, MQTT transport, Android and Python tooling.
+* **Hero lede rewrite:** removed JIIT Noida / degree from the hero lede; now problem + method
+  ("take machine learning out of the notebook and onto real hardware..." ending "own the loop
+  from data and evaluation to deployment"). Education stays in About bio / JSON-LD. llms hero
+  line updated to match.
+* **Sync/release:** README, AGENTS rule 13 + verify, ARCHITECTURE template/CSS/cache, FLOW,
+  flow.svg, llms.txt, llms-full.txt, SECURITY, audit Addendum 13, DECISIONS, logs; tag 1.20.0,
+  SW cache `portfolio-1.20.0`, 16 precache entries, `?v=1.20.0`.
+
 ## 2026-12-19 — v1.19.2: add Arduino, ESP32, Simulations to Robotics & Edge AI
 
 * Owner asked to add Arduino, ESP32 and Simulations to the Robotics & Edge AI bench group. Added as plain skill rows; synced JSON-LD knowsAbout, llms.txt, llms-full.txt and README. Release 1.19.2 (SW cache and asset queries bumped).

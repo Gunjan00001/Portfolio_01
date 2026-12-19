@@ -64,7 +64,17 @@ Weekend builds and experiments (short 1 or 2 line summaries on the site, each op
 
 More public projects (15+ in total): https://github.com/Gunjan00001?tab=repositories
 
+## System design and data flow
+
+Every main project page has a System design & data flow section (stage chain + design map):
+- 1 Bit Speech Recognition: A audio -> packed 2 bit Wav2Vec2 Conformer runtime -> CTC decode with optional word LSTM -> browser partials/final transcript -> start.sh weight fetch + local server -> ablation/eval loop. B 320 ms chunks -> vLLM + Qwen3 ASR 0.6B/1.7B baselines -> locked anchors -> gate -> Stage 1 BitLinear + QAT; per stage branches/artifacts; no R2T2 code or weights.
+- Schlüsselbild: typed secret -> AES 256 GCM encrypt on headset -> segmented QR pages -> Quest 3 passthrough + ZXing scans all fragments -> full set gate -> decrypt on device -> spatial overlay; offline, no backend; 111 EditMode tests against Kitsune.
+- 3D Scene Change Detection: two clips -> VGGT 1B poses/depth/point clouds -> shared coordinate frame -> DINOv2 large matching -> Qwen3 VL 32B/8B naming with template (SAM 2 optional) -> change records (type, label, sentence, 3D location) -> viewer + evaluation; SceneDiff 0.0000 and label limits published.
+- RootsSecure: Pi camera -> MOG2 gate -> INT8 NCNN YOLO -> 5 frame rule -> JSON alert + 1080p proof -> local MQTT broker 192.168.4.1:1883 (alerts + heartbeat topics) -> HiveMQ Android socket -> domain/Room/background service -> Compose UI; Python companion SQLite + Kivy + PyJNIus live camera; no cloud, works on local Wi Fi.
+
 ## Hero animation
+
+Hero lede: "I take machine learning out of the notebook and onto real hardware. I compress and evaluate speech models until they run on edge devices, turn two phone clips of a room into a 3D list of what changed, and ship computer vision that survives real compute and memory limits. I own the loop from data and evaluation to deployment."
 
 The home page hero uses two local WebP images: the graded space station cupola backdrop with a bright Earth horizon and warm cockpit lights (assets/space-cupola.webp) and the floating white robot mascot with glowing cyan smile eyes, blue thruster jets and amber ear lights (assets/robot.webp). A soft muted cool blue thruster glow pulses under it. Moving the pointer tilts the robot while the hero name drifts opposite; tapping outside links and buttons makes it hop. Three pill buttons on the landing hero go to Projects (#work), the one-page resume PDF (resume.pdf) and Contact (#contact). The footer shows only a centered Scroll to explore cue. No HUD, ticker, progress bar, scroll-reveal animation or WebGL/shader. Code for the site: https://github.com/Gunjan00001/gunjan00001.github.io
 

@@ -106,9 +106,12 @@ All four main project pages share the same structure and load `../style.css?v=�
 
 1. `.proj-top` — back link to the home page + `P.0x / 04 · tags`.
 2. `.proj-hero` — kicker, `h1.proj-title`, `.proj-lede` ("In plain words: …"), repo + all projects links.
-3. `.proj-sec` blocks (`01 The idea`, `02 Method`, `03 Stack`, `04 Results`, `05 Reading`) — a
-   two-column grid (15rem label column + content), one column ≤820px. Reused components:
-   `.steps` numbered list, `.bench-list` stack rows, `.facts` bullets, `.papers` link list.
+3. `.proj-sec` blocks in order: `01 The idea`, `02 System design & data flow`, `03 Method`,
+   `04 Stack`, `05 Results / status`, `06 Reading` — a two-column grid (15rem label column +
+   content), one column ≤820px. Reused components: `.flow-chain` stage cards (`01 Stage` label,
+   title, what happens and how data moves) and `.design-map` rows (Inputs, Components, Artifacts /
+   Trust boundary, Outputs, Boundaries / Failure gates), `.steps` numbered list, `.bench-list`
+   stack rows (`.leader` dotted leader + `.note` right note), `.facts` bullets, `.papers` links.
 4. `nav.proj-next` — all projects link + next project (loops through the four main projects).
 5. `footer.foot` with clock.
 
@@ -126,7 +129,8 @@ referrer meta as content pages. GitHub Pages serves it automatically for unknown
 
 Order: `@font-face` (self hosted) → `@property --accent` → `:root` tokens → accent channels (reset
 base → tokens → utilities → layer backgrounds → cursor → rail → hero → sections → about →
-work → bench → why → contact → footer/toast → project pages → responsive → reduced motion). Native
+work → bench → why → contact → footer/toast → project pages (including `.flow-chain` and
+`.design-map`) → responsive → reduced motion). Native
 scrollbar is hidden with CSS while scrolling stays functional; selection uses a translucent accent.
 
 * **Tokens:** base `--bg #0a0b0d`, `--bg2 #101319`, `--ink #e9e8e4`, `--muted #8b9199`, `--line
@@ -274,7 +278,7 @@ site scope.
 
 | Setting | Value |
 |---|---|
-| Cache name | `portfolio-1.19.2` (bump with every release) |
+| Cache name | `portfolio-1.20.0` (bump with every release) |
 | Maximum age | `MAX_AGE_MS = 48 * 60 * 60 * 1000` (48 hours) per cached entry |
 | Entry timestamp | response header `x-sw-stored` = epoch ms when stored |
 | Precached shell (16 entries) | `./`, `index.html`, `resume.pdf`, four `projects/*.html`, `style.css?v=…`, `main.js?v=…`, `assets/robot.webp`, `assets/space-cupola.webp`, five `assets/fonts/*.woff2` |
@@ -295,14 +299,14 @@ site scope.
 4. Registration uses `updateViaCache: 'none'` and calls `registration.update()` on each load, so
    a changed `sw.js` is picked up at the next visit.
 
-**Release invalidation:** bumping `CACHE` (e.g. `portfolio-1.19.2` becomes `portfolio-1.20.0`) and the
+**Release invalidation:** bumping `CACHE` (e.g. `portfolio-1.20.0` becomes `portfolio-1.21.0`) and the
 `?v=` precache values together with the page links makes the new worker download fresh files and
 drop old caches on activate, so a deploy appears on the next visit instead of waiting up to 48 h.
 Without a release, every entry still expires and refreshes automatically after 48 hours, and
 GitHub Pages' HTTP cache default (`max-age=600` + ETag) revalidates HTML every 10 minutes.
 
 **Tested locally** (127.0.0.1 is a secure context): worker active in root scope, cache
-`portfolio-1.19.2` with 16 entries, fresh entries kept their timestamps across a reload (cache
+`portfolio-1.20.0` with 16 entries, fresh entries kept their timestamps across a reload (cache
 hit), an entry aged to 49 h was refetched and restamped on the next reload, and project pages
 were controlled by the same root worker.
 
@@ -338,6 +342,9 @@ were controlled by the same root worker.
   under `prefers-reduced-motion: reduce` or coarse pointers. Colour contrast for tokens and
   accents is documented in `COLORS.md`.
 * Content is real text; no text is baked into images; nothing depends on JavaScript to be read.
+* Each main project page carries a System design & data flow section between The idea and Method:
+  `.flow-chain` ordered stages plus `.design-map` rows for inputs, components, artifacts, outputs,
+  boundaries and reported results, all factual to the repo README.
 
 ## 10. Content model
 

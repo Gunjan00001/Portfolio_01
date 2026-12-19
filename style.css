@@ -757,8 +757,11 @@ a, button { touch-action: manipulation; }
   transition: transform .3s var(--ease);
 }
 .bench-list li:hover { transform: translate3d(6px, 0, 0); }
-.skill { flex: none; font-size: 13.5px; color: var(--ink); transition: color .3s ease; }
+.skill { flex: 0 1 auto; min-width: 0; font-size: 13.5px; color: var(--ink); transition: color .3s ease; overflow-wrap: anywhere; }
 .bench-list li:hover .skill { color: var(--c); }
+.leader { flex: 1; min-width: 1.25rem; border-bottom: 1px dotted var(--line2); transform: translateY(-.22em); }
+.note { font-size: 11px; color: var(--muted); text-align: right; letter-spacing: .02em; }
+
 .bench-certs {
   display: flex;
   flex-wrap: wrap;
@@ -785,6 +788,82 @@ a, button { touch-action: manipulation; }
 .bench-list.cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(2rem, 5vw, 4.5rem); }
 @media (max-width: 700px) {
   .bench-list.cols { grid-template-columns: 1fr; }
+}
+
+/* project system design & data flow */
+.flow-chain {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .85rem;
+  margin: .8rem 0 1.55rem;
+  padding: 0;
+  list-style: none;
+}
+.flow-chain li {
+  position: relative;
+  min-width: 0;
+  padding: .8rem .9rem;
+  border: 1px solid var(--line2);
+  border-top: 2px solid color-mix(in srgb, var(--sec-accent) 55%, var(--line2));
+  background: var(--bg2);
+  border-radius: 2px;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.flow-chain li span {
+  display: block;
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--sec-accent);
+  margin-bottom: .3rem;
+}
+.flow-chain li strong {
+  display: block;
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--ink);
+  margin-bottom: .3rem;
+}
+.flow-chain li:not(:last-child)::after {
+  content: "\2192";
+  position: absolute;
+  right: -.82rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1rem;
+  text-align: center;
+  font-size: 12px;
+  color: var(--sec-accent);
+  background: var(--bg);
+  z-index: 1;
+}
+.flow-chain li:nth-child(3n)::after { display: none; }
+.design-map { display: grid; gap: .6rem; margin: 0 0 1.6rem; }
+.design-row {
+  display: grid;
+  grid-template-columns: 8.5rem minmax(0, 1fr);
+  gap: .35rem 1.1rem;
+  padding: .8rem .9rem;
+  border: 1px solid var(--line2);
+  border-left: 2px solid color-mix(in srgb, var(--sec-accent) 65%, var(--line2));
+  background: color-mix(in srgb, var(--bg2) 72%, transparent);
+  border-radius: 2px;
+}
+.design-label { font-size: 9.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--sec-accent); padding-top: .15rem; }
+.design-row p:last-child { font-size: 13px; line-height: 1.65; color: var(--muted); }
+.design-row strong { color: var(--ink); font-weight: 500; }
+.design-row code, .flow-chain code { font-family: var(--mono); font-size: .92em; color: var(--ink); overflow-wrap: anywhere; }
+@media (max-width: 760px) {
+  .flow-chain { grid-template-columns: 1fr; gap: .72rem; }
+  .flow-chain li:not(:last-child) { margin-bottom: .55rem; }
+  .flow-chain li:not(:last-child)::after,
+  .flow-chain li:nth-child(3n):not(:last-child)::after { display: block; content: "\2193"; right: auto; left: 1.15rem; top: auto; bottom: -1.08rem; transform: none; width: auto; padding: 0 .25rem; }
+  .design-row { grid-template-columns: 1fr; gap: .25rem; }
 }
 
 /* ============ WORK: catalogue additions ============ */
@@ -1212,6 +1291,9 @@ a, button { touch-action: manipulation; }
 
 /* Phones: stack bench notes, tighter stats and contact layout */
 @media (max-width: 520px) {
+  .bench-list li { flex-wrap: wrap; gap: .1rem .6rem; }
+  .leader { display: none; }
+  .note { text-align: left; width: 100%; }
   .kicker { gap: .3rem .55rem; font-size: 9.5px; letter-spacing: .12em; }
   .hero-status { letter-spacing: .12em; }
   .hero-cta { gap: .35rem .35rem; }
