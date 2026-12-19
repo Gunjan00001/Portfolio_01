@@ -29,6 +29,10 @@ Running record of what was decided and why. Newest on top. Full history in `logs
 
 * The v1.18.0 footer replacement lost the copyright glyph (showed `c 2026 Gunjan Pal` on all six HTML pages). Fixed with `&copy; 2026 Gunjan Pal`, bumped asset queries and SW cache to `1.18.1`; no other changes.
 
+## 2026-12-19 — v1.19.1: degree abbreviation is ECM
+
+* Owner corrected the short form from ECE to ECM. Stat note reads `B.Tech ECM · 2024 to 2028`; full degree from resume stays "B.Tech in Electronics and Computer Engineering", annotated `(ECM)` in README and llms files. Cache/version bumped to 1.19.1.
+
 ## 2026-12-19 — v1.19.0: remove scroll chrome/ticker/reveal, align single section numbers, trim copy/notes, three hero CTAs, Coursera certs, contact bracket
 
 * **User feedback (20 screenshots + video):** hide scrollbar; remove Delhi/location footer; center

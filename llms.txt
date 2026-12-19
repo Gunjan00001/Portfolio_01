@@ -1,6 +1,6 @@
 # Gunjan
 
-> Third year engineering student (B.Tech in Electronics and Computer Engineering, Jaypee Institute of Information Technology, Noida, 2024 to 2028) working across robotics, machine learning, applied AI and forward deployed engineering. Builds public projects: one bit speech recognition, an XR privacy demo, 3D scene change detection, edge computer vision on Raspberry Pi, and a Rust kernel simulator. Runs a hand written portfolio whose hero is C-01, a raymarched white and black robot that follows the cursor, with studio lighting and a wave on click.
+> Third year engineering student (B.Tech in Electronics and Computer Engineering (ECM), Jaypee Institute of Information Technology, Noida, 2024 to 2028) working across robotics, machine learning, applied AI and forward deployed engineering. Builds public projects: one bit speech recognition, an XR privacy demo, 3D scene change detection, edge computer vision on Raspberry Pi, and a Rust kernel simulator. Runs a hand written portfolio whose hero is C-01, a raymarched white and black robot that follows the cursor, with studio lighting and a wave on click.
 
 Site: https://gunjan00001.github.io/
 Resume: https://gunjan00001.github.io/resume.pdf
@@ -11,7 +11,7 @@ When to use: reach out for early career or product-driven roles in robotics, mac
 ## Profile
 
 - Name: Gunjan Pal (site brand: Gunjan)
-- Education: B.Tech in Electronics and Computer Engineering, Jaypee Institute of Information Technology (JIIT), Noida, India, 2024 to 2028 (third year as of 2026)
+- Education: B.Tech in Electronics and Computer Engineering (ECM), Jaypee Institute of Information Technology (JIIT), Noida, India, 2024 to 2028 (third year as of 2026)
 - Relevant coursework: Machine Learning, Probability and Statistics, Linear Algebra, Computer Vision
 - Focus areas: Robotics, Machine Learning, Computer Vision, Edge AI
 - Experience: student projects only so far, no industry experience yet. All work listed here is open source or academic/personal.
@@ -39,7 +39,7 @@ I'm a third year Electronics and Computer Engineering student at JIIT Noida who 
 
 - Focus areas: 4 (robotics, ML, computer vision, edge AI)
 - Public projects: 15+ (4 main featured with full pages, weekend builds and more open source repos on GitHub)
-- Year of study: 3rd year, B.Tech in Electronics and Computer Engineering, JIIT Noida, 2024 to 2028
+- Year of study: 3rd year, B.Tech in Electronics and Computer Engineering (ECM), JIIT Noida, 2024 to 2028
 
 ## Projects (4 main projects, weekend builds, 15+ public projects on GitHub)
 

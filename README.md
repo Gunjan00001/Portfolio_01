@@ -15,7 +15,7 @@ Contact: **gunjanp520@gmail.com** · **7,500+ connections on LinkedIn** · [Resu
 
 This site is built to be read by people and by machines:
 
-* **Profile snapshot:** Gunjan Pal, third year B.Tech student in Electronics and Computer Engineering at Jaypee Institute of Information Technology, Noida (2024 to 2028). Focus areas robotics, machine learning, computer vision and edge AI. Student projects only so far; no industry experience claimed. Open to product-driven work. **7,500+ LinkedIn connections.** Resume PDF published at `/resume.pdf`. Uses modern AI tools effectively and actually derives value from them, not just demos.
+* **Profile snapshot:** Gunjan Pal, third year B.Tech student in Electronics and Computer Engineering (ECM) at Jaypee Institute of Information Technology, Noida (2024 to 2028). Focus areas robotics, machine learning, computer vision and edge AI. Student projects only so far; no industry experience claimed. Open to product-driven work. **7,500+ LinkedIn connections.** Resume PDF published at `/resume.pdf`. Uses modern AI tools effectively and actually derives value from them, not just demos.
 * **`llms.txt`**: a compact index of the profile, skills and projects for LLM agents (includes the truthful numbers shown on the site: 4 focus areas, 15+ public projects, 3rd year of study).
 * **`llms-full.txt`**: the complete readable text of the whole site (profile, every skill, every project write up, papers) in one file.
 * **JSON-LD structured data** on every page: `Person` + `ProfilePage` + `ItemList` on the home page, `SoftwareSourceCode` on each project page (name, description, code repository, language, keywords, author, sameAs links).

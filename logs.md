@@ -312,3 +312,9 @@ rewrite old entries. Format: `## YYYY-MM-DD HH:MM — <summary>` then Files / Wh
 - **Video fix:** Contact fading/flicker from reveal animations removed by deleting reveal observer/keyframes/classes; all sections visible immediately on load/scroll.
 - **Verified local:** DOM checks (ticker/progress/HUD/hero-location/work-lede/side-note/contact-note/role-note/bench notes all absent; 5 role rows 44px with 23px one-line names; title exact; 3 CTAs; 4 Coursera links + 4 JSON-LD credentials; socials bracket); hidden scrollbar; hero CTA bottom 309 vs rail top 339 at 844x390; 3 pills in one row at 320/375; zero overflow at 320/375/768/1024/1440/1920/844x390; SW cache `portfolio-1.19.0` 16 entries.
 - **Why:** user feedback from 20 annotated screenshots + WhatsApp screen recording; Coursera links supplied by owner.
+
+
+## 2026-12-19 — v1.19.1: degree abbreviation corrected to ECM
+
+- **Files:** `index.html` (stat note `B.Tech ECE` → `B.Tech ECM`, `?v=1.19.1`), `404.html`, `projects/asr.html`, `schluesselbild.html`, `scene-change-3d.html`, `rootssecure.html` (`?v=1.19.1`), `sw.js` (cache `portfolio-1.19.1`, `?v=1.19.1`, 16 entries), `README.md`, `llms.txt`, `llms-full.txt` (full degree annotated `(ECM)`), `docs/ARCHITECTURE.md`, `docs/flow.svg` (v1.19.1, `B.Tech ECM`), `SECURITY.md` (release 1.19.1), `docs/AUDIT-2026-12-18.md` (Addendum 11), `DECISIONS.md`, `logs.md`. Tag `1.19.1`.
+- **Why:** owner said the degree is ECM and asked to check the resume; resume PDF reads B.Tech in Electronics and Computer Engineering, 2024 to 2028, so full name kept and short form corrected to ECM.

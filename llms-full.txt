@@ -11,7 +11,7 @@ This file contains the complete readable content of the portfolio: profile, skil
 ===============================================================================
 
 Name: Gunjan Pal (site brand: Gunjan)
-Education: B.Tech in Electronics and Computer Engineering, Jaypee Institute of Information Technology (JIIT), Noida, India, 2024 to 2028 (third year as of 2026)
+Education: B.Tech in Electronics and Computer Engineering (ECM), Jaypee Institute of Information Technology (JIIT), Noida, India, 2024 to 2028 (third year as of 2026)
 Relevant coursework: Machine Learning, Probability and Statistics, Linear Algebra, Computer Vision
 Focus areas: Robotics · Machine Learning · Computer Vision · Edge AI
 Experience: student projects only so far; no industry experience yet. Everything listed here is open source or academic/personal work.
@@ -46,7 +46,7 @@ My path runs through four lanes: robotics, machine learning, computer vision and
 Numbers shown on the site
 - Focus areas: 4 (robotics, ML, computer vision, edge AI)
 - Public projects: 15+ (4 main featured with full pages, weekend builds and more open source repos on GitHub)
-- Year of study: 3rd year, B.Tech in Electronics and Computer Engineering, JIIT Noida, 2024 to 2028
+- Year of study: 3rd year, B.Tech in Electronics and Computer Engineering (ECM), JIIT Noida, 2024 to 2028
 
 Currently working on (rotating notes on the site)
 - robot control loops and manipulation

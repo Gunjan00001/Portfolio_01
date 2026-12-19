@@ -83,7 +83,7 @@ body[data-accent="ochre"]
 │                             .hero-foot (centered Scroll to explore + line + arrow only)
 ├─ main
 │  ├─ section#about           02 Bench notes: one resume bio paragraph, typewriter line (#nowText),
-│  │                            doodle, stats 04 / 15+ / 03 (B.Tech ECE · 2024 to 2028); no secondary paragraph
+│  │                            doodle, stats 04 / 15+ / 03 (B.Tech ECM · 2024 to 2028); no secondary paragraph
 │  ├─ section#work            03 Things I've built: 4 main .project-cell cards (.project[data-tilt]) +
 │  │                           6 expandable .side-item weekend builds
 │  ├─ section#bench           04 Bench: 4 resume skill groups (skill names only, right notes removed) +
@@ -274,7 +274,7 @@ site scope.
 
 | Setting | Value |
 |---|---|
-| Cache name | `portfolio-1.19.0` (bump with every release) |
+| Cache name | `portfolio-1.19.1` (bump with every release) |
 | Maximum age | `MAX_AGE_MS = 48 * 60 * 60 * 1000` (48 hours) per cached entry |
 | Entry timestamp | response header `x-sw-stored` = epoch ms when stored |
 | Precached shell (16 entries) | `./`, `index.html`, `resume.pdf`, four `projects/*.html`, `style.css?v=…`, `main.js?v=…`, `assets/robot.webp`, `assets/space-cupola.webp`, five `assets/fonts/*.woff2` |
@@ -295,14 +295,14 @@ site scope.
 4. Registration uses `updateViaCache: 'none'` and calls `registration.update()` on each load, so
    a changed `sw.js` is picked up at the next visit.
 
-**Release invalidation:** bumping `CACHE` (e.g. `portfolio-1.19.0` becomes `portfolio-1.20.0`) and the
+**Release invalidation:** bumping `CACHE` (e.g. `portfolio-1.19.1` becomes `portfolio-1.20.0`) and the
 `?v=` precache values together with the page links makes the new worker download fresh files and
 drop old caches on activate, so a deploy appears on the next visit instead of waiting up to 48 h.
 Without a release, every entry still expires and refreshes automatically after 48 hours, and
 GitHub Pages' HTTP cache default (`max-age=600` + ETag) revalidates HTML every 10 minutes.
 
 **Tested locally** (127.0.0.1 is a secure context): worker active in root scope, cache
-`portfolio-1.19.0` with 16 entries, fresh entries kept their timestamps across a reload (cache
+`portfolio-1.19.1` with 16 entries, fresh entries kept their timestamps across a reload (cache
 hit), an entry aged to 49 h was refetched and restamped on the next reload, and project pages
 were controlled by the same root worker.
 
@@ -347,7 +347,7 @@ were controlled by the same root worker.
   Technology, Noida (2024 to 2028), resume skill groups, trimmed human skills, leadership roles,
   achievements and the Resume social link. Zero `<!-- TODO: resume … -->` markers remain; the
   marker convention stays for future changes.
-* Numbers shown: focus areas 04, public projects 15+, year of study 03 (third year B.Tech ECE,
+* Numbers shown: focus areas 04, public projects 15+, year of study 03 (third year B.Tech ECM,
   2024 to 2028), 7,500+ LinkedIn connections. Status wording: `[ open to product-driven work ]`.
 * Project copy must stay traceable to each repo README; papers link to real arXiv/HF/ISO/NIST
   pages.
