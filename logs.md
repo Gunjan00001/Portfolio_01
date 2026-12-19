@@ -378,3 +378,9 @@ rewrite old entries. Format: `## YYYY-MM-DD HH:MM — <summary>` then Files / Wh
 
 - **Files:** `index.html` (P.04 cover SVG: inner wave `M144 90 C 168 56, 224 54, 248 88`, outer wave `M120 98 C 156 28, 236 26, 262 92` anchored on field slopes; check mark `M96 56 L108 68 L132 42`; `?v=1.20.7`), `404.html`, `projects/asr.html`, `schluesselbild.html`, `scene-change-3d.html`, `rootssecure.html` (`?v=1.20.7`), `sw.js` (cache `portfolio-1.20.7`, `?v=1.20.7`), `docs/ARCHITECTURE.md`, `docs/flow.svg` (v1.20.7), `SECURITY.md` (release 1.20.7), `docs/AUDIT-2026-12-18.md` (Addendum 20), `DECISIONS.md`, `logs.md`. Tag `1.20.7`.
 - **Why:** owner said the two waves should go outward from the field/property itself, not empty space.
+
+
+## 2026-12-19 — v1.20.8: fix P.04 waves to radiate from camera circle node
+
+- **Files:** `index.html` (P.04 cover arcs now centered on circle (286,88): inner `M310 84 A 24 24 0 0 0 282 64`, outer `M325 81 A 40 40 0 0 0 279 49`; `?v=1.20.8`), `404.html`, `projects/asr.html`, `schluesselbild.html`, `scene-change-3d.html`, `rootssecure.html` (`?v=1.20.8`), `sw.js` (cache `portfolio-1.20.8`, `?v=1.20.8`), `docs/ARCHITECTURE.md`, `docs/flow.svg` (v1.20.8), `SECURITY.md` (release 1.20.8), `docs/AUDIT-2026-12-18.md` (Addendum 21), `DECISIONS.md`, `logs.md`. Tag `1.20.8`.
+- **Why:** owner said the Wi-Fi half circles should go outward from the circle inside the property; previous boundary arcs were wrong.
