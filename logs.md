@@ -372,3 +372,9 @@ rewrite old entries. Format: `## YYYY-MM-DD HH:MM — <summary>` then Files / Wh
 
 - **Files:** `index.html` (project card title + ItemList name `RootsSecure`; `?v=1.20.6`), `projects/rootssecure.html` (title/OG/Twitter/LD name/h1 `RootsSecure`, keywords NRI plot owners; `?v=1.20.6`), `projects/scene-change-3d.html` (next link `Next: RootsSecure →`; `?v=1.20.6`), `projects/asr.html`, `schluesselbild.html`, `404.html` (`?v=1.20.6`), `sw.js` (`portfolio-1.20.6`, `?v=1.20.6`), `README.md`, `llms.txt`, `llms-full.txt`, `docs/ARCHITECTURE.md`, `docs/flow.svg` (v1.20.6), `SECURITY.md` (release 1.20.6), `docs/AUDIT-2026-12-18.md` (Addendum 19), `DECISIONS.md`, `logs.md`. Tag `1.20.6`.
 - **Why:** owner asked to remove the bracket text from the RootsSecure title.
+
+
+## 2026-12-19 — v1.20.7: fix P.04 RootsSecure cover waves to radiate from property
+
+- **Files:** `index.html` (P.04 cover SVG: inner wave `M144 90 C 168 56, 224 54, 248 88`, outer wave `M120 98 C 156 28, 236 26, 262 92` anchored on field slopes; check mark `M96 56 L108 68 L132 42`; `?v=1.20.7`), `404.html`, `projects/asr.html`, `schluesselbild.html`, `scene-change-3d.html`, `rootssecure.html` (`?v=1.20.7`), `sw.js` (cache `portfolio-1.20.7`, `?v=1.20.7`), `docs/ARCHITECTURE.md`, `docs/flow.svg` (v1.20.7), `SECURITY.md` (release 1.20.7), `docs/AUDIT-2026-12-18.md` (Addendum 20), `DECISIONS.md`, `logs.md`. Tag `1.20.7`.
+- **Why:** owner said the two waves should go outward from the field/property itself, not empty space.

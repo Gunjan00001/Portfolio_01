@@ -29,6 +29,10 @@ Running record of what was decided and why. Newest on top. Full history in `logs
 
 * The v1.18.0 footer replacement lost the copyright glyph (showed `c 2026 Gunjan Pal` on all six HTML pages). Fixed with `&copy; 2026 Gunjan Pal`, bumped asset queries and SW cache to `1.18.1`; no other changes.
 
+## 2026-12-19 — v1.20.7: emit RootsSecure signal waves from the property
+
+* Owner pointed out the two network waves floated out of empty space right of the field. Redrew both arcs anchored to the field polygon left/right slopes, bulging upward over the property; check mark nudged left so nothing collides. Versions/cache 1.20.7.
+
 ## 2026-12-19 — v1.20.6: remove "(NRI Plot Sentinel)" from RootsSecure title
 
 * Owner marked the bracket subtitle for removal. All visible title surfaces, metadata, JSON-LD, next link, README, llms and docs now say RootsSecure. Release 1.20.6 bumps cache/query strings.
