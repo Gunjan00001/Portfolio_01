@@ -73,7 +73,7 @@ Data and Experimentation
 - Dataset Processing, Data Validation, Data Quality Checks, Dataset Caching, Experiment Tracking, Reproducible Experiments, Evaluation Metrics, Failure Analysis, Structured Logging, QA/QC
 
 Robotics and Edge AI
-- Autonomous Systems, Drone Systems, Spatial Computing, Edge AI, Raspberry Pi, Arduino, ESP32, Simulations, Real-Time Inference, Hardware-Constrained Deployment
+- Autonomous Systems, Drone Systems (LinkedIn post: https://lnkd.in/p/gBiynNsE), Spatial Computing, Edge AI, Raspberry Pi, Arduino, ESP32, Simulations, Real-Time Inference, Hardware-Constrained Deployment
 
 Tools and Platforms
 - Git, Linux, NCNN

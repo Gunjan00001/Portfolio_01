@@ -334,3 +334,9 @@ rewrite old entries. Format: `## YYYY-MM-DD HH:MM — <summary>` then Files / Wh
 - **Verified:** all 4 pages list six sections 01..06, flow chain + design map counts present, desktop 3-col card grid + mobile vertical down-arrow timeline, no overflow 320/375/768/1024/1440, project Stack `.leader`/`.note` visible, index bench has no notes, JSON-LD valid, docs/llms synced, SW cache 16 entries.
 
 - **Overflow fix:** `.skill` now shrinks/wraps (`flex: 0 1 auto; min-width: 0; overflow-wrap: anywhere`), so long project Stack rows fit at 320px on all pages.
+
+
+## 2026-12-19 — v1.20.1: Drone systems links to LinkedIn post
+
+- **Files:** `index.html` (Drone systems skill -> anchor https://lnkd.in/p/gBiynNsE, new tab noopener noreferrer, arrow; `?v=1.20.1`), `style.css` (`.skill-link` dotted underline + accent hover), `404.html`, `projects/asr.html`, `schluesselbild.html`, `scene-change-3d.html`, `rootssecure.html` (`?v=1.20.1`), `sw.js` (cache `portfolio-1.20.1`, `?v=1.20.1`, 16 entries), `README.md`, `SECURITY.md` (release 1.20.1, 52 links), `llms.txt`, `llms-full.txt`, `docs/ARCHITECTURE.md`, `docs/flow.svg` (v1.20.1), `docs/AUDIT-2026-12-18.md` (Addendum 14), `DECISIONS.md`, `logs.md`. Tag `1.20.1`.
+- **Why:** owner asked to add the LinkedIn link after Drone systems.
