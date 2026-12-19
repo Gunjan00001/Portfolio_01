@@ -21,6 +21,10 @@ Running record of what was decided and why. Newest on top. Full history in `logs
 * **Parallel execution:** delegated share-card creation, 404 page creation and repo rename/Pages
   activation to separate subagents while the core reveal/resume/meta/URL changes were applied.
 
+## 2026-12-19 — v1.18.2: correction (docs only)
+
+* The footer was never corrupted: byte inspection shows proper UTF-8 `©` on all six pages; Windows console encoding had shown `c`. v1.18.1 stands as a harmless version bump; docs corrected. Tag `1.18.2`.
+
 ## 2026-12-19 — v1.18.1: footer copyright entity fix
 
 * The v1.18.0 footer replacement lost the copyright glyph (showed `c 2026 Gunjan Pal` on all six HTML pages). Fixed with `&copy; 2026 Gunjan Pal`, bumped asset queries and SW cache to `1.18.1`; no other changes.

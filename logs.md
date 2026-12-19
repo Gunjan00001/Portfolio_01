@@ -297,3 +297,8 @@ rewrite old entries. Format: `## YYYY-MM-DD HH:MM — <summary>` then Files / Wh
 
 - **Files:** `index.html`, `404.html`, `projects/asr.html`, `projects/schluesselbild.html`, `projects/scene-change-3d.html`, `projects/rootssecure.html` (footer `c 2026 Gunjan Pal` → `&copy; 2026 Gunjan Pal`; `?v=1.18.1`), `sw.js` (cache `portfolio-1.18.1`, precache queries `?v=1.18.1`), `docs/flow.svg` (v1.18.1), `SECURITY.md` (release 1.18.1), `docs/ARCHITECTURE.md` (cache values), `docs/AUDIT-2026-12-18.md` (Addendum 9), `DECISIONS.md`, `logs.md`. Tag `1.18.1`.
 - **Verified:** `&copy; 2026 Gunjan Pal` on all six pages; syntax checks pass; no layout/content change.
+
+
+## 2026-12-19 — v1.18.2: correction note for v1.18.1 footer check (docs only)
+
+- **Correction:** byte inspection confirmed the footer on all six HTML pages already contained the proper UTF-8 copyright symbol (`\xc2\xa9`); the Windows console rendered it as `c` and triggered a false alarm. `v1.18.1` is a harmless version bump; the footer displays `© 2026 Gunjan Pal` correctly. No site code changed since 1.18.1. Files: `logs.md`, `docs/AUDIT-2026-12-18.md`, `DECISIONS.md`. Tag `1.18.2` (docs only).
