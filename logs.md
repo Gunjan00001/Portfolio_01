@@ -291,3 +291,9 @@ rewrite old entries. Format: `## YYYY-MM-DD HH:MM — <summary>` then Files / Wh
 - **Hero/UI:** reference-style pill buttons (filled cream primary with play SVG, outlined ghost with arrow SVG), divider kicker, oversized serif name kept, graded cupola with prominent Earth horizon and warm cabin lights, thruster robot cutout over cupola with soft `--thruster` glow + pulse, clean footer scroll cue + Delhi coordinates, HUD/tilt hints removed. Short landscape CTA bottom 309 vs nav top 339; phone pills fit one row; overflow clean at 320 / 375 / 768 / 1024 / 1440 / 1920 / 844x390.
 - **Verified local:** 0 TODO markers; 4 social links (GitHub, LinkedIn, Resume, X) all target blank + noopener noreferrer; SW cache `portfolio-1.18.0` 16 entries incl `/resume.pdf`; 5 content pages valid JSON-LD; titles/author Gunjan Pal; 404 styled; 47 new-tab links; `node --check main.js`/`sw.js` pass.
 - **Parallel agents:** one subagent graded `assets/space-cupola.webp` and regenerated `assets/og.jpg`; one cut out the thruster robot `assets/robot.webp` preserving blue jets and regenerated `assets/og.jpg`; one synced `llms.txt` + `llms-full.txt` with resume facts. Hero UI, resume application and all other docs edited locally.
+
+
+## 2026-12-19 — v1.18.1: fix corrupted footer copyright symbol
+
+- **Files:** `index.html`, `404.html`, `projects/asr.html`, `projects/schluesselbild.html`, `projects/scene-change-3d.html`, `projects/rootssecure.html` (footer `c 2026 Gunjan Pal` → `&copy; 2026 Gunjan Pal`; `?v=1.18.1`), `sw.js` (cache `portfolio-1.18.1`, precache queries `?v=1.18.1`), `docs/flow.svg` (v1.18.1), `SECURITY.md` (release 1.18.1), `docs/ARCHITECTURE.md` (cache values), `docs/AUDIT-2026-12-18.md` (Addendum 9), `DECISIONS.md`, `logs.md`. Tag `1.18.1`.
+- **Verified:** `&copy; 2026 Gunjan Pal` on all six pages; syntax checks pass; no layout/content change.

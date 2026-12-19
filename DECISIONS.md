@@ -21,6 +21,10 @@ Running record of what was decided and why. Newest on top. Full history in `logs
 * **Parallel execution:** delegated share-card creation, 404 page creation and repo rename/Pages
   activation to separate subagents while the core reveal/resume/meta/URL changes were applied.
 
+## 2026-12-19 — v1.18.1: footer copyright entity fix
+
+* The v1.18.0 footer replacement lost the copyright glyph (showed `c 2026 Gunjan Pal` on all six HTML pages). Fixed with `&copy; 2026 Gunjan Pal`, bumped asset queries and SW cache to `1.18.1`; no other changes.
+
 ## 2026-12-19 — v1.18.0: resume uploaded and synced, thruster robot over graded cupola, reference-style hero UI
 
 * **Resume:** the owner supplied `D:\Docs\Resume\Waken_Robotics\Gunjan Pal.pdf` (and LaTeX

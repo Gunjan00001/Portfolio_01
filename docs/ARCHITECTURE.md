@@ -280,7 +280,7 @@ site scope.
 
 | Setting | Value |
 |---|---|
-| Cache name | `portfolio-1.18.0` (bump with every release) |
+| Cache name | `portfolio-1.18.1` (bump with every release) |
 | Maximum age | `MAX_AGE_MS = 48 * 60 * 60 * 1000` (48 hours) per cached entry |
 | Entry timestamp | response header `x-sw-stored` = epoch ms when stored |
 | Precached shell (16 entries) | `./`, `index.html`, `resume.pdf`, four `projects/*.html`, `style.css?v=…`, `main.js?v=…`, `assets/robot.webp`, `assets/space-cupola.webp`, five `assets/fonts/*.woff2` |
@@ -301,14 +301,14 @@ site scope.
 4. Registration uses `updateViaCache: 'none'` and calls `registration.update()` on each load, so
    a changed `sw.js` is picked up at the next visit.
 
-**Release invalidation:** bumping `CACHE` (e.g. `portfolio-1.18.0` becomes `portfolio-1.19.0`) and the
+**Release invalidation:** bumping `CACHE` (e.g. `portfolio-1.18.1` becomes `portfolio-1.19.0`) and the
 `?v=` precache values together with the page links makes the new worker download fresh files and
 drop old caches on activate, so a deploy appears on the next visit instead of waiting up to 48 h.
 Without a release, every entry still expires and refreshes automatically after 48 hours, and
 GitHub Pages' HTTP cache default (`max-age=600` + ETag) revalidates HTML every 10 minutes.
 
 **Tested locally** (127.0.0.1 is a secure context): worker active in root scope, cache
-`portfolio-1.18.0` with 16 entries, fresh entries kept their timestamps across a reload (cache
+`portfolio-1.18.1` with 16 entries, fresh entries kept their timestamps across a reload (cache
 hit), an entry aged to 49 h was refetched and restamped on the next reload, and project pages
 were controlled by the same root worker.
 
