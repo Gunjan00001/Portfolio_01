@@ -16,7 +16,7 @@ Related docs: [`FLOW.md`](FLOW.md) (flow diagram) · [`../README.md`](../README.
 | Zero dependencies | No framework, bundler, npm or third party runtime request. Fonts are self hosted. |
 | Raw browser APIs | Hand written CSS, vanilla JS through one `requestAnimationFrame` scheduler, local WebP hero robot and backdrop driven by CSS transforms. |
 | Sharp and light | Native resolution local WebP hero images, compositor only CSS transform animations, one rAF task that sleeps when pointers settle. |
-| Honest content | Third year student facts only, no invented experience; `<!-- TODO: resume -->` marks anything awaiting the resume. |
+| Honest content | Facts trace to the owner supplied resume (`resume.pdf`) and repo READMEs; no invented experience; resume PDF published at owner request. |
 | Readable by people and agents | Real HTML text, JSON-LD on every page, `llms.txt` / `llms-full.txt`, open `robots.txt`, `sitemap.xml`. |
 | Logged | Every edit appends an entry to `logs.md`; versions are tagged `major.minor.bugs`. |
 | Cached with a limit | A same-origin service worker serves the shell cache-first for at most 48 hours per entry, then refreshes from the network. |
@@ -33,12 +33,13 @@ Related docs: [`FLOW.md`](FLOW.md) (flow diagram) · [`../README.md`](../README.
 │  ├─ scene-change-3d.html     P.03 3D Scene Change Detection
 │  └─ rootssecure.html         P.04 RootsSecure (NRI Plot Sentinel)
 ├─ style.css                  tokens, layout, CSS animations, @font-face, project page styles
-├─ main.js                    rAF scheduler, hero robot tilt + tap hop, all interactions, cache registration
+├─ main.js                    rAF scheduler, hero robot tilt + thruster glow + tap hop, all interactions, cache registration
+├─ resume.pdf                 public resume PDF (185 KB, precached, linked from contact socials)
 ├─ sw.js                      service worker: cache-first shell + assets, 48 h TTL, auto-refresh
 ├─ assets/
-│  ├─ robot.webp              hero robot cutout (transparent WebP, 951x899)
-│  ├─ space-cupola.webp       hero backdrop (space station cupola over Earth)
-│  ├─ og.jpg                  Open Graph / Twitter share card (1200x630 JPEG)
+│  ├─ robot.webp              hero robot cutout with thruster jets (transparent WebP, 908x903)
+│  ├─ space-cupola.webp       graded hero backdrop (cupola, bright Earth horizon, warm lights)
+│  ├─ og.jpg                  Open Graph / Twitter share card (1200x630 JPEG, graded cupola + thruster robot)
 │  └─ fonts/                  5 woff2 latin subsets (Fraunces, IBM Plex Mono)
 ├─ docs/
 │  ├─ ARCHITECTURE.md         this file
@@ -77,18 +78,23 @@ body[data-accent="ochre"]
 ├─ .progress                  fixed 2px scroll progress hairline (scaleX)
 ├─ .cursor                    custom cursor dot + ring (fine pointers only)
 ├─ nav.rail                   6 links: top, about, work, bench, why, contact (side rail → bottom pill ≤900px)
-├─ header.hero#top            .hero-bot > img.hero-bot-img (robot webp), .hero-inner (kicker + status,
-│                             split h1, scrambled roles, lede, CTAs, .hero-spin hint), .hero-foot
-│                             (scroll cue, HUD, tilt hint)
+├─ header.hero#top            .hero-bot (.hero-bot-glow + img.hero-bot-img thruster robot webp),
+│                             .hero-inner (kicker + divider + status, split h1 with data-full="Gunjan Pal",
+│                             scrambled roles, lede, pill CTAs with inline SVG icons), .hero-foot
+│                             (scroll cue + animated line + arrow, location right)
 ├─ .ticker-wrap > .ticker     two identical groups, CSS marquee, skews on scroll velocity
 ├─ main
-│  ├─ section#about           02 Bench notes: bio, typewriter line (#nowText), doodle, stats 04 / 15+ / 03
+│  ├─ section#about           02 Bench notes: resume synced bio, typewriter line (#nowText), doodle,
+│  │                            stats 04 / 15+ / 03 (B.Tech ECE · 2024 to 2028)
 │  ├─ section#work            03 Things I've built: 4 main .project-cell cards (.project[data-tilt]) +
 │  │                           6 expandable .side-item weekend builds
-│  ├─ section#bench           04 Bench: 4 skill groups + full width .bench-soft Human skills (13 rows)
+│  ├─ section#bench           04 Bench: 4 resume skill groups (Robotics & Edge AI, Machine Learning,
+│  │                            Computer Vision & Spatial AI, Data & Tools) + .bench-soft Human skills (6 rows)
 │  ├─ section#why             05 Why you should hire me: lede, 4 .why-card, .why-roles leadership strip
-│  └─ section#contact         06 Contact: heading, magnetic copy button (#copyEmail), mailto, socials,
-│                             7,500+ LinkedIn inline note
+│  │                            (Technical Head CICR, Management Head Dronotics Drone Club, Coordinator JYC)
+│  │                            + .why-roles achievements strip (Droidrun Devsprint 2026, Sky Maneuver)
+│  └─ section#contact         06 Contact: heading, magnetic copy button (#copyEmail), mailto, socials
+│                              (GitHub, LinkedIn, Resume PDF, X), 7,500+ LinkedIn inline note
 ├─ footer.foot                copyright, status text, live local clock (#clock)
 ├─ .toast                     aria-live status for copy feedback
 └─ script[src="main.js?v=…" defer]
@@ -132,16 +138,21 @@ work → bench → why → contact → footer/toast → project pages → respon
 * **Accent morph:** each section has `data-accent="ochre|sage|heather|clay"` → `--sec-accent`.
   JS mirrors the visible section onto `body[data-accent]` → `--accent`, animated because
   `--accent` is registered with `@property` (`syntax: '<color>'`, `inherits: true`).
-* **Hero backdrop:** `.hero` paints `assets/space-cupola.webp` (cover, centre, bottom in portrait)
-  and `.hero::before` adds the readability scrim (dark horizontal gradient + light vertical
-  fade). `.hero-bot` holds the transparent `assets/robot.webp` cutout at z-index 1; content sits
-  at z-index 2. Layers: rail 20, toast 90, cursor 80, progress 70, hero bot 1, hero inner 2.
+* **Hero backdrop:** `.hero` paints the graded `assets/space-cupola.webp` (cover, centre 44%,
+  bottom in portrait) and `.hero::before` adds the lighter readability scrim (dark left to clear
+  right + vertical vignette + soft left radial shade). `.hero-bot` holds `.hero-bot-glow` (soft
+  `--thruster` radial glow, blur 18px, opacity + transform pulse) and the transparent
+  `assets/robot.webp` thruster cutout at z-index 1; content sits at z-index 2. Hero CTA buttons
+  are pills: filled ink primary with play SVG and outlined ghost with arrow SVG. `.hero-foot` is
+  scroll cue + line + arrow left and `Delhi, India · 28.61° N, 77.21° E` right (hidden in portrait /
+  short landscape). Layers: rail 20, toast 90, cursor 80, progress 70, hero bot 1, hero inner 2.
 * **Reveals are visible by default:** `.reveal` has no hidden base state; JS adds `.in` once on
   intersection and `.reveal.in` plays the `reveal-in` keyframes (opacity + translateY only). This
   keeps every section readable without JS or scroll events (full-page screenshot agents, crawlers).
 * **Only transform and opacity animate** in CSS: ticker marquee, letter rise, caret blink, ping
-  rings removed, cover scanner band, reveal-in keyframes, hero name parallax vars, accent/colour
-  transitions on hover. `will-change` only on the few long lived layers.
+  rings removed, cover scanner band, reveal-in keyframes, hero name parallax vars, `bot-float`,
+  `thruster-pulse` (opacity + transform), `bot-hop`, accent/colour transitions on hover.
+  `will-change` only on the few long lived layers.
 * **Responsive contract:**
   | Range | Behaviour |
   |---|---|
@@ -149,13 +160,14 @@ work → bench → why → contact → footer/toast → project pages → respon
   | 1025–1699 | desktop layout; hero fills viewport (100svh); left rail; robot on the right |
   | portrait ≤1024px | rail becomes bottom pill; hero `min-height: 0`, content starts at 2.3rem; grids collapse to one column; background anchors bottom; robot sits in a reserved band (`padding-bottom: clamp(11rem, 26vw, 14.5rem)`) |
   | ≤640px portrait | hero reserves a 13.75rem band for the robot under the buttons, robot width 11.5rem (`.hero-spin` hint shown) |
-  | ≤600px height landscape | compressed hero paddings, name sized by `min(15vw, 23vh)`, narrow copy column, robot shrinks on the right, foot hidden |
+  | ≤600px height landscape | tighter hero paddings, name sized by `min(14vw, 21vh)`, narrow copy column, compact pill buttons so CTA clears the bottom rail, robot shrinks on the right, foot hidden |
   | ≤520 / ≤360px | stacked bench notes, tighter paddings, smaller hero name |
   | `(hover: none)` or ≤640px | project spec sheet becomes a static block inside the cover, hover-only effects disabled |
   | `(pointer: coarse)` | larger tap targets |
   | `prefers-reduced-motion: reduce` | all CSS animation/transition durations ≈ 0; reveals visible; cursor hidden; cover scanner hidden; progress hidden |
-* **Hero art swap:** replace `assets/robot.webp` and/or `assets/space-cupola.webp` (or change the
-  `url(...)` in `.hero`) and keep the `.hero::before` scrim dark enough for copy contrast.
+* **Hero art swap:** replace `assets/robot.webp` (keeping width/height/`aspect-ratio` in sync) and/or
+  `assets/space-cupola.webp` and keep the `.hero::before` scrim dark enough for copy contrast.
+  `--thruster` is the single hero-only cool glow token in `:root` and `COLORS.md`.
 
 ## 5. JavaScript architecture (`main.js`)
 
@@ -183,7 +195,7 @@ function frame(now) {
 
 | Task | Reports busy while | Notes |
 |---|---|---|
-| Hero bot tilt | pointer targets still easing | CSS `--rx/--ry/--tx/--ty` and name `--hx/--hy`; returns false when settled |
+| Hero bot tilt | pointer targets still easing | CSS `--rx/--ry/--tx/--ty` and name `--hx/--hy`; returns false when settled (no HUD task) |
 | Cursor | dot / ring / scale still catching up | desktop fine pointers only |
 | Tilt | any project card easing to target rotation | targets set in pointer events, smoothing here |
 | Magnet | copy email button easing to offset | clamped ±14 / ±10 px |
@@ -219,21 +231,24 @@ function frame(now) {
 
 ### 6.1 Assets and layers
 
-* `assets/space-cupola.webp` (1672x941, ~138 KB) is painted by `.hero` (`background-size: cover`,
-  `background-position: center center`, bottom in portrait) and darkened by the `.hero::before`
-  scrim gradients (horizontal .96 left → .58 mid → .16 right plus a light vertical vignette).
-* `assets/robot.webp` (951x899 transparent WebP cutout, ~100 KB) is rendered by
-  `.hero-bot > img.hero-bot-img`, absolutely positioned at z-index 1 on the right on desktop, in
-  a reserved band under the buttons in portrait, and small on the right in short landscape. No
-  canvas, no WebGL, no shader.
+* `assets/space-cupola.webp` (1672x941, ~144 KB, graded) is painted by `.hero`
+  (`background-size: cover`, `background-position: center 44%`, bottom in portrait) and darkened
+  by the lighter `.hero::before` scrim gradients (.93 left → .82/.46 mid → .08/.05 right plus a
+  light vertical vignette and soft left radial shade).
+* `assets/robot.webp` (908x903 transparent WebP cutout with blue thruster jets, ~105 KB) is
+  rendered by `.hero-bot > img.hero-bot-img`, absolutely positioned at z-index 1 on the right on
+  desktop, in a reserved band under the buttons in portrait, and small on the right in short
+  landscape. `.hero-bot-glow` behind it draws a soft `--thruster` radial glow (blur 18px, pulse
+  opacity .55 to .9 and scale .94 to 1.05). No canvas, no WebGL, no shader, no HUD.
 
 ### 6.2 Motion and interaction
 
 * Base transform on `.hero-bot`: `translate3d(0, -50%, 0) perspective(1100px) rotateX(var(--rx, 0deg))
   rotateY(var(--ry, 0deg)) translate3d(var(--tx), var(--ty), 0)`, origin `50% 55%`.
-* Idle float: `.hero-bot-img` runs the `bot-float` CSS animation (translateY 0 → -10px and rotate
-  -1deg → 1.2deg, 5.5s ease-in-out infinite). An IntersectionObserver toggles `.is-paused` on the
-  bot when the hero leaves the viewport, which sets `animation-play-state: paused`.
+* Idle float: `.hero-bot-img` runs `bot-float` (translateY 0 → -14px, rotate -1.1deg → 1.2deg,
+  5.8s) and `.hero-bot-glow` runs `thruster-pulse` (opacity .55 → .9, scale .94 → 1.05, 3.2s).
+  An IntersectionObserver toggles `.is-paused` on the bot when the hero leaves the viewport,
+  which sets `animation-play-state: paused` on both.
 * `initHeroBot()` in `main.js` runs one rAF task while targets are catching up. `pointermove` sets
   `nx/ny` from the hero rect (clamped -1..1); target tilt is `rx = ny * 6`, `ry = -nx * 11`
   degrees, `tx = nx * 12`, `ty = ny * 9` px, and the hero name drifts opposite (`hx = -nx * 14`,
@@ -243,15 +258,14 @@ function frame(now) {
   stays under 6px, pointerup adds `.is-happy` to the hero for 900ms, which plays `bot-hop` (CSS
   transform keyframes only). Links and buttons keep native clicks. Touch tap resets tilt targets;
   vertical scrolling stays native (`touch-action: pan-y`).
-* HUD `#heroHud` shows `OPTICS · TILT X ±NN° · Y ±NN°` from the smoothed values, written only
-  when the string changes.
-* Reduced motion: `initHeroBot()` returns after writing the neutral HUD and CSS sets
-  `.hero-bot-img { animation: none !important; }`, so the image sits still.
+* No HUD exists anymore; `initHeroBot` only updates CSS custom properties and the hop class.
+* Reduced motion: `initHeroBot()` returns immediately and CSS sets `.hero-bot-img` and
+  `.hero-bot-glow` animations to `none`, so the image sits still with a steady soft glow.
 
 ### 6.3 Tuning and swap
 
-* Tilt and translate amplitudes live in `initHeroBot()`; float and hop duration/easing live in
-  `style.css` (`bot-float`, `bot-hop`).
+* Tilt and translate amplitudes live in `initHeroBot()`; float, thruster pulse and hop duration/
+  easing live in `style.css` (`bot-float`, `thruster-pulse`, `bot-hop`).
 * To change art, replace `assets/robot.webp` or `assets/space-cupola.webp`, keep the scrim dark
   enough for copy contrast, and log the asset change.
 * The old WebGL signed distance field robot (GLSL shader, raymarch, orbit, 360 degree spin, DPR
@@ -266,12 +280,12 @@ site scope.
 
 | Setting | Value |
 |---|---|
-| Cache name | `portfolio-1.17.0` (bump with every release) |
+| Cache name | `portfolio-1.18.0` (bump with every release) |
 | Maximum age | `MAX_AGE_MS = 48 * 60 * 60 * 1000` (48 hours) per cached entry |
 | Entry timestamp | response header `x-sw-stored` = epoch ms when stored |
-| Precached shell (15 entries) | `./`, `index.html`, four `projects/*.html`, `style.css?v=…`, `main.js?v=…`, `assets/robot.webp`, `assets/space-cupola.webp`, five `assets/fonts/*.woff2` |
+| Precached shell (16 entries) | `./`, `index.html`, `resume.pdf`, four `projects/*.html`, `style.css?v=…`, `main.js?v=…`, `assets/robot.webp`, `assets/space-cupola.webp`, five `assets/fonts/*.woff2` |
 | Handled requests | same-origin GET navigations + static assets (`.css .js .svg .woff2 .png .jpg .webp .ico`); cross-origin and `sw.js` itself are never intercepted |
-| CSP | `worker-src 'self'` added alongside `script-src 'self'` on all five pages |
+| CSP | `worker-src 'self'` added alongside `script-src 'self'` on all six HTML pages |
 
 **Lifecycle**
 1. `install`: fetch each precache URL with `cache: 'reload'`, stamp `x-sw-stored`, store, then
@@ -287,14 +301,14 @@ site scope.
 4. Registration uses `updateViaCache: 'none'` and calls `registration.update()` on each load, so
    a changed `sw.js` is picked up at the next visit.
 
-**Release invalidation:** bumping `CACHE` (e.g. `portfolio-1.17.0` becomes `portfolio-1.18.0`) and the
+**Release invalidation:** bumping `CACHE` (e.g. `portfolio-1.18.0` becomes `portfolio-1.19.0`) and the
 `?v=` precache values together with the page links makes the new worker download fresh files and
 drop old caches on activate, so a deploy appears on the next visit instead of waiting up to 48 h.
 Without a release, every entry still expires and refreshes automatically after 48 hours, and
 GitHub Pages' HTTP cache default (`max-age=600` + ETag) revalidates HTML every 10 minutes.
 
 **Tested locally** (127.0.0.1 is a secure context): worker active in root scope, cache
-`portfolio-1.17.0` with 15 entries, fresh entries kept their timestamps across a reload (cache
+`portfolio-1.18.0` with 16 entries, fresh entries kept their timestamps across a reload (cache
 hit), an entry aged to 49 h was refetched and restamped on the next reload, and project pages
 were controlled by the same root worker.
 
@@ -311,7 +325,7 @@ were controlled by the same root worker.
 | `initCursor` | `.cursor`, `.cursor-dot`, `.cursor-ring` | fine pointers only; dot chase 42, ring 15, scale 1 → 1.7 on links/buttons/cards |
 | `initTilt` | `[data-tilt]` | per-card pointer targets `±6/7°`, rAF easing 11, rect cached on enter |
 | `initMagnet` | `#copyEmail` | offset toward pointer (0.22x/0.35y clamped ±14/±10), easing 12 |
-| `initHeroBot` | `#heroBot`, `#heroHud`, `.hero` | pointer tilt + name parallax in one rAF task, tap hop class, HUD text, pauses float offscreen; skipped under reduced motion |
+| `initHeroBot` | `#heroBot`, `.hero-bot-glow`, `.hero` | pointer tilt + name parallax in one rAF task, tap hop class, pauses float + thruster glow offscreen; skipped under reduced motion; no HUD |
 | `initProjects` | `.project-toggle` | toggles `.open` on `.project, .side-item`, sets `aria-expanded`; CSS expands grid row |
 | `initCopy` | `#copyEmail[data-email]`, `.toast` | clipboard + fallback, toast 2.6 s, label "✓ copied" 2.2 s |
 | `initClock` | `#clock` | local `HH:MM:SS`, `setInterval` 1 s |
@@ -335,12 +349,14 @@ were controlled by the same root worker.
 
 ## 10. Content model
 
-* Personal facts live in `index.html`. Anything awaiting the resume is marked
-  `<!-- TODO: resume … -->`; search that marker before release. Currently: display name
-  confirmation, bio wording, skill list trim, human skills trim, and where to add the Resume social
-  link. No dead Resume link is rendered; add it only once a PDF exists at `/resume.pdf`.
-* Numbers shown: focus areas 04, public projects 15+, year of study 03 (B.Tech, 6th semester),
-  7,500+ LinkedIn connections. Status wording: `[ open to product-driven work ]`.
+* Personal facts live in `index.html` and are synced to the owner supplied resume at
+  `resume.pdf`: full name Gunjan Pal (brand display `Gunjan.`, `aria-label="Gunjan Pal"`), third
+  year B.Tech in Electronics and Computer Engineering at Jaypee Institute of Information
+  Technology, Noida (2024 to 2028), resume skill groups, trimmed human skills, leadership roles,
+  achievements and the Resume social link. Zero `<!-- TODO: resume … -->` markers remain; the
+  marker convention stays for future changes.
+* Numbers shown: focus areas 04, public projects 15+, year of study 03 (third year B.Tech ECE,
+  2024 to 2028), 7,500+ LinkedIn connections. Status wording: `[ open to product-driven work ]`.
 * Project copy must stay traceable to each repo README; papers link to real arXiv/HF/ISO/NIST
   pages.
 * Voice rules (see `AGENTS.md`): first person, plain, no hyphens or dashes in visible copy (short
@@ -354,7 +370,8 @@ were controlled by the same root worker.
   (`name`, `description`, `url`, `codeRepository`, `programmingLanguage`, `keywords`, `author`,
   `isPartOf`).
 * **Meta:** title, description, canonical, OG url/title/description/site_name/type/image
-  (1200x630 `assets/og.jpg` + width/height/alt), twitter card `summary_large_image` + title + image,
+  (1200x630 `assets/og.jpg` + width/height/alt, regenerated with graded cupola and thruster robot),
+  twitter card `summary_large_image` + title + image,
   author, robots, theme-color, color-scheme, CSP, referrer, inline SVG favicon. The 404 page is
   `noindex` and has no JS.
 * **Files:** `robots.txt` (all allowed, explicit AI crawler allows, sitemap), `sitemap.xml`
@@ -367,7 +384,8 @@ were controlled by the same root worker.
 Summary only — details, check results and residual risk live in `SECURITY.md`.
 
 * Static read only site; no input handling, no server code, no cookies/auth/storage.
-* CSP meta on all six HTML pages (home, four project pages, 404): `default-src 'none'; script-src 'self'; style-src 'self'
+* CSP meta on all six HTML pages (home, four project pages, 404), plus `resume.pdf` as an
+  intentionally public owner supplied document: `default-src 'none'; script-src 'self'; style-src 'self'
   'unsafe-inline'; img-src 'self' data:; font-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none';
   upgrade-insecure-requests`; referrer `strict-origin-when-cross-origin`.
 * Zero third party runtime requests; fonts self hosted.
@@ -387,16 +405,16 @@ Checklist for every change (also in `AGENTS.md`):
 2. JSON-LD parses on all five content pages; dash scan clean for visible copy; no `internship` wording.
 3. Secret pattern scan (working tree + `git log -p --all`); JS sink scan; inline handler scan;
    `http://` link scan; `noopener noreferrer` coverage.
-4. Local browser pass: console clean (ignore extension blob noise); hero robot and cupola backdrop
-   render; pointer tilts robot and drifts hero name; HUD updates; tap hops robot; hero CTA anchors
-   navigate; project and side build Details toggles; copy email toast; rail active + accent morph;
+4. Local browser pass: console clean (ignore extension blob noise); thruster robot + graded cupola
+   render with soft thruster glow; pointer tilts robot and drifts hero name; tap hops robot; pill
+   CTA buttons navigate; Resume link opens resume.pdf; no HUD; project and side build Details toggles; copy email toast; rail active + accent morph;
    reduced motion path (still robot, no animations).
 5. Responsive overflow audit: all pages at 320, 375, 425, 768, 1024, 1440 (plus 1920 / 844x390
    spot checks): `documentElement.scrollWidth <= clientWidth`; portrait phones and tablets show
    hero content from the top with the robot in its reserved band and no horizontal overflow.
 6. Live: Pages status `built`, HTTP 200 for home, assets, docs, llms, robots, sitemap,
    security.txt; version query on assets matches the new tag.
-7. Cache: bump `CACHE` and every `?v=` entry in `PRECACHE` inside `sw.js` (15 entries) together with the
+7. Cache: bump `CACHE` and every `?v=` entry in `PRECACHE` inside `sw.js` (16 entries, including `resume.pdf`) together with the
    `?v=X.Y.Z` links on all six HTML pages (including 404.html stylesheet); root agent files respond 200; 404.html renders on a bad URL; confirm the new worker activates and the old cache is
    deleted (DevTools → Application → Cache Storage / Service Workers).
 8. Append `logs.md` entry naming files, what changed, why and the tag; prepend `DECISIONS.md` for
@@ -408,7 +426,8 @@ Checklist for every change (also in `AGENTS.md`):
 | Symptom | Cause / fix |
 |---|---|
 | Old robot, colours or backdrop after a deploy | Browser cache. `?v=` on CSS/JS busts it per release and `sw.js` cache name changes; HTML itself caches up to 10 min on Pages — hard refresh once. |
-| Hero robot missing or cropped | Check `assets/robot.webp` and `assets/space-cupola.webp` exist in precache and load; layout rules live in `.hero-bot` and the portrait / short landscape media blocks. |
+| Hero robot missing or cropped | Check `assets/robot.webp` (908x903) and `assets/space-cupola.webp` exist in precache and load; layout rules live in `.hero-bot`, `.hero-bot-glow` and the portrait / short landscape media blocks. |
+| Resume link fails or shows blank | Confirm `resume.pdf` is in the repo root and precache; navigation requests for it are cached like pages. Print stylesheet not needed. |
 | Hero links not clickable | Tap handler must skip presses starting on `a, button` and only add `.is-happy` on pointerup under 6px; never capture the pointer on hero pointerdown. |
 | Smooth scroll seems slow in automated tests | Headless/occluded tabs throttle rAF; verify in a normal focused window. |
 | JSON-LD / CSP issues | Run the parse check; CSP `style-src` needs `'unsafe-inline'` for inline style attributes; scripts stay `'self'`. |

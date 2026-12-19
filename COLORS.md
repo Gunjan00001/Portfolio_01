@@ -20,10 +20,16 @@ There is **no page background grid** (removed in v1.2.0). The background is flat
 
 | Role | Token | Hex | Contrast on `--bg` | Where |
 |---|---|---|---|---|
-| Robotics / Hero / Work / Ochre pages | `--ochre` | `#d4a15f` | ≈ 8.3 : 1 | Hero name dot, hero role line and links, Work section, P.02 & P.06 accents, side build accents, nav default |
+| Robotics / Hero / Work / Ochre pages | `--ochre` | `#d4a15f` | ≈ 8.3 : 1 | Hero name dot and role line, Work section, P.02 & P.06 accents, side build accents, nav default |
 | ML / About / Sage pages | `--sage` | `#9cbd9f` | ≈ 9.4 : 1 | About section, doodle arrow, typist line, P.01 accent, ML bench group, hero status text, side build accents |
-| AI / Bench / Heather pages | `--heather` | `#b1a3c6` | ≈ 8.2 : 1 | Bench section accent, AI bench group, P.05 accent, side build accents |
-| FDE / Contact / Clay pages | `--clay` | `#cd8a72` | ≈ 6.9 : 1 | Contact accent, FDE bench group, P.03, P.04 accents, the 7,500+ LinkedIn note number, side build accents |
+| Vision / Bench / Heather pages | `--heather` | `#b1a3c6` | ≈ 8.2 : 1 | Bench section accent, Computer Vision & Spatial AI bench group, P.05 accent, side build accents |
+| Contact / Clay pages | `--clay` | `#cd8a72` | ≈ 6.9 : 1 | Contact accent, Data & Tools bench group, P.03, P.04 accents, the 7,500+ LinkedIn note number, side build accents |
+
+Hero-only token:
+
+| Role | Token | Hex | Where |
+|---|---|---|---|
+| Thruster glow | `--thruster` | `#7fa9c4` | Soft muted cool blue radial glow + pulse under the hero robot (`hero-bot-glow`); not an accent hue, no accent box/drop shadows |
 
 Derived at runtime (never hardcoded as hex):
 - `--accent`: current section accent (JS sets `body[data-accent]`; animated via `@property`, initial value `#d4a15f`).
@@ -34,19 +40,10 @@ Derived at runtime (never hardcoded as hex):
 
 The hero art is two local WebP images: no WebGL, no shader, zero third party requests.
 
-* **Backdrop** `assets/space-cupola.webp`: a panoramic space station cupola with Earth out the
-  windows, warm amber trim lights, a plant, screens and a small toy robot on the desk. Painted by
-  `.hero` with `background-size: cover`, centred on desktop and anchored bottom in portrait.
-* **Robot** `assets/robot.webp`: transparent cutout of the approved white and pale pink hovering
-  robot mascot (glowing cyan smile eyes, amber ear lights, antenna, small arm and hover posture).
-  Its built in cyan, amber and rim tones echo the existing sage, ochre and clay accents; they are
-  part of the approved image asset, not new CSS tokens. It sits above the backdrop at z-index 1
-  with a neutral black drop shadow (`rgba(0, 0, 0, .42)`), never an accent coloured glow.
-* **Scrim** `.hero::before`: dark `rgba(10, 11, 13, …)` gradients, horizontal from .96 on the left
-  through .58 mid to .16 on the right, plus a light top and bottom vertical vignette so the copy
-  stays readable while the cupola and robot stay visible.
-* **Share card** `assets/og.jpg` (1200x630) reuses the cupola backdrop, the robot cutout and these
-tokens (graphite scrim, ink name, ochre period, muted subtitle) for link previews.
+* **Backdrop** `assets/space-cupola.webp` (1672x941, ~144 KB, graded v1.18.0): panoramic space station cupola with a brighter Earth horizon (deep blue/teal lift), warm amber trim lights with soft bloom, deeper metallic framing and a subtle edge vignette. Painted by `.hero` with `background-size: cover`, centred high (`44%`) on desktop and anchored bottom in portrait.
+* **Robot** `assets/robot.webp` (908x903 transparent WebP, ~105 KB): white and pale pink hovering robot mascot with glowing cyan smile eyes, amber ear lights, antenna and blue thruster jets under the body and arm, ring removed. Its built in cyan, amber and rim tones echo the existing sage, ochre and clay accents; they are part of the approved image asset. A neutral black drop shadow sits under it plus a soft `--thruster` radial glow (`hero-bot-glow`, opacity + transform pulse, blur 18px, never an accent coloured shadow).
+* **Scrim** `.hero::before`: dark `rgba(10, 11, 13, …)` gradients, horizontal from .93 on the left through .82 at 22%, .46 at 44%, .08 at 65% and .05 at 86%, plus light top/bottom vignette and a soft left radial shade, so copy stays readable while the graded cupola, Earth horizon and robot stay bright.
+* **Share card** `assets/og.jpg` (1200x630, ~124 KB) reuses the graded cupola, the thruster robot cutout and these tokens (graphite scrim, ink name, ochre period, muted subtitle) for link previews.
 * **Palette discipline:** the old GLSL robot material table (shell, pearl, glass, glow, heather
   and clay albedos, key/fill/rim lights, fallback glow) was removed in v1.17.0 with the WebGL
   shader. No new accent hex values were added.
@@ -54,8 +51,9 @@ tokens (graphite scrim, ink name, ochre period, muted subtitle) for link preview
 Favicon stroke: `#d4a15f`; favicon tile fill `#0a0b0d` (URL encoded `%230a0b0d`). `theme-color` meta: `#0a0b0d`.
 
 ## Usage rules
-- Max **2 accent hues** visible per viewport. Accents colour lines, dots, underlines, numbers,
-  small text and soft glows. Never large fills or gradient hero backgrounds.
+- Max **2 accent hues** visible per viewport. Accents colour lines, dots, underlines, numbers and
+  small text. Never large fills or gradient hero backgrounds. `--thruster` is the only cool glow
+  and is restricted to the hero robot hover effect.
 - Large areas are always `--bg`, `--bg2`, `--ink` (or the approved hero image assets).
 - Accent tinted surfaces use `color-mix(in srgb, var(--c) N%, transparent)` with N ≤ 16%.
 - Text on an accent fill (toast, selection) is `--bg`.

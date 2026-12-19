@@ -1,7 +1,7 @@
 # Gunjan · full profile and project write ups (plain text for agents)
 
 Source: https://gunjan00001.github.io/
-Last updated: 2026-12-16
+Last updated: 2026-12-19
 Language: en
 
 This file contains the complete readable content of the portfolio: profile, skills (technical and human), and every project page in plain language.
@@ -10,37 +10,43 @@ This file contains the complete readable content of the portfolio: profile, skil
 1. PROFILE
 ===============================================================================
 
-Name: Gunjan (also appears as Gunjan Pal)
-Education: third year engineering student, B.Tech, 6th semester
-Focus areas: Robotics · Machine Learning · Applied AI · Forward Deployed Engineering
+Name: Gunjan Pal (site brand: Gunjan)
+Education: B.Tech in Electronics and Computer Engineering, Jaypee Institute of Information Technology (JIIT), Noida, India, 2024 to 2028 (third year as of 2026)
+Relevant coursework: Machine Learning, Probability and Statistics, Linear Algebra, Computer Vision
+Focus areas: Robotics · Machine Learning · Computer Vision · Edge AI
 Experience: student projects only so far; no industry experience yet. Everything listed here is open source or academic/personal work.
-Portfolio site hero: a floating white robot mascot cutout (glowing cyan smile eyes, antenna, small arm, amber ear lights) over a panoramic space station cupola backdrop showing Earth (local WebP assets assets/robot.webp and assets/space-cupola.webp). Pointer movement tilts the robot through CSS custom properties eased in the single rAF loop while the hero name drifts opposite, HUD reads OPTICS · TILT X ±NN° · Y ±NN°, a tap outside links and buttons makes the robot hop, the idle float pauses when the hero is offscreen, and reduced motion keeps a still image. No WebGL or shader.
-Status: open to product-driven work (product-driven work or early career roles in robotics, ML, applied AI or forward deployed engineering)
+Portfolio site hero: the floating white robot mascot with glowing cyan smile eyes, blue thruster jets and amber ear lights over the graded space station cupola backdrop showing a bright Earth horizon and warm cockpit lights (local WebP assets assets/robot.webp and assets/space-cupola.webp), with a soft muted cool blue thruster glow under it. Pointer movement tilts the robot through CSS custom properties eased in the single rAF loop while the hero name drifts opposite, a tap outside links and buttons makes the robot hop, the idle float and thruster pulse pause when the hero is offscreen, and reduced motion keeps a still image. No HUD, no WebGL, no shader. The hero uses filled and outlined pill buttons and a minimal footer with scroll cue and location.
+Status: open to product-driven work (product-driven work or early career roles in robotics, ML, computer vision or edge AI)
 
 Contact
 - Email: gunjanp520@gmail.com
+- Resume: https://gunjan00001.github.io/resume.pdf
 - GitHub: https://github.com/Gunjan00001
 - LinkedIn: https://www.linkedin.com/in/gunjan-pal-796093284/ (7,500+ connections)
 - X: https://x.com/Gunjanpaljii
 
+Achievements
+- Winner, Droidrun Devsprint (2026): won a national mobile and systems development competition.
+- Finalist, Sky Maneuver Drone Competition: contributed to autonomous flight and real time obstacle avoidance in a competitive robotics team.
+
 Leadership and clubs
-- Head of CICR (Creative and Innovation Cell in Robotics), the robotics club
-- Management Head of the Dronotics Club, the drones club
-- Jaypee Youth Club, the management club of the college
+- Technical Head, CICR Robotics Club, JIIT (January 2025 to Present): leads robotics, embedded systems and computer vision projects, coordinating engineering teams from prototype development through technical implementation and demonstrations.
+- Management Head, Dronotics Drone Club, JIIT (August 2026 to Present): coordinates drone engineering projects, autonomous system prototypes and technical competitions across student teams, supporting robotics development and engineering execution.
+- Coordinator, Jaypee Youth Club (JYC), JIIT (November 2024 to Present): coordinates technical events, hackathons and engineering competitions across university teams.
 
 Hero line
-"Robotics / Machine Learning / AI / Forward Deployed"
+"Robotics / Machine Learning / Computer Vision / Edge AI"
 "I'm a third year engineering student building systems that leave the screen: robot arms that move precisely, models that hold up under real tests, and AI tools built close to the people who use them."
 
 About (bench notes)
-"I'm a third year engineering student working where software meets the physical world: tuning controllers on real hardware, debugging training runs, and sitting with the people who will use a tool to make sure it actually fits their day.
+"I'm a third year Electronics and Computer Engineering student at JIIT Noida, working where software meets the physical world: debugging training runs, building vision and robotics systems on real hardware, and sitting with the people who will use a tool to make sure it actually fits their day.
 
-My path runs through four lanes: robotics, machine learning, applied AI and forward deployed engineering. The overlap is the point: systems that are built, tested, and actually used. I'm in my sixth semester now, looking for a team where I can build product-driven systems end to end."
+My path runs through four lanes: robotics, machine learning, computer vision and edge AI. The overlap is the point: systems that are built, tested, and actually used. I work on 3D reconstruction and scene understanding, quantized speech models, edge computer vision on Raspberry Pi, and drone and robotics systems, and I'm looking for a team where I can build product-driven systems end to end."
 
 Numbers shown on the site
-- Focus areas: 4 (robotics, ML, AI, FDE)
+- Focus areas: 4 (robotics, ML, computer vision, edge AI)
 - Public projects: 15+ (4 main featured with full pages, weekend builds and more open source repos on GitHub)
-- Year of study: 3rd year, B.Tech, 6th semester
+- Year of study: 3rd year, B.Tech in Electronics and Computer Engineering, JIIT Noida, 2024 to 2028
 
 Currently working on (rotating notes on the site)
 - robot control loops and manipulation
@@ -53,64 +59,46 @@ Currently working on (rotating notes on the site)
 2. SKILLS
 ===============================================================================
 
-Robotics
-- ROS 2 / MoveIt: planning and manipulation
-- Kinematics and dynamics: Pinocchio, IK, state estimation
-- SLAM and localisation: mapping, sensor fusion
-- Simulation: Gazebo, Isaac Sim, MuJoCo
-- C++ and embedded: real time, microcontrollers
-- Control theory: PID, MPC, closed loop
+Programming
+- Python, C, C++, SQL, NumPy
 
 Machine Learning
-- PyTorch and JAX: training, fine tuning
-- Computer vision: detection, segmentation
-- Low bit and quantization: 2 bit, ternary, QAT
-- Speech and streaming ASR: CTC decoding, WER evals
-- CUDA and performance: TensorRT, profiling
-- Data pipelines: labelling, eval sets
+- PyTorch, Transformers, Neural Networks, Model Training, Fine-Tuning, Model Evaluation, Foundation Models, Embeddings, Quantization
 
-Applied AI
-- LLM agents: tool use, orchestration
-- RAG: hybrid retrieval, citations
-- Evals: golden sets, refusal paths
-- Fine tuning: LoRA, distillation
-- Vector search: pgvector, embeddings
-- Inference serving: vLLM, batching, caching
+Computer Vision and Spatial AI
+- OpenCV, Open3D, VGGT, DINOv2, YOLO, 3D Reconstruction, Depth Estimation, Point Clouds, Geometric Alignment, Multiview Processing, Scene Understanding
 
-Forward Deployed
-- Discovery to deployment: scoping, onsite delivery
-- Containers: Docker, Kubernetes
-- Infrastructure: cloud, on prem, air gapped
-- Observability: metrics, tracing, alerts
-- Customer engineering: runbooks, handover, training
-- n8n automation: workflow orchestration, integrations
-- Languages: Rust, C#, Python (APIs, XR, systems, scripting)
+Data and Experimentation
+- Dataset Processing, Data Validation, Data Quality Checks, Dataset Caching, Experiment Tracking, Reproducible Experiments, Evaluation Metrics, Failure Analysis, Structured Logging, QA/QC
+
+Robotics and Edge AI
+- Autonomous Systems, Drone Systems, Spatial Computing, Edge AI, Raspberry Pi, Real-Time Inference, Hardware-Constrained Deployment
+
+Tools and Platforms
+- Git, Linux, NCNN
 
 Human skills
-- Practical AI leverage: uses modern AI tools effectively and derives real value
-- Accountability: owns the outcome, not just the task
-- Responsibility: steps up when something breaks
-- Taking ownership: drives work past the job description
-- Public speaking: clear talks, demos and presentations
-- Technical communication: explains hard ideas in simple words
-- Mentoring: helps teammates learn faster
-- Collaboration: works smoothly across teams
-- Customer empathy: listens first, then builds
-- Adaptability: stays calm when requirements change
-- Time management: ships on schedule, flags risks early
-- Leadership: heads CICR and the Dronotics Club team
-- Event management: plans and runs events with Jaypee Youth Club
+- Practical AI tools usage: uses modern AI tools effectively and derives real value from them, not just demos
+- Leadership: leads robotics projects and teams as Technical Head, CICR Robotics Club, and Management Head, Dronotics Drone Club
+- Team coordination: coordinates engineering teams, prototypes and technical competitions across student teams
+- Technical communication and demonstrations: explains hard ideas in simple words and demonstrates working systems
+- Event management: coordinates technical events, hackathons and engineering competitions with Jaypee Youth Club
+- Collaboration: works across teams and university groups
 
 Leadership and clubs
-- Head of CICR (Creative and Innovation Cell in Robotics), the robotics club
-- Management Head of the Dronotics Club, the drones club
-- Jaypee Youth Club, the management club of the college
+- Technical Head, CICR Robotics Club, JIIT (January 2025 to Present)
+- Management Head, Dronotics Drone Club, JIIT (August 2026 to Present)
+- Coordinator, Jaypee Youth Club (JYC), JIIT (November 2024 to Present)
+
+Achievements
+- Winner, Droidrun Devsprint (2026): national mobile and systems development competition
+- Finalist, Sky Maneuver Drone Competition: contributed to autonomous flight and real time obstacle avoidance in a competitive robotics team
 
 ===============================================================================
 3. WHY YOU SHOULD HIRE ME
 ===============================================================================
 
-Lede: "I'm a third year engineering student who doesn't stop at a demo. I find out what the work actually needs, build the system, measure it honestly and show the results. Here is what that looks like in practice."
+Lede: "I'm a third year Electronics and Computer Engineering student at JIIT Noida who doesn't stop at a demo. I find out what the work actually needs, build the system, measure it honestly and show the results. Here is what that looks like in practice."
 
 01 I cover the whole stack
 Hardware, models and deployment are one bench for me. I learn end to end: tuning a controller on real hardware, quantizing a speech model, sitting with the people who will use the tool to make it fit their day.
@@ -122,12 +110,12 @@ My write ups publish the numbers that hurt: packed inference running around 20x 
 Low bit speech models, inverse kinematics and encrypted AR pages are heavy topics. I explain them in plain words, in talks, in demos and on every project page, so engineers, customers and leadership all follow the same story.
 
 04 I own outcomes and bring people along
-Accountability and responsibility are habits, not badges. I step up when something breaks, mentor teammates, listen before building and stay until the system runs without me. I also lead teams: Head of CICR (Creative and Innovation Cell in Robotics) and Management Head of the Dronotics Club.
+Accountability and responsibility are habits, not badges. I step up when something breaks, mentor teammates, listen before building and stay until the system runs without me. I also lead teams: Technical Head, CICR Robotics Club, JIIT, and Management Head, Dronotics Drone Club, JIIT.
 
 Leadership and clubs
-- Head of CICR: Creative and Innovation Cell in Robotics
-- Management Head, Dronotics Club: the drones club
-- Jaypee Youth Club: the college management club
+- Technical Head, CICR Robotics Club, JIIT (January 2025 to Present): leads robotics, embedded systems and computer vision projects, coordinating engineering teams from prototype development through technical implementation and demonstrations
+- Management Head, Dronotics Drone Club, JIIT (August 2026 to Present): coordinates drone engineering projects, autonomous system prototypes and technical competitions across student teams
+- Coordinator, Jaypee Youth Club (JYC), JIIT (November 2024 to Present): coordinates technical events, hackathons and engineering competitions across university teams
 
 ===============================================================================
 4. PROJECTS (4 main projects with full write ups, weekend builds and experiments, 15+ public projects on GitHub)
@@ -203,6 +191,31 @@ Status: two MIT licensed public repos under the RootsSecure organisation, algo_m
 Reading: MQTT (mqtt.org), OpenCV MOG2 background subtraction tutorial, NCNN, HiveMQ MQTT client, Jetpack Compose, Android Room.
 
 -------------------------------------------------------------------------------
+FROM THE RESUME: SELECTED ML AND ROBOTICS PROJECTS
+-------------------------------------------------------------------------------
+
+Multiview 3D Reconstruction and Scene Understanding
+Stack: Python, PyTorch, OpenCV, Qwen3-VL. Repo: https://github.com/Gunjan00001/Humanoid
+- Built a multiview video processing and 3D scene reconstruction pipeline, extracting geometric features and generating structured scene observations containing labels, confidence scores, bounding boxes and 3D coordinates.
+- Integrated camera poses, depth maps, point clouds and geometric alignment to analyze spatial relationships and validate scene observations through cross view consistency checks.
+- Implemented foundation model based visual verification and DINOv2 embeddings for similarity analysis, duplicate filtering and automated data quality evaluation; cached intermediate artifacts to enable reproducible experiments and efficient reruns.
+- Investigated unreliable observations using geometric comparisons and model verification, establishing a pipeline for identifying failure cases and improving the reliability of visual inputs.
+
+One-Bit ASR Model Training and Evaluation
+Stack: Python, PyTorch, Transformers, Qwen3-ASR, CUDA.
+- Developed an end to end experimental pipeline for training and evaluating quantized neural models, incorporating dataset caching, staged execution, experiment tracking and structured evaluation artifacts.
+- Processed a training cache of 28,539 utterances and integrated forced alignment to generate word level timestamps and 320 ms streaming targets for systematic model evaluation.
+- Compared model configurations using Word Error Rate (WER), achieving 7.52% ternary offline WER and 11.55% clean / 18.98% other streaming WER in reported evaluations.
+- Analyzed streaming failure cases and model reliability, using quantitative evaluation to identify performance limitations and inform subsequent experimental iterations.
+
+RootsSecure Edge Computer Vision
+Stack: Python, C++, PyTorch, OpenCV, YOLO, NCNN, Raspberry Pi.
+- Developed computer vision inference components for Raspberry Pi systems to detect potential unauthorized construction and soil theft from camera feeds under constrained compute and memory budgets.
+- Integrated INT8 quantized YOLO models and motion gated inference, implementing temporal filtering, object association and consecutive frame validation to reduce noisy predictions.
+- Connected model observations and predictions to structured event outputs and downstream REST APIs, integrating ML inference with real world monitoring workflows.
+- Optimized inference workflows for edge deployment, balancing model efficiency, prediction reliability and hardware constraints.
+
+-------------------------------------------------------------------------------
 SIDE BUILDS AND WEEKEND PROJECTS (short 1 or 2 line summaries on the site, each with expandable Details)
 -------------------------------------------------------------------------------
 
@@ -244,6 +257,7 @@ More public projects: 15+ public projects in total are on GitHub at https://gith
 5. SITE MAP
 ===============================================================================
 - https://gunjan00001.github.io/ (home)
+- https://gunjan00001.github.io/resume.pdf (resume)
 - https://gunjan00001.github.io/projects/asr.html
 - https://gunjan00001.github.io/projects/schluesselbild.html
 - https://gunjan00001.github.io/projects/scene-change-3d.html

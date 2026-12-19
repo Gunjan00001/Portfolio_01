@@ -38,7 +38,7 @@
   <text x="52" y="64" class="ht">GUNJAN PORTFOLIO · SYSTEM FLOW &amp; ARCHITECTURE</text>
   <text x="52" y="88" class="s">static site on GitHub Pages · zero build step · zero third party runtime requests · docs/FLOW.md + docs/ARCHITECTURE.md</text>
   <rect x="1370" y="44" width="180" height="30" rx="15" fill="#101319" stroke="#d4a15f" stroke-width="1.5"/>
-  <text x="1460" y="64" text-anchor="middle" class="t" style="fill:#d4a15f">v1.17.0 · main</text>
+  <text x="1460" y="64" text-anchor="middle" class="t" style="fill:#d4a15f">v1.18.0 · main</text>
 
   <!-- ============ ROW 1: clients -> github pages ============ -->
   <rect x="40" y="112" width="330" height="190" class="box"/>
@@ -110,7 +110,7 @@
   <text x="428" y="442" class="s">visibilitychange cancels the loop on hidden tabs</text>
   <g class="t">
     <text x="418" y="476">Tasks: cursor ring · tilt · magnet · counters</text>
-    <text x="418" y="498">       hero bot tilt + name parallax + HUD</text>
+    <text x="418" y="498">       hero bot tilt + name parallax + thruster glow</text>
     <text x="418" y="520">       ticker skew · progress · ghost numbers</text>
     <text x="418" y="542">       typewriter line (pauses offscreen)</text>
     <text x="418" y="564">Observers: reveal · counters · nav + accent</text>
@@ -127,19 +127,19 @@
   <!-- Image hero bot -->
   <rect x="874" y="368" width="420" height="326" class="box"/>
   <rect x="874" y="368" width="6" height="326" rx="3" fill="#d4a15f"/>
-  <text x="896" y="394" class="h">Hero robot · local WebP images + CSS transform</text>
-  <text x="896" y="418" class="t">assets/robot.webp cutout over space-cupola.webp</text>
+  <text x="896" y="394" class="h">Hero robot · thruster WebP + graded cupola + CSS transform</text>
+  <text x="896" y="418" class="t">assets/robot.webp with thruster jets over graded cupola</text>
   <text x="896" y="440" class="t">scrim gradients keep copy readable; neutral shadow</text>
   <rect x="894" y="452" width="384" height="30" class="chip"/><text x="906" y="472" class="t">initHeroBot: pointer nx / ny → CSS custom properties</text>
   <text x="906" y="496" class="t">--rx / --ry tilt, --tx / --ty drift, --hx / --hy name</text>
   <text x="906" y="518" class="t">one rAF task eases targets then returns false to sleep</text>
-  <text x="906" y="540" class="t">HUD reads OPTICS · TILT X ±NN° · Y ±NN°</text>
+  <text x="906" y="540" class="t">thruster glow pulse + bot-float + pill CTAs + location foot</text>
   <text x="896" y="572" class="t">idle float: CSS bot-float transform only, 5.5 s</text>
   <text x="896" y="594" class="t">IntersectionObserver pauses float when hero offscreen</text>
   <text x="896" y="616" class="t">tap under 6 px outside links / buttons → bot-hop class</text>
-  <text x="896" y="638" class="t">reduced motion: static image, neutral HUD, no animation</text>
+  <text x="896" y="638" class="t">reduced motion: static image, steady glow, no animation</text>
   <text x="896" y="662" class="s">no WebGL · no canvas · no shader · compositor transforms only</text>
-  <text x="896" y="678" class="s">local WebP art ~100 KB + ~138 KB · bot z-index 1 over scrim</text>
+  <text x="896" y="678" class="s">local WebP art ~105 KB + ~144 KB · thruster glow + bot z-index 1</text>
 
   <!-- interaction map -->
   <rect x="1318" y="368" width="226" height="326" class="box"/>
@@ -204,14 +204,14 @@
     <text x="64" y="1092">sitemap.xml</text>
     <text x="170" y="1092" class="s">5 URLs · lastmod · referenced from robots.txt</text>
     <text x="64" y="1118">llms.txt</text>
-    <text x="170" y="1118" class="s">compact profile, status "open to product-driven work", skills, 15+ public projects, hero note</text>
+    <text x="170" y="1118" class="s">compact profile, resume facts, When to use, skills, 15+ public projects, hero note</text>
     <text x="64" y="1144">llms-full.txt</text>
     <text x="170" y="1144" class="s">complete readable profile + every skill + Why + all 5 project write-ups + papers</text>
     <text x="64" y="1170">Sync rule</text>
     <text x="170" y="1170" class="s">AGENTS rule 14: content change → update JSON-LD, llms files, sitemap, robots</text>
     <text x="64" y="1200" class="s">All facts are real HTML text (no text in images, no JS-only content); numbers: 4 focus areas,</text>
-    <text x="64" y="1218" class="s">15+ public projects, 3rd year B.Tech (6th semester); no invented experience.</text>
-    <text x="64" y="1246" class="s">Resume link is the one remaining placeholder (aria-disabled) until the PDF is added.</text>
+    <text x="64" y="1218" class="s">15+ public projects, 3rd year B.Tech ECE (JIIT Noida, 2024 to 2028); resume applied.</text>
+    <text x="64" y="1246" class="s">Resume PDF published at /resume.pdf and precached; zero dead links.</text>
   </g>
 
   <rect x="812" y="940" width="748" height="332" class="box"/>

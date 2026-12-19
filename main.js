@@ -60,7 +60,7 @@
     const el = hero && $('.hero-name[data-split]', hero);
     if (!el) return;
     const text = el.textContent.trim();
-    el.setAttribute('aria-label', text);
+    el.setAttribute('aria-label', el.dataset.full || text);
     el.textContent = '';
     Array.from(text).forEach((ch, i) => {
       const s = document.createElement('span');
@@ -127,23 +127,11 @@
   function initHeroBot() {
     const bot = $('#heroBot');
     if (!hero || !bot) return;
-    const hud = $('#heroHud');
     const heroNameEl = $('.hero-name', hero);
     const s = { nx: 0, ny: 0, rx: 0, ry: 0, tx: 0, ty: 0, hx: 0, hy: 0, moving: false };
     let visible = true;
-    let lastHud = '';
     let happyTimer = 0;
-
-    const sgnDeg = n => {
-      const v = Math.round(n);
-      return (v < 0 ? '−' : '+') + (Math.abs(v) < 10 ? '0' : '') + Math.abs(v) + '°';
-    };
-    const writeHud = () => {
-      if (!hud) return;
-      const text = 'OPTICS · TILT X ' + sgnDeg(s.rx) + ' · Y ' + sgnDeg(s.ry);
-      if (text !== lastHud) { lastHud = text; hud.textContent = text; }
-    };
-    if (reduce) { writeHud(); return; }
+    if (reduce) return;
 
     const setTarget = e => {
       if (!visible) return;
@@ -233,10 +221,8 @@
         heroNameEl.style.setProperty('--hx', s.hx.toFixed(2) + 'px');
         heroNameEl.style.setProperty('--hy', s.hy.toFixed(2) + 'px');
       }
-      writeHud();
       return s.moving;
     });
-    writeHud();
   }
 
   /* ------------------------------------------------------------
@@ -573,11 +559,10 @@
     const el = $('#nowText');
     if (!el) return;
     const phrases = [
-      'robot control loops & manipulation',
-      'one bit speech recognition',
-      '3D scene change detection',
-      'XR privacy proofs of concept',
-      'n8n workflow automation'
+      'quantized speech recognition',
+      '3D reconstruction & scene understanding',
+      'edge computer vision on Raspberry Pi',
+      'drone systems & autonomous flight'
     ];
     el.textContent = phrases[0];
     if (reduce) return;

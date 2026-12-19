@@ -1,6 +1,6 @@
 # SECURITY.md
 
-Security posture and the checks run on this portfolio (last reviewed 2026-12-19, release 1.17.0).
+Security posture and the checks run on this portfolio (last reviewed 2026-12-19, release 1.18.0).
 
 ## What this site is
 
@@ -32,7 +32,7 @@ GitHub, LinkedIn, X, arXiv, Hugging Face, NIST, ISO and other references. No inb
 * **Zero third party runtime requests**: Fraunces and IBM Plex Mono (latin subsets) are self
   hosted as woff2 in `assets/fonts/`; no CDN, no analytics, no remote scripts. This also removes
   Google Fonts from the privacy boundary.
-* **External links**: every `target="_blank"` link carries `rel="noopener noreferrer"` (46 links).
+* **External links**: every `target="_blank"` link carries `rel="noopener noreferrer"` (47 links).
 * **No dangerous sinks**: `main.js` contains no `eval`, `new Function`, `innerHTML`, `outerHTML`,
   `insertAdjacentHTML`, `document.write`, `fetch`, `XMLHttpRequest`, `localStorage`,
   `sessionStorage`, `document.cookie` or `window.open`. Dynamic text is written with
@@ -50,7 +50,11 @@ GitHub, LinkedIn, X, arXiv, Hugging Face, NIST, ISO and other references. No inb
   above with an expiry of 2027-12-31. Bump the `Expires` date when it is within a year.
 * **Root-hosted agent files:** `robots.txt`, `llms.txt`, `sitemap.xml` and `.well-known/security.txt`
   are served from the host root `https://gunjan00001.github.io/`; the site also ships a branded
-  noindex `404.html` and a local Open Graph share card `assets/og.jpg`.
+  noindex `404.html`, a local Open Graph share card `assets/og.jpg`, and the public resume PDF
+  `resume.pdf` (185 KB) linked from the contact socials and precached.
+* **Public resume PDF:** `resume.pdf` is intentionally published at the owner's request and
+  linked from the contact socials. It contains the phone number and email exactly as supplied in
+  the resume; the site HTML does not print the phone number.
 * **Agent facing files** (`llms.txt`, `llms-full.txt`, `robots.txt`, `sitemap.xml`, JSON-LD) are
   plain text or JSON without executable content.
 
@@ -63,9 +67,9 @@ GitHub, LinkedIn, X, arXiv, Hugging Face, NIST, ISO and other references. No inb
 | JS sink scan (`eval`, `innerHTML`, `document.write`, `fetch`, XHR, storage, cookies, `window.open`) | None found |
 | Inline event handler scan in all HTML | None found |
 | Insecure `http://` href or src scan | None found |
-| `target="_blank"` without `noopener noreferrer` | None (all 46 links hardened) |
+| `target="_blank"` without `noopener noreferrer` | None (all 47 links hardened) |
 | CSP present on every page | Yes (6 of 6 HTML pages), tested in Chrome with zero site violations; `worker-src 'self'` allows the same-origin service worker |
-| Service worker scope | Root scope, same-origin GET only, 15 precached entries, 48 h TTL expiry refresh verified |
+| Service worker scope | Root scope, same-origin GET only, 16 precached entries, 48 h TTL expiry refresh verified |
 | Third party requests at runtime | Zero (font files served from `assets/fonts/`) |
 | Live headers `curl -sI https://gunjan00001.github.io/` | `Strict-Transport-Security: max-age=31556952`, `Content-Type: text/html; charset=utf-8`; HTTP to HTTPS 301 |
 | TLS verification (`curl` ssl_verify_result) | 0 (valid), scheme https |
@@ -82,7 +86,8 @@ GitHub, LinkedIn, X, arXiv, Hugging Face, NIST, ISO and other references. No inb
   public and no credentials or cookies exist, so this exposes nothing.
 * The email address is intentionally public. Do not send secrets over email.
 * Personal facts (bio, numbers, projects) are maintained by hand; keep them truthful and in sync
-  with the resume. Never publish private phone numbers or addresses here.
+  with the resume. Never publish private phone numbers or addresses in HTML here (the owner
+  approved `resume.pdf` itself as public, which includes the resume phone number).
 * Third party links are outside this site's control; they were verified at release time.
 
 ## Reporting

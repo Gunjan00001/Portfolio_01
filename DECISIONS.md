@@ -21,6 +21,35 @@ Running record of what was decided and why. Newest on top. Full history in `logs
 * **Parallel execution:** delegated share-card creation, 404 page creation and repo rename/Pages
   activation to separate subagents while the core reveal/resume/meta/URL changes were applied.
 
+## 2026-12-19 — v1.18.0: resume uploaded and synced, thruster robot over graded cupola, reference-style hero UI
+
+* **Resume:** the owner supplied `D:\Docs\Resume\Waken_Robotics\Gunjan Pal.pdf` (and LaTeX
+  source). The PDF is copied byte for byte to `resume.pdf` (185 KB), linked from the contact
+  socials and precached. Content was extracted locally with PyMuPDF and every
+  `<!-- TODO: resume -->` block was replaced: full name Gunjan Pal, JIIT Noida B.Tech ECE
+  2024 to 2028, About bio, skills (four resume groups), human skills trimmed to six supported
+  rows, leadership titles/dates, achievements strip, JSON-LD, titles, footers and llms files.
+  The phone number stays only inside the PDF; it is not printed in HTML. Stage-1 ASR resume
+  numbers (7.52% ternary offline, 11.55% clean / 18.98% other streaming) are recorded in the
+  "From the resume" summaries rather than overwriting repo-traceable project pages.
+* **Hero art:** replaced the backdrop with a graded version of the cupola (brighter Earth
+  horizon, teal/blue lift, warm amber practical lights with bloom, vignette) and rebuilt
+  `robot.webp` from the thruster reference: ring and navy background removed, blue/white jet
+  flames preserved as additive glow alpha. Regenerated `og.jpg` with the new pair. Added one
+  muted cool blue token `--thruster` for the soft animated glow under the robot; it is hero-only
+  and documented in `COLORS.md`.
+* **Reference-style UI (owner said "do your thing"):** oversized serif name kept; kicker uses a
+  thin divider and no brackets; primary + ghost CTAs become intentional pills with inline SVG
+  play/arrow icons; hero footer reduced to scroll cue/line/arrow left and Delhi coordinates
+  right. HUD, tilt/spin hints removed from markup, CSS and JS (less clutter, no tech readout).
+* **Mobile/short landscape:** button padding/font tightened so both pills fit one row on phones;
+  short landscape compresses copy, name and pills so the CTA never sits under the bottom nav
+  pill (verified 309 px vs rail top 339 px at 844x390).
+* **Release:** tag 1.18.0, SW cache `portfolio-1.18.0`, 16 precache entries, `?v=1.18.0`, docs
+  and audit Addendum 8 updated. Parallel subagents regenerated the graded cupola/OG card,
+  thruster robot cutout, and synced `llms.txt` / `llms-full.txt` with the resume while the hero
+  UI, resume application and docs were edited locally.
+
 ## 2026-12-19 — v1.17.0: new robot cutout and space cupola backdrop replace the WebGL hero; contact pill becomes an inline note
 
 * **User steer:** replace the existing hero robot with the attached hovering robot image, use the

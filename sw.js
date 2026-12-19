@@ -12,19 +12,20 @@
    ============================================================ */
 'use strict';
 
-const CACHE = 'portfolio-1.17.0';
+const CACHE = 'portfolio-1.18.0';
 const MAX_AGE_MS = 48 * 60 * 60 * 1000; // 48 hour cache limit
 
 // Precached shell: pages, styles, script, backdrop and self hosted fonts.
 const PRECACHE = [
   './',
   'index.html',
+  'resume.pdf',
   'projects/asr.html',
   'projects/schluesselbild.html',
   'projects/scene-change-3d.html',
   'projects/rootssecure.html',
-  'style.css?v=1.17.0',
-  'main.js?v=1.17.0',
+  'style.css?v=1.18.0',
+  'main.js?v=1.18.0',
   'assets/robot.webp',
   'assets/space-cupola.webp',
   'assets/fonts/fraunces-latin.woff2',

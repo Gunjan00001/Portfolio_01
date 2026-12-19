@@ -18,6 +18,7 @@ flowchart TD
 
   subgraph PAGES["GitHub Pages · static CDN · HTTPS + HSTS"]
     H["index.html (served from host root /)"]
+    RS["resume.pdf public resume · precached"]
     NF["404.html branded not found · assets/og.jpg share card"]
     PR["projects/*.html · 4 main project pages"]
     CSS["style.css + assets/space-cupola.webp + robot.webp"]
@@ -43,21 +44,21 @@ flowchart TD
       S4["Scroll effects: progress, ticker skew, ghost numbers"]
       S5["Copy email → toast · live clock · typewriter"]
     end
-    subgraph HERO["Hero robot · local WebP images + CSS transform"]
-      U["assets/robot.webp cutout over assets/space-cupola.webp backdrop"]
+    subgraph HERO["Hero robot · thruster WebP + graded cupola + CSS transform"]
+      U["assets/robot.webp cutout with thruster jets over graded space-cupola.webp"]
       M["initHeroBot: pointer tilt --rx / --ry, drift --tx / --ty, name --hx / --hy"]
       R["one rAF task eases targets · sleeps when settled · skipped offscreen"]
-      L["HUD: OPTICS · TILT X ±NN° · Y ±NN°"]
+      L["thruster glow pulse + bot-float · pill CTAs · scroll/location foot"]
       Q["tap < 6 px outside links → .is-happy CSS hop · reduced motion static"]
     end
     subgraph CACHE["Cache limiter · sw.js · 48 h"]
-      C1["install: precache 15 shell files, stamp x-sw-stored, skipWaiting"]
+      C1["install: precache 16 shell files (incl resume.pdf), stamp x-sw-stored, skipWaiting"]
       C2["fetch: cache-first while < 48 h · expired → network refresh"]
       C3["offline: stale copy · new release: bump CACHE + ?v= → old cache deleted"]
     end
 
   subgraph UI["Interaction map"]
-      I1["pointermove → robot tilt + hero name parallax"]
+      I1["pointermove → robot tilt + hero name parallax + thruster glow"]
       I2["rAF eases CSS vars, sleeps when settled"]
       I3["tap < 6px outside links / buttons → CSS hop"]
       I4["anchors + buttons native · project/side toggle aria-expanded"]
@@ -65,7 +66,7 @@ flowchart TD
   end
 
   subgraph JOURNEY["Page flow · index.html"]
-    J1["01 Signal: robot + CTAs"] --> J2["Ticker"] --> J3["02 Bench notes"] --> J4["03 Things I've built"] --> J5["04 Bench"] --> J6["05 Why hire me"] --> J7["06 Contact + footer"]
+    J1["01 Signal: thruster robot + pill CTAs"] --> J2["Ticker"] --> J3["02 Bench notes"] --> J4["03 Things I've built"] --> J5["04 Bench"] --> J6["05 Why hire me"] --> J7["06 Contact + footer"]
   end
 
   subgraph AGENT["Agent and SEO layer"]
@@ -105,15 +106,15 @@ flowchart TD
 ### 1. Visitor request flow
 1. The browser requests `https://gunjan00001.github.io/` (GitHub Pages user site, HTTPS + HSTS);
    `robots.txt`, `llms.txt`, `sitemap.xml` and `.well-known/security.txt` are at the host root.
-2. HTML, CSS, JS, the two WebP hero images and five woff2 fonts come from the same origin. Nothing
+2. HTML, CSS, JS, the two WebP hero images, resume.pdf and five woff2 fonts come from the same origin. Nothing
    else is fetched — no CDN, no analytics, no API.
 3. `style.css` paints the space cupola backdrop and scrim and loads the robot cutout, then the
    document; `main.js` boots from its `<script defer>` tag.
 
 ### 2. Runtime boot (main.js)
 1. Parse helpers, reduced-motion and fine-pointer checks; grab the hero element.
-2. Hero name is split into staggered letters and `initHeroBot` wires the robot tilt, name
-   parallax, tap hop and HUD (under reduced motion it only writes the neutral HUD).
+2. Hero name is split into staggered letters (aria-label from data-full "Gunjan Pal") and
+   `initHeroBot` wires the robot tilt, name parallax and tap hop (it returns early under reduced motion; there is no HUD).
 3. Observers and modules register: reveals, counters, nav + accent, typewriter, role scramble,
    custom cursor, card tilt, magnetic button, project toggles, copy email, clock, placeholder
    links.
@@ -125,14 +126,16 @@ flowchart TD
 1. `pointermove` stores a normalized target for the robot tilt and hero name parallax; the loop
    stays asleep while nothing changes.
 2. The single `initHeroBot` rAF task eases the CSS custom properties on `#heroBot` (`--rx`,
-   `--ry`, `--tx`, `--ty`) and `.hero-name` (`--hx`, `--hy`) with `1 - exp(-dt * 8)`, updates
-   the HUD when its text changes, and returns false once settled.
-3. The robot idle float is a compositor only CSS transform animation (`bot-float`); an
-   IntersectionObserver toggles `.is-paused` so it stops while the hero is offscreen.
-4. No canvas, WebGL context or shader exists: the robot is `assets/robot.webp` over
-   `assets/space-cupola.webp` and the `.hero::before` scrim.
-5. Under `prefers-reduced-motion: reduce` the bot image animation is disabled and JS skips tilt
-   and hop entirely, leaving a still robot and neutral HUD.
+   `--ry`, `--tx`, `--ty`) and `.hero-name` (`--hx`, `--hy`) with `1 - exp(-dt * 8)` and returns
+   false once settled. No HUD exists.
+3. The robot idle float (`bot-float`) and thruster pulse (`thruster-pulse`, opacity + transform on
+   `.hero-bot-glow`) are compositor only CSS animations; an IntersectionObserver toggles
+   `.is-paused` so both stop while the hero is offscreen.
+4. No canvas, WebGL context or shader exists: the thruster robot is `assets/robot.webp` over the
+   graded `assets/space-cupola.webp` and the `.hero::before` scrim. Hero CTAs are filled/outlined
+   pill buttons with inline SVG icons; the foot shows scroll cue + location.
+5. Under `prefers-reduced-motion: reduce` the bot image and thruster glow animations are disabled
+   and JS skips tilt and hop entirely, leaving a still robot.
 
 ### 4. Pointer and tap (the hero CTA contract)
 * `pointerdown` on the hero records a press only when the target is not inside `a, button`; it
@@ -154,8 +157,9 @@ flowchart TD
   rendering and the typewriter line when About leaves the viewport.
 
 ### 6. Navigation and content flows
-* Index sections: `01 Signal` → ticker → `02 Bench notes` → `03 Things I've built` → `04 Bench`
-  → `05 Why hire me` (four cards + leadership strip) → `06 Contact` → footer.
+* Index sections: `01 Signal` → ticker → `02 Bench notes` (resume synced) → `03 Things I've built`
+  → `04 Bench` (resume skill groups + trimmed human skills) → `05 Why hire me` (four cards +
+  leadership strip + achievements strip) → `06 Contact` (socials with Resume PDF) → footer.
 * Project cards: hover/focus shows the spec sheet (Problem / Approach / Stack) and a scanner
   sweep; Details toggles `aria-expanded` and expands outcome, chips and repo link; the title
   opens the project page.
@@ -180,7 +184,7 @@ GitHub Pages builds → verify the live site returns 200 with the new assets.
 1. On HTTPS or localhost `main.js → initCache()` registers `sw.js` at root scope
    (`../sw.js` from project pages), with `updateViaCache: 'none'` and an immediate
    `registration.update()`.
-2. `install` fetches the 15 precache entries (home, index.html, 4 project pages, CSS, JS, robot.webp, space-cupola.webp, 5 fonts)
+2. `install` fetches the 16 precache entries (home, index.html, resume.pdf, 4 project pages, CSS, JS, robot.webp, space-cupola.webp, 5 fonts)
    with `cache: 'reload'`, stamps each with `x-sw-stored`, and calls `skipWaiting()`.
    `activate` deletes old `portfolio-*` caches and claims clients.
 3. Each same-origin GET navigation or static asset is served **cache-first** while its
