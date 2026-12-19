@@ -29,6 +29,12 @@ Running record of what was decided and why. Newest on top. Full history in `logs
 
 * The v1.18.0 footer replacement lost the copyright glyph (showed `c 2026 Gunjan Pal` on all six HTML pages). Fixed with `&copy; 2026 Gunjan Pal`, bumped asset queries and SW cache to `1.18.1`; no other changes.
 
+## 2026-12-19 — v1.20.5: ASR page and card updated to v2.1.0 live release
+
+* Owner said the ASR project has new versions. Checked GitHub: ASR_1bit pushed 2026-12-19, latest release v2.1.0 (LFS weights, one command install, real world audio fixes) plus main README documenting the v2.1.0 line; Qwen repo unchanged (Stage 0 v0.2.0).
+* Updated projects/asr.html sections 01–05 (system design now 7 stages for Approach A, 5 for B), design map rows, method, stack, results, meta/JSON-LD, plus index P.01 card summary/outcome/chips and llms.txt + llms-full.txt. Facts limited to README/release notes: LFS + release asset paths, SHA256SUMS.assets, optional word LSTM ~76 MB, /app + / + /app?transport=http fallback, default ffn2bit_robust_v3 metrics and noise caveats, two pass finalize, accurate partials 7.80%, Silero VAD v6, micro batching default 8, serving cache on by default with RTF and 3.22/3.26 GB peak GPU figures, cached/uncached RTF, ~20x slower caveat, PyAV + soundfile uploads, raw mic/AEC-NS-AGC/downmix/mic chooser, trigram 2.49%, word LSTM 2.577%, lowercased English limitation.
+* Did not change Qwen status or the static resume PDF; release 1.20.5 (cache + ?v bumped).
+
 ## 2026-12-19 — v1.20.4: remove About doodle caption
 
 * Owner asked to remove the marked "ML, vision, robotics, edge" text. Removed the whole `.doodle-wrap` (curved arrow + caption) since the arrow only existed to point at the caption, plus unused CSS. Versions/cache 1.20.4.

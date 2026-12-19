@@ -358,3 +358,11 @@ rewrite old entries. Format: `## YYYY-MM-DD HH:MM — <summary>` then Files / Wh
 
 - **Files:** `index.html` (removed `.doodle-wrap` arrow SVG + `ML, vision, robotics, edge` caption; `?v=1.20.4`), `style.css` (removed unused `.doodle*` rules and reduced-motion `.doodle path` rule), `404.html`, `projects/asr.html`, `schluesselbild.html`, `scene-change-3d.html`, `rootssecure.html` (`?v=1.20.4`), `sw.js` (cache `portfolio-1.20.4`, `?v=1.20.4`, 16 entries), `COLORS.md`, `docs/ARCHITECTURE.md`, `docs/flow.svg` (v1.20.4), `SECURITY.md` (release 1.20.4), `docs/AUDIT-2026-12-18.md` (Addendum 17), `DECISIONS.md`, `logs.md`. Tag `1.20.4`.
 - **Why:** owner marked the About caption "ML, vision, robotics, edge" for removal.
+
+
+## 2026-12-19 — v1.20.5: update ASR project to v2.1.0 (new release + live streaming fixes)
+
+- **Files:** `projects/asr.html` (meta/JSON-LD, System design & data flow Approach A 7 stages + Approach B 5, design map rows, Method, Stack, Results updated to v2.1.0; ?v=1.20.5), `index.html` (P.01 approach, summary, outcome, chips incl PyAV/Silero VAD/WebSocket / HTTP; ?v=1.20.5), `404.html`, `projects/schluesselbild.html`, `scene-change-3d.html`, `rootssecure.html` (?v=1.20.5), `sw.js` (cache `portfolio-1.20.5`, ?v=1.20.5, 16 entries), `llms.txt`, `llms-full.txt`, `docs/ARCHITECTURE.md`, `docs/flow.svg` (v1.20.5), `SECURITY.md` (release 1.20.5), `docs/AUDIT-2026-12-18.md` (Addendum 18), `DECISIONS.md`, `logs.md`. Tag `1.20.5`.
+- **Research sources:** `ASR_1bit` release v2.1.0 (2026-12-18) + current README (pushed 2026-12-19); Qwen repo unchanged. No invented numbers; resume PDF untouched.
+- **Updated facts:** v2.1.0 LFS + release assets + checksums; optional word LSTM ~76 MB; one command macOS/Linux/Windows launch; /app + / demo + /app?transport=http; default ffn2bit_robust_v3 2.345/2.423% with noise matrix and unmet gate caveat; two pass finalize 2.46/2.73 and 2.58/2.74; accurate partials 7.80%; Silero VAD v6; micro batching default 8; serving cache on by default RTF 0.021/0.020, 3.22/3.26 GB peak GPU, uncached 1.02–1.23 and ~20× slower caveat; PyAV/soundfile upload decode; raw mic/AEC-NS-AGC/downmix/mic chooser; trigram 2.49%, word LSTM 2.577%; Qwen stage 0 unchanged.
+- **Why:** owner said the ASR project has new versions, so update it.

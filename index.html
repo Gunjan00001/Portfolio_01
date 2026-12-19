@@ -26,7 +26,7 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Gunjan Pal portfolio: white robot with thruster jets hovering over a space station cupola above Earth">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230a0b0d'/%3E%3Cpath d='M6 36C18 36 20 22 30 26S44 44 58 28' fill='none' stroke='%23d4a15f' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=1.20.4">
+  <link rel="stylesheet" href="style.css?v=1.20.5">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -376,7 +376,7 @@
                 <div class="project-spec">
                   <dl>
                     <div><dt class="mono">Problem</dt><dd>Speech models are accurate but heavy. Can near binary or very low bit weights keep them usable on edge hardware without hiding the accuracy cost?</dd></div>
-                    <div><dt class="mono">Approach</dt><dd>Two approaches in one project: Wav2Vec2 Conformer compressed into 2 bit and sub 1 GB packs with a full ablation log, and Qwen3 ASR streaming baselines locked behind stage gates before BitLinear and QAT.</dd></div>
+                    <div><dt class="mono">Approach</dt><dd>Two approaches in one project: Wav2Vec2 Conformer compressed into 2 bit and sub 1 GB packs with a full ablation log and the v2.1.0 local live streaming app, and Qwen3 ASR streaming baselines locked behind stage gates before BitLinear and QAT.</dd></div>
                     <div><dt class="mono">Stack</dt><dd class="mono">PyTorch · Wav2Vec2 Conformer · Qwen3 ASR · 2 bit packing · CTC · vLLM</dd></div>
                   </dl>
                 </div>
@@ -384,15 +384,15 @@
               <div class="project-body">
                 <p class="project-tag mono">Machine Learning · Speech</p>
                 <h3 class="project-title"><a href="projects/asr.html">1 Bit Speech Recognition</a></h3>
-                <p class="project-sum">One research question, two paths: Wav2Vec2 Conformer for compressed deployable packs and Qwen3 ASR for near binary streaming on edge.</p>
+                <p class="project-sum">One research question, two paths: Wav2Vec2 Conformer v2.1.0 for packed deployable packs plus a live browser streaming app, and Qwen3 ASR for near binary streaming on edge.</p>
                 <button class="project-toggle mono" type="button" aria-expanded="false">Details <span aria-hidden="true">+</span></button>
               </div>
               <div class="project-more">
                 <div>
                   <div class="more-pad">
-                    <p class="more-outcome">Wav2Vec2 path (v2.0.0): six deployable packs and a one command web app. FP32 1.93% WER at 2.37 GB; 2 bit FFN 2.58% at 1.13 GB (about 52% smaller); compression winner 2.74% below 1 GB (989 MB); robust v3 profile 2.42% streaming. Packed inference runs about 20× slower and no speedup is claimed. Qwen path: Stage 0 gate passed (v0.2.0), fp16 anchors locked at 2.24 clean / 4.61 other on 320 ms streaming, target +1.5 absolute, next is Stage 1 BitLinear and QAT. R2T2 is a benchmark bar only.</p>
+                    <p class="more-outcome">Wav2Vec2 path (v2.1.0): all six packs and optional word LSTM in Git LFS plus release assets (SHA 256 verified), one command launch on macOS/Linux/Windows for /app and /; real world audio decoding via bundled PyAV (M4A/AAC/phone files), raw microphone capture with channel downmix and microphone chooser, HTTP streaming fallback for tunnels, default ffn2bit_robust_v3 (2.345% dev clean / 2.423% full test clean streaming, final equals offline), neural Silero VAD and micro batching (default 8) on by default; accurate partials boost 10.94% to 7.80%. Serving cache of expanded layers is on by default: cached RTF 0.021/0.020, uncached path ~20× slower than FP32 and no low bit speedup claimed. FP32 1.93% at 2.37 GB; 2 bit FFN 2.58% at 1.13 GB (about 52% smaller); compression winner 2.74% below 1 GB (989 MB); optional trigram rescoring reaches 2.49%. Qwen path: Stage 0 gate passed (v0.2.0), fp16 anchors locked at 2.24 clean / 4.61 other on 320 ms streaming, target +1.5 absolute, next is Stage 1 BitLinear and QAT. R2T2 is a benchmark bar only.</p>
                     <ul class="chips mono">
-                      <li>PyTorch</li><li>Wav2Vec2 Conformer</li><li>Qwen3 ASR</li><li>2 bit packing</li><li>CTC</li><li>vLLM</li><li>WebSocket</li>
+                      <li>PyTorch</li><li>Wav2Vec2 Conformer v2.1.0</li><li>Qwen3 ASR</li><li>2 bit packing</li><li>CTC</li><li>PyAV</li><li>Silero VAD</li><li>WebSocket / HTTP</li><li>vLLM</li>
                     </ul>
                     <p class="more-links mono"><a href="projects/asr.html">Both approaches →</a><a href="https://github.com/Gunjan00001/ASR_1bit" target="_blank" rel="noopener noreferrer">Wav2Vec2 repo ↗</a><a href="https://github.com/Gunjan00001/ASR-1-bit-qwen-R2T2-approach" target="_blank" rel="noopener noreferrer">Qwen repo ↗</a></p>
                   </div>
@@ -805,6 +805,6 @@
 
   <div class="toast mono" role="status" aria-live="polite"></div>
 
-  <script src="main.js?v=1.20.4" defer></script>
+  <script src="main.js?v=1.20.5" defer></script>
 </body>
 </html>

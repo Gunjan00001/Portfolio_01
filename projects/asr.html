@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>1 Bit Speech Recognition · Gunjan Pal</title>
-  <meta name="description" content="One research project, two approaches to near binary speech recognition: Wav2Vec2 Conformer compressed into 2 bit and sub 1 GB packs, and Qwen3 ASR streaming with stage gated BitLinear and QAT.">
+  <meta name="description" content="One research project, two approaches to near binary speech recognition: Wav2Vec2 Conformer v2.1.0 with packed 2 bit and sub 1 GB live streaming packs, and Qwen3 ASR streaming with stage gated BitLinear and QAT.">
   <meta name="theme-color" content="#0a0b0d">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -26,17 +26,17 @@
   <meta name="twitter:image" content="https://gunjan00001.github.io/assets/og.jpg">
   <meta name="color-scheme" content="dark">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230a0b0d'/%3E%3Cpath d='M6 36C18 36 20 22 30 26S44 44 58 28' fill='none' stroke='%23d4a15f' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="../style.css?v=1.20.4">
+  <link rel="stylesheet" href="../style.css?v=1.20.5">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "SoftwareSourceCode",
   "name": "1 Bit Speech Recognition",
-  "description": "Two approaches to low bit speech recognition: Wav2Vec2 Conformer packed to 2 bit and sub 1 GB weights (v2.0.0, six deployable packs, 2.58% WER at 1.13 GB) and Qwen3 ASR near binary streaming with stage gates (Stage 0 passed, anchors 2.24 / 4.61 WER at 320 ms).",
+  "description": "Two approaches to low bit speech recognition: Wav2Vec2 Conformer v2.1.0 packed to 2 bit and sub 1 GB weights with a one command local app and live streaming (six deployable packs, default robust v3 profile 2.423% full test clean streaming, 2.58% WER at 1.13 GB) and Qwen3 ASR near binary streaming with stage gates (Stage 0 passed, anchors 2.24 / 4.61 WER at 320 ms).",
   "url": "https://gunjan00001.github.io/projects/asr.html",
   "codeRepository": "https://github.com/Gunjan00001/ASR_1bit",
   "programmingLanguage": "Python",
-  "keywords": "speech recognition, 1 bit, 2 bit quantization, Wav2Vec2 Conformer, Qwen3 ASR, BitLinear, QAT, CTC decoding, streaming ASR, edge deployment, PyTorch",
+  "keywords": "speech recognition, 1 bit, 2 bit quantization, Wav2Vec2 Conformer, Qwen3 ASR, BitLinear, QAT, CTC decoding, streaming ASR, Silero VAD, PyAV, WebSocket, HTTP streaming, Git LFS, edge deployment, PyTorch",
   "author": {
     "@type": "Person",
     "@id": "https://gunjan00001.github.io/#person",
@@ -102,16 +102,17 @@
       <div>
         <h2>How both speech pipelines are wired</h2>
         <div class="prose">
-          <p>Both approaches take audio in and produce a transcript plus measured word error rate, but they run in different environments. <strong>Approach A</strong> is a local inference pipeline around packed Wav2Vec2 Conformer weights: artifacts are fetched and verified, loaded into a browser facing server, and decoded with CTC. <strong>Approach B</strong> is a GPU research loop around Qwen3 ASR where baselines and evaluation anchors are fixed before any quantisation stage is allowed to advance.</p>
+          <p>Both approaches take audio in and produce a transcript plus measured word error rate, but they run in different environments. <strong>Approach A</strong> is a local inference and live streaming pipeline around packed Wav2Vec2 Conformer weights: release v2.1.0 ships every weight in Git LFS with a one command launcher, a simple <code>/app</code> page and a research demo at <code>/</code>. <strong>Approach B</strong> is a GPU research loop around Qwen3 ASR where baselines and evaluation anchors are fixed before any quantisation stage is allowed to advance.</p>
         </div>
-        <h3 class="approach-h">Approach A · Packed Wav2Vec2 Conformer data flow</h3>
+        <h3 class="approach-h">Approach A · Packed Wav2Vec2 Conformer data flow (v2.1.0)</h3>
         <ol class="flow-chain">
-          <li><span>Stage 01</span><strong>Audio input</strong>Microphone capture, uploaded recordings or live browser audio frames passed from an AudioWorklet.</li>
-          <li><span>Stage 02</span><strong>Packed runtime</strong>2 bit or near binary weights are expanded back to FP32 before each linear layer inside the Wav2Vec2 Conformer encoder.</li>
-          <li><span>Stage 03</span><strong>CTC decode</strong>Encoder outputs become token logits; the CTC decoder turns them into text, and an optional word LSTM rescorer can refine output.</li>
-          <li><span>Stage 04</span><strong>Browser surface</strong>The transcription page shows live partials then the final transcript with copy and download; the research streaming demo keeps a bounded stateful context over its WebSocket.</li>
-          <li><span>Stage 05</span><strong>Weights and launcher</strong><code>./start.sh</code> builds the virtual environment, fetches missing packs from Git LFS or the release mirror, checks SHA256SUMS and starts the local server.</li>
-          <li><span>Stage 06</span><strong>Evaluation loop</strong>Test clean WER and ablations over FFN blocks, attention blocks, per channel scaling and decoding choices are logged; winning settings become the six frozen packs.</li>
+          <li><span>Stage 01</span><strong>Audio input</strong>Raw microphone capture through an AudioWorklet (browser AEC/NS/AGC disabled, all channels downmixed, persisted microphone chooser), uploaded recordings, or live streamed audio.</li>
+          <li><span>Stage 02</span><strong>Decode and serve</strong>The <code>/app</code> page defaults to <code>ffn2bit_robust_v3</code>; uploads use the <code>soundfile</code> fast path with bundled FFmpeg PyAV fallback for M4A/AAC, MP4, 3GP, WebM, WMA and more; WebSocket streaming falls back to HTTP chunk endpoints behind HTTP only tunnels.</li>
+          <li><span>Stage 03</span><strong>Packed runtime</strong>2 bit or near binary codes are expanded to FP32 before each linear layer inside the Wav2Vec2 Conformer; the serving cache of expanded layers is on by default and adds about 1.3 GB device memory.</li>
+          <li><span>Stage 04</span><strong>Stateful streaming</strong>Non overlapping current segments use left and right context plus a persistent incremental CTC decoder; final transcripts pass one full utterance two pass finalize so final WER equals the offline model.</li>
+          <li><span>Stage 05</span><strong>Live options</strong>Neural Silero VAD v6 with energy fallback, optional accurate partials (<code>partial_mode=full</code>), request micro batching (<code>ONEBIT_MAX_BATCH_SIZE</code>, default 8) and opt in trigram or word LSTM rescoring.</li>
+          <li><span>Stage 06</span><strong>Launcher and weights</strong><code>./start.sh</code> on macOS/Linux or <code>.\start.ps1</code> / <code>python start.py</code> on Windows creates the environment, fetches missing weights from Git LFS or the v2.1.0 release assets and verifies them against SHA 256 checksums.</li>
+          <li><span>Stage 07</span><strong>Evaluation loop</strong>Full test clean WER, robustness matrix, partial WER, RTF and ablation records are logged; winning settings become the frozen deployable packs.</li>
         </ol>
         <h3 class="approach-h">Approach B · Qwen3 ASR stage gated loop</h3>
         <ol class="flow-chain">
@@ -122,11 +123,11 @@
           <li><span>Stage 05</span><strong>Artifacts and branches</strong>Training runs, evaluation reports and configs live in artifacts and docs; stage work stays on per stage branches and only gated work reaches main.</li>
         </ol>
         <div class="design-map">
-          <div class="design-row"><p class="design-label mono">Inputs</p><p><strong>Audio only:</strong> uploaded recordings and microphone frames for Approach A; 320 ms audio chunks for Approach B. No text prompt or external API is part of either inference path.</p></div>
-          <div class="design-row"><p class="design-label mono">Components</p><p><strong>Approach A:</strong> PyTorch runtime, packed Wav2Vec2 Conformer encoder, CTC decoder, optional word LSTM scorer, local server and browser UI. <strong>Approach B:</strong> vLLM streaming server, Qwen3 ASR models, evaluation harness, BitLinear layers and QAT training scripts.</p></div>
-          <div class="design-row"><p class="design-label mono">Artifacts</p><p><strong>Weights on disk:</strong> six deployable packs (~6.5 GB total) through Git LFS and release mirrors, an optional FP32 reference and an optional ~76 MB word LSTM checkpoint, all checked against SHA256SUMS. Approach B keeps evaluation reports and stage artifacts beside its code.</p></div>
-          <div class="design-row"><p class="design-label mono">Outputs</p><p><strong>User facing:</strong> live partials, final transcript, copy and download. <strong>Research facing:</strong> per setting WER tables, ablation logs and stage gate reports.</p></div>
-          <div class="design-row"><p class="design-label mono">Boundaries</p><p><strong>Honest limits:</strong> packed inference is about 20× slower than FP32 because codes are expanded at run time, so no speedup is claimed. Approach B uses R2T2 only as a published benchmark bar; no R2T2 code or weights are used.</p></div>
+          <div class="design-row"><p class="design-label mono">Inputs</p><p><strong>Audio only:</strong> live microphone PCM, uploaded voice notes and recorder files (WAV, FLAC, OGG/Opus, MP3, M4A/M4B/MP4/AAC, 3GP/3GA/AMR, WebM, WMA, AIFF) for Approach A; 320 ms chunks for Approach B. No text prompt or external API is part of either inference path.</p></div>
+          <div class="design-row"><p class="design-label mono">Components</p><p><strong>Approach A:</strong> PyTorch runtime, packed Wav2Vec2 Conformer encoder, CTC decoder, optional word LSTM or trigram rescorer, local Uvicorn service with <code>/app</code> and <code>/</code>, AudioWorklet + WebSocket / HTTP stream bridge, Silero VAD, request micro batcher, logs in <code>logs/app.log</code>. <strong>Approach B:</strong> vLLM streaming server, Qwen3 ASR models, evaluation harness, BitLinear layers and QAT training scripts.</p></div>
+          <div class="design-row"><p class="design-label mono">Artifacts</p><p><strong>Weights on disk:</strong> six deployable packs (~6.5 GB total) under <code>deploy/models/*/model_packed.safetensors</code> plus optional word LSTM <code>word_lstm_lm_460h.pt</code> (~76 MB), stored with Git LFS and mirrored as v2.1.0 release assets with <code>SHA256SUMS.assets</code>. Approach B keeps evaluation reports and stage artifacts beside its code.</p></div>
+          <div class="design-row"><p class="design-label mono">Outputs</p><p><strong>User facing:</strong> live partials, final transcript, copy and download on <code>/app</code>. <strong>Research facing:</strong> per profile WER/CER tables, robustness matrix, partial WER, RTF, ablation logs and stage gate reports.</p></div>
+          <div class="design-row"><p class="design-label mono">Boundaries</p><p><strong>Honest limits:</strong> 2 bit packing is storage compression and codes expand to FP32 before the linear layer; no low bit inference speedup is claimed and uncached packed inference measured about 20× slower than FP32. The final transcript equals offline WER through two pass finalize, but this is a bounded context stateful approximation rather than exact KV cache streaming. Outputs are lowercase English only. Strict 5 to 10 dB noise gates are not all met. Approach B uses R2T2 only as a published benchmark bar; no R2T2 code or weights are used.</p></div>
         </div>
       </div>
     </section>
@@ -142,16 +143,24 @@
             <p>1.93% WER on test clean with 2.37 GB of FP32 weights. Every later operating point is compared against this single reference.</p>
           </li>
           <li>
-            <h3>Pack weights to 2 bit and near binary codes</h3>
-            <p>Weights are quantised and stored in packed buffers; the runtime expands codes back to FP32 before the matrix multiply so the math stays simple and auditable. FFN blocks, attention blocks, per channel scaling and decoding options are ablated separately and logged.</p>
+            <h3>Pack weights and ship the deployable v2.1.0 releases</h3>
+            <p>Weights are quantised and stored in packed buffers; the runtime expands codes back to FP32 before the matrix multiply so the math stays simple and auditable. FFN blocks, attention blocks, per channel scaling and decoding options are ablated separately and logged. Release v2.1.0 stores all six packs and the optional word LSTM in Git LFS and mirrors them as release assets with checksums.</p>
           </li>
           <li>
-            <h3>Freeze the winning operating points</h3>
-            <p>v2.0.0 ships six deployable weight packs (~6.5 GB total, stored with Git LFS, mirrored as GitHub release assets, SHA 256 verified against SHA256SUMS): clean default, robust v3 and v2 noise profiles, strategy A canonical and robust sub 1 GB profiles, and an optional FP32 reference.</p>
+            <h3>Freeze the winning operating points and robust defaults</h3>
+            <p>Six deployable weight packs (~6.5 GB total): <code>ffn2bit</code> clean accuracy winner, <code>ffn2bit_robust_v3</code> recommended noise/reverb profile and the default for <code>/app</code>, <code>/</code> and the live API when installed, <code>ffn2bit_robust_v2</code>, <code>ffn2bit_robust</code>, <code>strategy_a</code> sub 1 GB compression winner and <code>strategy_a_robust</code> sub 1 GB noise profile, plus an optional external FP32 reference.</p>
           </li>
           <li>
-            <h3>Ship a one command local app</h3>
-            <p>./start.sh creates the virtual environment, fetches missing weights from Git LFS or the release mirror, and starts a server with a simple transcription page (record, upload, live partials, final transcript, copy, download) plus the research streaming demo using an AudioWorklet, WebSocket and an incremental CTC decoder.</p>
+            <h3>Ship one command install and a real world local app</h3>
+            <p><code>./start.sh</code> on macOS/Linux or <code>.\start.ps1</code> / <code>python start.py</code> on Windows creates the virtual environment, fetches missing weights from Git LFS or the release mirror, verifies SHA 256 checksums and starts port 7860. <code>/app</code> is the simple transcription page (record, upload, live partials, final transcript, copy, download); <code>/</code> is the research demo; <code>/app?transport=http</code> falls back to HTTP chunk streaming on proxies that cannot upgrade WebSockets.</p>
+          </li>
+          <li>
+            <h3>Make live capture work across devices</h3>
+            <p>Raw microphone audio disables browser AEC, noise suppression and gain control, downmixes every input channel and remembers the chosen microphone. CPU friendly defaults use current 1.0 s, left 0.4 s and right 0.16 s context. Uploads decode M4A, AAC, MP4, 3GP, WebM and WMA through bundled FFmpeg PyAV when <code>soundfile</code> cannot, with errors and transcripts logged to <code>logs/app.log</code>.</p>
+          </li>
+          <li>
+            <h3>Stream, cache and rescore with measured options</h3>
+            <p>AudioWorklet PCM reaches the model over WebSocket or HTTP; segments run a stateful incremental CTC decoder and finalize with a full utterance pass. Neural Silero VAD v6 (with energy fallback) chooses speech segments, an accurate partials toggle re encodes the prefix for better live text, request micro batching shares one encoder forward across concurrent sessions, and a serving cache of expanded layers is on by default.</p>
           </li>
         </ol>
         <h3 class="approach-h">Approach B · Qwen3 ASR near binary streaming</h3>
@@ -184,10 +193,12 @@
           <li><span class="skill">PyTorch</span><i class="leader" aria-hidden="true"></i><span class="note">training, packing, evaluation</span></li>
           <li><span class="skill">Wav2Vec2 Conformer</span><i class="leader" aria-hidden="true"></i><span class="note">Approach A base model</span></li>
           <li><span class="skill">Qwen3 ASR 0.6B / 1.7B</span><i class="leader" aria-hidden="true"></i><span class="note">Approach B base models (Apache 2.0)</span></li>
-          <li><span class="skill">2 bit &amp; near binary packing</span><i class="leader" aria-hidden="true"></i><span class="note">packed buffers, SHA 256 verified packs</span></li>
-          <li><span class="skill">CTC decoder + AudioWorklet + WebSocket</span><i class="leader" aria-hidden="true"></i><span class="note">browser streaming demo</span></li>
+          <li><span class="skill">2 bit &amp; near binary packing</span><i class="leader" aria-hidden="true"></i><span class="note">packed buffers, expanded serving cache</span></li>
+          <li><span class="skill">PyAV + soundfile</span><i class="leader" aria-hidden="true"></i><span class="note">phone/voice recorder audio decode fallback</span></li>
+          <li><span class="skill">Silero VAD + CTC decoder</span><i class="leader" aria-hidden="true"></i><span class="note">neural VAD, incremental partials, two pass finalize</span></li>
+          <li><span class="skill">AudioWorklet + WebSocket / HTTP stream</span><i class="leader" aria-hidden="true"></i><span class="note">live microphone capture and HTTP tunnel fallback</span></li>
           <li><span class="skill">vLLM + BitLinear / QAT</span><i class="leader" aria-hidden="true"></i><span class="note">Qwen streaming baselines, next stage training</span></li>
-          <li><span class="skill">Git LFS + release mirrors</span><i class="leader" aria-hidden="true"></i><span class="note">six deployable weight packs (~6.5 GB)</span></li>
+          <li><span class="skill">Git LFS + v2.1.0 release assets</span><i class="leader" aria-hidden="true"></i><span class="note">six deployable packs + optional word LSTM</span></li>
           <li><span class="skill">Cluster PBS scripts</span><i class="leader" aria-hidden="true"></i><span class="note">long GPU ablation and eval runs</span></li>
         </ul>
       </div>
@@ -198,10 +209,12 @@
       <div>
         <h2>What came out of it</h2>
         <ul class="facts">
-          <li><strong>Approach A v2.0.0 shipped:</strong> six deployable weight packs, a one command launcher and a local transcription web app with live partials.</li>
-          <li><strong>Size vs accuracy:</strong> FP32 1.93% WER at 2.37 GB · 2 bit FFN 2.58% WER at 1.13 GB (about 52% smaller) · compression winner 2.74% WER below 1 GB (989 MB, about 58% smaller).</li>
-          <li><strong>Noise robustness:</strong> recommended robust v3 profile (ffn2bit_robust_v3) reaches 2.345% dev clean and 2.423% full test clean streaming, equal to offline; a sub 1 GB robust profile reaches 2.80% full test clean fast.</li>
-          <li><strong>Honest caveat:</strong> packed inference is roughly 20× slower than FP32 because weights are unpacked at run time. No speedup is claimed; the runtime expands codes before the linear layer on purpose.</li>
+          <li><strong>Approach A v2.1.0 shipped:</strong> every weight in Git LFS plus v2.1.0 release assets, one command launch on macOS/Linux/Windows, a simple <code>/app</code> page, a research <code>/</code> demo, bundled PyAV audio decoding and cross device live capture fixes. Neural VAD and request micro batching are on by default; the other serving additions are opt in.</li>
+          <li><strong>Size vs accuracy:</strong> FP32 1.93% WER at 2.37 GB · 2 bit FFN 2.58% WER at 1.13 GB (about 52% smaller) · compression winner 2.74% WER below 1 GB (989 MB, about 58% smaller). Strategy A is below 1 GB; the v2 artifacts include the BatchNorm and positional buffers missing from historical packed files.</li>
+          <li><strong>Recommended default profile:</strong> <code>ffn2bit_robust_v3</code> records 2.345% dev clean and 2.423% full test clean streaming (final equals offline, CER 0.670%). Noise matrix: white10 5.402%, white5 9.919%, babble10 7.920%, babble5 21.223%, babble0 65.53%, reverb03 4.133%, reverb06 9.516%, telephone 2.441%; strict 5 to 10 dB noise gates are still not all met. <code>strategy_a_robust</code> reaches 2.80% full test clean fast and 3.31% telephone (telephone gate passes).</li>
+          <li><strong>Final equals offline through two pass finalize:</strong> streaming final WER reaches 2.46% / 2.73% on the 256 utterance control (2 bit FFN / Strategy A) and 2.58% / 2.74% on full test clean. Default 0.5 s partials measure 10.94% / 8.48%; opt in accurate partials drop partial WER to 7.80% (final unchanged 2.46%) at RTF 0.149 vs 0.069.</li>
+          <li><strong>Serving cache now on by default:</strong> each packed layer is expanded once instead of every forward, adding about 1.3 GB device memory (<code>ONEBIT_CACHE_PACKED_WEIGHTS=0</code> disables it). Cached RTF is 0.021/0.020 (0.069/0.068 with the 0.5 s current segment) with identical WER; the uncached path remains 1.02 to 1.23. Packing is still storage compression: codes expand to FP32, no low bit compute speedup is claimed, and uncached packed inference measured about 20× slower than FP32.</li>
+          <li><strong>Streaming options:</strong> request micro batching (default 8) shares one encoder forward across concurrent sessions; neural LM rescoring with the word LSTM reaches 2.577% full test clean vs greedy 2.585%, behind the recommended opt in trigram rescoring at 2.49% (~1.9 s per utterance). The encoder recomputation ratio is about 1.96×, not full history recomputation; this is a bounded context stateful approximation, not exact KV cache streaming.</li>
           <li><strong>Approach B Stage 0 passed (v0.2.0):</strong> fp16 baselines reproduced on a T4, anchors locked at 2.24 WER clean and 4.61 other on 320 ms streaming, goal set at +1.5 absolute. Stage 1 (BitLinear and QAT on 0.6B) is next; R2T2 code and weights are not used.</li>
         </ul>
       </div>
@@ -236,6 +249,6 @@
     <span>Local time <b id="clock">00:00:00</b></span>
   </footer>
 
-  <script src="../main.js?v=1.20.4" defer></script>
+  <script src="../main.js?v=1.20.5" defer></script>
 </body>
 </html>
