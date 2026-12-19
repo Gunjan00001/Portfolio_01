@@ -21,7 +21,7 @@ There is **no page background grid** (removed in v1.2.0). The background is flat
 | Role | Token | Hex | Contrast on `--bg` | Where |
 |---|---|---|---|---|
 | Robotics / Hero / Work / Ochre pages | `--ochre` | `#d4a15f` | ≈ 8.3 : 1 | Hero name dot and role line, Work section, P.02 & P.06 accents, side build accents, nav default |
-| ML / About / Sage pages | `--sage` | `#9cbd9f` | ≈ 9.4 : 1 | About section, doodle arrow, typist line, P.01 accent, ML bench group, hero status text, side build accents |
+| ML / About / Sage pages | `--sage` | `#9cbd9f` | ≈ 9.4 : 1 | About section, typist line, P.01 accent, ML bench group, hero status text, side build accents |
 | Vision / Bench / Heather pages | `--heather` | `#b1a3c6` | ≈ 8.2 : 1 | Bench section accent, Computer Vision & Spatial AI bench group, P.05 accent, side build accents |
 | Contact / Clay pages | `--clay` | `#cd8a72` | ≈ 6.9 : 1 | Contact accent, Data & Tools bench group, P.03, P.04 accents, side build accents |
 

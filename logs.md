@@ -352,3 +352,9 @@ rewrite old entries. Format: `## YYYY-MM-DD HH:MM — <summary>` then Files / Wh
 
 - **Files:** `index.html` (P.03 cover SVG arrows redrawn symmetric: `M174 98 C 192 82, 208 82, 226 94` wings `l-5 -10` / `l-11 -1`; `M226 152 C 208 168, 192 168, 174 156` wings `l5 10` / `l11 1`; `?v=1.20.3`), `404.html`, `projects/asr.html`, `schluesselbild.html`, `scene-change-3d.html`, `rootssecure.html` (`?v=1.20.3`), `sw.js` (cache `portfolio-1.20.3`, `?v=1.20.3`, 16 entries), `SECURITY.md` (release 1.20.3), `docs/ARCHITECTURE.md`, `docs/flow.svg` (v1.20.3), `docs/AUDIT-2026-12-18.md` (Addendum 16), `DECISIONS.md`, `logs.md`. Tag `1.20.3`.
 - **Why:** owner asked to fix the arrows in the Scene Change cover art; old wings hooked the wrong way.
+
+
+## 2026-12-19 — v1.20.4: remove About doodle caption
+
+- **Files:** `index.html` (removed `.doodle-wrap` arrow SVG + `ML, vision, robotics, edge` caption; `?v=1.20.4`), `style.css` (removed unused `.doodle*` rules and reduced-motion `.doodle path` rule), `404.html`, `projects/asr.html`, `schluesselbild.html`, `scene-change-3d.html`, `rootssecure.html` (`?v=1.20.4`), `sw.js` (cache `portfolio-1.20.4`, `?v=1.20.4`, 16 entries), `COLORS.md`, `docs/ARCHITECTURE.md`, `docs/flow.svg` (v1.20.4), `SECURITY.md` (release 1.20.4), `docs/AUDIT-2026-12-18.md` (Addendum 17), `DECISIONS.md`, `logs.md`. Tag `1.20.4`.
+- **Why:** owner marked the About caption "ML, vision, robotics, edge" for removal.

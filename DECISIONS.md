@@ -29,6 +29,10 @@ Running record of what was decided and why. Newest on top. Full history in `logs
 
 * The v1.18.0 footer replacement lost the copyright glyph (showed `c 2026 Gunjan Pal` on all six HTML pages). Fixed with `&copy; 2026 Gunjan Pal`, bumped asset queries and SW cache to `1.18.1`; no other changes.
 
+## 2026-12-19 — v1.20.4: remove About doodle caption
+
+* Owner asked to remove the marked "ML, vision, robotics, edge" text. Removed the whole `.doodle-wrap` (curved arrow + caption) since the arrow only existed to point at the caption, plus unused CSS. Versions/cache 1.20.4.
+
 ## 2026-12-19 — v1.20.3: fix Scene Change cover arrows
 
 * Owner flagged the P.03 3D Scene Change Detection cover exchange arrows. Redrew both arcs and arrowhead wings as an exact vertical mirror pair between the solid and dashed boxes using tangent aligned wings; synced cache/version 1.20.3.
