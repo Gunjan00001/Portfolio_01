@@ -346,3 +346,9 @@ rewrite old entries. Format: `## YYYY-MM-DD HH:MM — <summary>` then Files / Wh
 
 - **Files:** `index.html` (Arduino skill -> anchor https://lnkd.in/p/gGSN3HYK, new tab noopener noreferrer, arrow; `?v=1.20.2`), `404.html`, `projects/asr.html`, `schluesselbild.html`, `scene-change-3d.html`, `rootssecure.html` (`?v=1.20.2`), `sw.js` (cache `portfolio-1.20.2`, `?v=1.20.2`, 16 entries), `README.md`, `SECURITY.md` (release 1.20.2, 53 links), `llms.txt`, `llms-full.txt`, `docs/ARCHITECTURE.md`, `docs/flow.svg` (v1.20.2), `docs/AUDIT-2026-12-18.md` (Addendum 15), `DECISIONS.md`, `logs.md`. Tag `1.20.2`.
 - **Why:** owner asked to add this LinkedIn link after Arduino.
+
+
+## 2026-12-19 — v1.20.3: fix P.03 cover arrows
+
+- **Files:** `index.html` (P.03 cover SVG arrows redrawn symmetric: `M174 98 C 192 82, 208 82, 226 94` wings `l-5 -10` / `l-11 -1`; `M226 152 C 208 168, 192 168, 174 156` wings `l5 10` / `l11 1`; `?v=1.20.3`), `404.html`, `projects/asr.html`, `schluesselbild.html`, `scene-change-3d.html`, `rootssecure.html` (`?v=1.20.3`), `sw.js` (cache `portfolio-1.20.3`, `?v=1.20.3`, 16 entries), `SECURITY.md` (release 1.20.3), `docs/ARCHITECTURE.md`, `docs/flow.svg` (v1.20.3), `docs/AUDIT-2026-12-18.md` (Addendum 16), `DECISIONS.md`, `logs.md`. Tag `1.20.3`.
+- **Why:** owner asked to fix the arrows in the Scene Change cover art; old wings hooked the wrong way.
