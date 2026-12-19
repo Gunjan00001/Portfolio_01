@@ -29,6 +29,10 @@ Running record of what was decided and why. Newest on top. Full history in `logs
 
 * The v1.18.0 footer replacement lost the copyright glyph (showed `c 2026 Gunjan Pal` on all six HTML pages). Fixed with `&copy; 2026 Gunjan Pal`, bumped asset queries and SW cache to `1.18.1`; no other changes.
 
+## 2026-12-19 — v1.20.2: link Arduino to LinkedIn post
+
+* Owner asked to add https://lnkd.in/p/gGSN3HYK after Arduino. Arduino skill row now links to it in a new tab with noopener noreferrer and arrow, using the shared `.skill-link` style; synced llms/README/SECURITY (53 links), versions and cache 1.20.2.
+
 ## 2026-12-19 — v1.20.1: link Drone systems to LinkedIn post
 
 * Owner asked to add https://lnkd.in/p/gBiynNsE after Drone systems. The skill row is now an anchor with an arrow, new tab + noopener noreferrer; hover accent underline. Synced llms/README/SECURITY counts (52 links), cache and asset versions to 1.20.1.
